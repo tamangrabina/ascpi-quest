@@ -1,0 +1,596 @@
+import 'dart:math';
+import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:ascpi_quest/models/category_info.dart';
+import 'package:ascpi_quest/models/mascot.dart';
+import 'package:ascpi_quest/models/question.dart';
+import 'package:ascpi_quest/models/user_progress.dart';
+import 'package:ascpi_quest/services/content_repository.dart';
+import 'package:ascpi_quest/services/sound_service.dart';
+import 'package:ascpi_quest/services/sync_service.dart';
+import 'package:ascpi_quest/services/voice_tutor_service.dart';
+
+class MascotAnnouncement {
+  final MascotId mascotId;
+  final MascotExpression expression;
+  final MascotPose pose;
+  final String message;
+  final String? moveBadge;
+  final bool showConfetti;
+
+  const MascotAnnouncement({
+    required this.mascotId,
+    required this.expression,
+    required this.pose,
+    required this.message,
+    this.moveBadge,
+    this.showConfetti = false,
+  });
+}
+
+class AppState extends ChangeNotifier {
+  static const String _storageKey = 'ascpi_quest_progress_v1';
+
+  final ContentRepository content = ContentRepository();
+  final SoundService sound = SoundService();
+  final VoiceTutorService voice = VoiceTutorService();
+  final SyncService sync = SyncService();
+
+  UserProgress _progress = UserProgress.initial();
+  bool _initialized = false;
+  int _sessionCombo = 0;
+  int _sisterIndex = 0;
+  MascotAnnouncement _stageAnnouncement = const MascotAnnouncement(
+    mascotId: MascotId.utsav,
+    expression: MascotExpression.happy,
+    pose: MascotPose.cheering,
+    message: "Welcome back, Raveena! Ready to crush today's ASCPi quest?",
+    moveBadge: 'Head Coach Ready',
+  );
+
+  bool get isInitialized => _initialized;
+  UserProgress get progress => _progress;
+  int get sessionCombo => _sessionCombo;
+  MascotAnnouncement get announcement => _stageAnnouncement;
+
+  bool get isFocusStreak => _sessionCombo >= 3 && _sessionCombo < 5;
+  bool get isGoldenFever => _sessionCombo >= 5;
+
+  double get comboMultiplier {
+    if (_sessionCombo >= 5) return 2.0;
+    if (_sessionCombo >= 3) return 1.5;
+    return 1.0;
+  }
+
+  MascotId nextSister() {
+    final sister = kSisterSquad[_sisterIndex % kSisterSquad.length];
+    _sisterIndex++;
+    return sister;
+  }
+
+  Future<void> init() async {
+    await content.loadAll();
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getString(_storageKey);
+    if (saved != null && saved.isNotEmpty) {
+      try {
+        _progress = UserProgress.fromJsonString(saved);
+      } catch (_) {
+        _progress = UserProgress.initial();
+      }
+    }
+
+    _refreshDailyStateAndHearts();
+    sound.sfxEnabled = _progress.sfxEnabled;
+    sound.hapticsEnabled = _progress.hapticsEnabled;
+    voice.voiceEnabled = _progress.voiceEnabled;
+    voice.hydrateCachedState(_progress.voiceModelDownloaded);
+
+    if (!kIsWeb) {
+      _progress = await sync.triggerSilentSync(_progress);
+    }
+
+    // Welcome greeting from Kale or Gopi if any category is overdue
+    if (_progress.overdueCategories.isNotEmpty) {
+      final overdue = _progress.overdueCategories.first;
+      final cat = categoryById(overdue.categoryId);
+      _stageAnnouncement = MascotAnnouncement(
+        mascotId: MascotId.gopi,
+        expression: MascotExpression.dramatic,
+        pose: MascotPose.signatureMove,
+        message:
+            'Squawk! Lord Amnesia is eyeing ${cat.name}! Beat his 5-question Revision Battle!',
+        moveBadge: 'Radar Squawk Alert',
+      );
+    } else if (_progress.onboardingComplete) {
+      _stageAnnouncement = const MascotAnnouncement(
+        mascotId: MascotId.utsav,
+        expression: MascotExpression.proud,
+        pose: MascotPose.cheering,
+        message: "You're the best, Raveena! Let's earn some XP and crowns today!",
+        moveBadge: 'Head Coach Cheer',
+      );
+    }
+
+    _initialized = true;
+    await _persist();
+    notifyListeners();
+  }
+
+  void _refreshDailyStateAndHearts() {
+    final today = UserProgress.todayKey();
+    var p = _progress;
+
+    // Regenerate 1 heart every 30 minutes
+    final now = DateTime.now().toUtc();
+    if (p.hearts < 5) {
+      final mins = now.difference(p.lastHeartUpdate.toUtc()).inMinutes;
+      final gained = mins ~/ 30;
+      if (gained > 0) {
+        p = p.copyWith(
+          hearts: (p.hearts + gained).clamp(0, 5),
+          lastHeartUpdate: now,
+        );
+      }
+    }
+
+    // Daily quests reset
+    if (p.dailyQuestDate != today) {
+      // Streak calculation with Streak Freeze protection
+      int nextStreak = p.streakDays;
+      int nextFreezes = p.streakFreezes;
+      final prevDate = DateTime.tryParse(p.lastActiveDate);
+      final curDate = DateTime.tryParse(today);
+      if (prevDate != null && curDate != null) {
+        final gap = curDate.difference(prevDate).inDays;
+        if (gap == 1) {
+          nextStreak += 1;
+        } else if (gap > 1) {
+          if (nextFreezes > 0) {
+            nextFreezes -= 1;
+          } else {
+            nextStreak = 1;
+          }
+        }
+      }
+      p = p.copyWith(
+        dailyQuests: UserProgress.defaultQuestsForDate(today),
+        dailyQuestDate: today,
+        dailyChestClaimed: false,
+        lastActiveDate: today,
+        streakDays: nextStreak,
+        streakFreezes: nextFreezes,
+      );
+    }
+
+    _progress = p;
+  }
+
+  Future<void> _persist() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_storageKey, _progress.toJsonString());
+  }
+
+  void setAnnouncement(MascotAnnouncement ann, {bool speak = false}) {
+    _stageAnnouncement = ann;
+    notifyListeners();
+    if (speak && _progress.voiceEnabled) {
+      voice.speakAsMascot(ann.mascotId, ann.message);
+    }
+  }
+
+  Future<void> completeOnboarding(StudyTrack track) async {
+    _progress = _progress.copyWith(
+      onboardingComplete: true,
+      activeTrack: track,
+    );
+    sound.play(SfxType.powerSparkle);
+    setAnnouncement(
+      MascotAnnouncement(
+        mascotId: MascotId.utsav,
+        expression: MascotExpression.proud,
+        pose: MascotPose.victory,
+        message:
+            "Track locked to ${track.title}! You're the best, Raveena—let's ace ASCPi together!",
+        moveBadge: 'Victory Lift & Confetti Cannon',
+        showConfetti: true,
+      ),
+      speak: true,
+    );
+    await _persist();
+  }
+
+  Future<void> setTrack(StudyTrack track) async {
+    _progress = _progress.copyWith(activeTrack: track);
+    setAnnouncement(
+      MascotAnnouncement(
+        mascotId: MascotId.ram,
+        expression: MascotExpression.happy,
+        pose: MascotPose.encouraging,
+        message: 'Switched study path to ${track.title}. Let us focus with precision!',
+        moveBadge: 'Strategy Mentor',
+      ),
+    );
+    await _persist();
+  }
+
+  Future<void> recordFlashcardStudied() async {
+    _advanceQuests(type: 'flashcards', delta: 1);
+    await _persist();
+    notifyListeners();
+  }
+
+  /// Records a single quiz answer, returns XP earned + sister/fever trigger info.
+  Future<({int xpEarned, MascotId? hypedSister, bool newCrown, CrownTier tier})>
+      recordAnswer({
+    required Question question,
+    required bool isCorrect,
+    required int elapsedSeconds,
+    bool comboChargeActive = false,
+    bool heartMendProtected = false,
+  }) async {
+    final catId = question.categoryId;
+    final currentCat =
+        _progress.categories[catId] ?? CategoryProgress.initial(catId);
+    final oldCrown = currentCat.crownTier;
+    final now = DateTime.now().toUtc();
+
+    int xpEarned = 0;
+    MascotId? hypedSister;
+
+    if (isCorrect) {
+      _sessionCombo += 1;
+      await sound.playCorrectForCombo(_sessionCombo);
+
+      final speedBonus = elapsedSeconds <= 15 ? 5 : 0;
+      final mult = comboChargeActive ? 2.0 : comboMultiplier;
+      xpEarned = ((question.baseXp + speedBonus) * mult).round();
+
+      if (_sessionCombo == 3 || _sessionCombo == 5 || (_sessionCombo > 5 && _sessionCombo % 3 == 0)) {
+        hypedSister = nextSister();
+        await sound.play(SfxType.comboFlourish);
+        if (_sessionCombo >= 5) {
+          _unlockBadge('fever_master');
+        }
+      }
+
+      final masteryBoost = _progress.hasGoldenCrownBoost ? 2 : 1;
+      final masteryDelta = (6 + question.difficulty * 2) * masteryBoost;
+      final updatedSub = Map<String, int>.from(currentCat.subtopicMastery);
+      updatedSub[question.subtopic] =
+          ((updatedSub[question.subtopic] ?? 20) + masteryDelta).clamp(0, 100);
+
+      final updatedCat = currentCat.copyWith(
+        masteryScore: (currentCat.masteryScore + masteryDelta).clamp(0, 100),
+        questionsAnswered: currentCat.questionsAnswered + 1,
+        questionsCorrect: currentCat.questionsCorrect + 1,
+        lastReviewedAt: now,
+        updatedAt: now,
+        subtopicMastery: updatedSub,
+      );
+
+      final cats = Map<String, CategoryProgress>.from(_progress.categories);
+      cats[catId] = updatedCat;
+
+      _progress = _progress.copyWith(
+        xp: _progress.xp + xpEarned,
+        categories: cats,
+      );
+      _advanceQuests(type: 'questions', delta: 1);
+      _advanceQuests(type: 'combo', setAtLeast: _sessionCombo);
+
+      final newCrown = updatedCat.crownTier.index > oldCrown.index;
+      if (newCrown) {
+        if (updatedCat.crownTier == CrownTier.gold ||
+            updatedCat.crownTier == CrownTier.royal) {
+          _unlockBadge('crown_collector');
+        }
+        await sound.play(SfxType.powerSparkle);
+        _progress = _progress.copyWith(
+          goldenCrownBoostUntil:
+              DateTime.now().toUtc().add(const Duration(minutes: 15)),
+        );
+      }
+
+      await _persist();
+      notifyListeners();
+      return (
+        xpEarned: xpEarned,
+        hypedSister: hypedSister,
+        newCrown: newCrown,
+        tier: updatedCat.crownTier,
+      );
+    } else {
+      _sessionCombo = 0;
+      await sound.play(SfxType.wrongBoop);
+
+      final updatedCat = currentCat.copyWith(
+        masteryScore: (currentCat.masteryScore - 2).clamp(0, 100),
+        questionsAnswered: currentCat.questionsAnswered + 1,
+        lastReviewedAt: now,
+        updatedAt: now,
+      );
+      final cats = Map<String, CategoryProgress>.from(_progress.categories);
+      cats[catId] = updatedCat;
+
+      _progress = _progress.copyWith(
+        hearts: heartMendProtected ? _progress.hearts : _progress.hearts - 1,
+        lastHeartUpdate: now,
+        categories: cats,
+      );
+      await _persist();
+      notifyListeners();
+      return (
+        xpEarned: 0,
+        hypedSister: null,
+        newCrown: false,
+        tier: updatedCat.crownTier,
+      );
+    }
+  }
+
+  /// Called at lesson completion: Kale fetches bonus XP or a Power-Up Charge!
+  Future<({int kaleBonusXp, bool kaleCharge})> completeLesson(
+    String categoryId, {
+    bool isBossBattle = false,
+    bool isHeartRefillDrill = false,
+  }) async {
+    final rng = Random();
+    final kaleBonusXp = 10 + rng.nextInt(16); // +10 to +25 XP
+    final kaleCharge = rng.nextBool();
+    final now = DateTime.now().toUtc();
+
+    final curCat =
+        _progress.categories[categoryId] ?? CategoryProgress.initial(categoryId);
+    final updatedCat = curCat.copyWith(
+      lessonsCompleted: curCat.lessonsCompleted + 1,
+      masteryScore: isBossBattle
+          ? (curCat.masteryScore + 18).clamp(0, 100)
+          : curCat.masteryScore,
+      lastReviewedAt: now,
+      updatedAt: now,
+    );
+    final cats = Map<String, CategoryProgress>.from(_progress.categories);
+    cats[categoryId] = updatedCat;
+
+    _progress = _progress.copyWith(
+      xp: _progress.xp + kaleBonusXp,
+      powerUpCharges: _progress.powerUpCharges + (kaleCharge ? 1 : 0),
+      hearts: isHeartRefillDrill ? 5 : _progress.hearts,
+      bossesDefeated:
+          isBossBattle ? _progress.bossesDefeated + 1 : _progress.bossesDefeated,
+      categories: cats,
+    );
+    if (isBossBattle) {
+      _unlockBadge('amnesia_slayer');
+      await sound.play(SfxType.bossVictory);
+    } else {
+      await sound.play(SfxType.powerDogBark);
+    }
+    _advanceQuests(type: 'lesson', delta: 1);
+
+    setAnnouncement(
+      MascotAnnouncement(
+        mascotId: isBossBattle ? MascotId.utsav : MascotId.kale,
+        expression: MascotExpression.hyped,
+        pose: MascotPose.signatureMove,
+        message: isBossBattle
+            ? 'Lord Amnesia retreated in a puff of purple smoke! Amazing revision victory, Raveena!'
+            : 'Woof! Kale zoomed in and fetched +$kaleBonusXp bonus XP${kaleCharge ? " + 1 Power-Up Charge!" : "!"}',
+        moveBadge: isBossBattle
+            ? 'Boss Defeated!'
+            : 'Happy Zoomies & Bonus Treat Fetch',
+        showConfetti: true,
+      ),
+    );
+
+    await _persist();
+    notifyListeners();
+    return (kaleBonusXp: kaleBonusXp, kaleCharge: kaleCharge);
+  }
+
+  /// Utsav's once-per-day Second Wind power: restore 2 hearts OR gain 1 Streak Freeze.
+  Future<bool> activateUtsavSecondWind({required bool chooseHearts}) async {
+    if (!_progress.canUseSecondWindToday) return false;
+    final today = UserProgress.todayKey();
+    _progress = _progress.copyWith(
+      lastSecondWindDate: today,
+      hearts: chooseHearts ? (_progress.hearts + 2).clamp(0, 5) : _progress.hearts,
+      streakFreezes: chooseHearts
+          ? _progress.streakFreezes
+          : (_progress.streakFreezes + 1).clamp(0, 2),
+    );
+    await sound.play(SfxType.powerSparkle);
+    setAnnouncement(
+      MascotAnnouncement(
+        mascotId: MascotId.utsav,
+        expression: MascotExpression.proud,
+        pose: MascotPose.signatureMove,
+        message: chooseHearts
+            ? "Second Wind! +2 Hearts restored! You're the best, Raveena!"
+            : "Second Wind! +1 Streak Freeze gifted so your streak stays safe!",
+        moveBadge: 'Victory Lift · Second Wind',
+        showConfetti: true,
+      ),
+      speak: true,
+    );
+    await _persist();
+    return true;
+  }
+
+  /// Lab Princess Golden Crown Boost: doubles mastery gain for 15 minutes.
+  Future<void> activateGoldenCrownBoost() async {
+    _progress = _progress.copyWith(
+      goldenCrownBoostUntil:
+          DateTime.now().toUtc().add(const Duration(minutes: 15)),
+    );
+    await sound.play(SfxType.powerSparkle);
+    setAnnouncement(
+      const MascotAnnouncement(
+        mascotId: MascotId.labPrincess,
+        expression: MascotExpression.proud,
+        pose: MascotPose.signatureMove,
+        message:
+            'Royal Wand Wave! Golden Crown Boost doubles all mastery gain for 15 minutes!',
+        moveBadge: 'Golden Crown Boost',
+        showConfetti: true,
+      ),
+    );
+    await _persist();
+  }
+
+  /// Claims the Daily Quest Treasure Chest once all 3 daily quests are complete.
+  Future<bool> claimDailyTreasureChest() async {
+    if (!_progress.allDailyQuestsDone || _progress.dailyChestClaimed) {
+      return false;
+    }
+    _progress = _progress.copyWith(
+      dailyChestClaimed: true,
+      xp: _progress.xp + 75,
+      powerUpCharges: _progress.powerUpCharges + 2,
+      goldenCrownBoostUntil:
+          DateTime.now().toUtc().add(const Duration(minutes: 15)),
+    );
+    _unlockBadge('chest_hunter');
+    await sound.play(SfxType.chestUnlock);
+    setAnnouncement(
+      const MascotAnnouncement(
+        mascotId: MascotId.labPrincess,
+        expression: MascotExpression.hyped,
+        pose: MascotPose.victory,
+        message:
+            'Treasure Chest unlocked! +75 Bonus XP, +2 Power-Up Charges & 15-min Golden Crown Boost!',
+        moveBadge: 'Royal Treasure Chest',
+        showConfetti: true,
+      ),
+      speak: true,
+    );
+    await _persist();
+    return true;
+  }
+
+  Future<void> recordMockExamFinished({
+    required int correctCount,
+    required int totalCount,
+  }) async {
+    final xpGain = correctCount * 12;
+    _progress = _progress.copyWith(
+      xp: _progress.xp + xpGain,
+      mockExamsCompleted: _progress.mockExamsCompleted + 1,
+    );
+    _unlockBadge('mock_challenger');
+    await sound.play(SfxType.chestUnlock);
+    await _persist();
+    notifyListeners();
+  }
+
+  /// Finds the weakest category for Gopi's Radar Squawk power.
+  CategoryInfo weakestCategoryForActiveTrack() {
+    if (!_progress.activeTrack.isFullTrack &&
+        _progress.activeTrack.focusCategoryId != null) {
+      return categoryById(_progress.activeTrack.focusCategoryId!);
+    }
+    CategoryInfo weakest = kAscpiCategories.first;
+    int lowest = 999;
+    for (final cat in kAscpiCategories) {
+      final score = _progress.categories[cat.id]?.masteryScore ?? 0;
+      if (score < lowest) {
+        lowest = score;
+        weakest = cat;
+      }
+    }
+    return weakest;
+  }
+
+  /// Simulates 4 days of inactivity on a category so Raveena/Utsav can immediately
+  /// preview Lord Amnesia's Memory Decay Snap & 5-question Revision Battle!
+  Future<void> simulateAmnesiaAttack(String categoryId) async {
+    final cur =
+        _progress.categories[categoryId] ?? CategoryProgress.initial(categoryId);
+    final oldDate = DateTime.now().toUtc().subtract(const Duration(days: 4));
+    final cats = Map<String, CategoryProgress>.from(_progress.categories);
+    cats[categoryId] = cur.copyWith(
+      masteryScore: cur.masteryScore == 0 ? 45 : cur.masteryScore,
+      questionsAnswered: cur.questionsAnswered == 0 ? 5 : cur.questionsAnswered,
+      lastReviewedAt: oldDate,
+    );
+    _progress = _progress.copyWith(categories: cats);
+    await sound.play(SfxType.bossRumble);
+    final catName = categoryById(categoryId).name;
+    setAnnouncement(
+      MascotAnnouncement(
+        mascotId: MascotId.lordAmnesia,
+        expression: MascotExpression.dramatic,
+        pose: MascotPose.signatureMove,
+        message:
+            'Mwahaha! $catName went unreviewed for 4 days! Face my Revision Battle to save your crown!',
+        moveBadge: 'Memory Decay Snap!',
+      ),
+    );
+    await _persist();
+  }
+
+  Future<void> toggleSfx(bool enabled) async {
+    sound.sfxEnabled = enabled;
+    _progress = _progress.copyWith(sfxEnabled: enabled);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> toggleHaptics(bool enabled) async {
+    sound.hapticsEnabled = enabled;
+    _progress = _progress.copyWith(hapticsEnabled: enabled);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> toggleVoice(bool enabled) async {
+    voice.voiceEnabled = enabled;
+    if (!enabled) await voice.stop();
+    _progress = _progress.copyWith(voiceEnabled: enabled);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> downloadVoiceTutorModel() async {
+    await voice.downloadVoiceTutor();
+    _progress = _progress.copyWith(voiceModelDownloaded: true);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> triggerManualSync() async {
+    if (kIsWeb) return;
+    _progress = await sync.triggerSilentSync(_progress);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> importProgressJson(String rawJson) async {
+    _progress = sync.importAndMergeJson(_progress, rawJson);
+    await _persist();
+    notifyListeners();
+  }
+
+  void resetSessionCombo() {
+    _sessionCombo = 0;
+  }
+
+  void _advanceQuests({required String type, int delta = 0, int? setAtLeast}) {
+    final nextQuests = _progress.dailyQuests.map((q) {
+      if (q.type != type) return q;
+      if (setAtLeast != null) {
+        return q.copyWith(progress: max(q.progress, setAtLeast));
+      }
+      return q.copyWith(progress: q.progress + delta);
+    }).toList();
+    _progress = _progress.copyWith(dailyQuests: nextQuests);
+  }
+
+  void _unlockBadge(String badgeId) {
+    if (_progress.unlockedBadges.contains(badgeId)) return;
+    _progress = _progress.copyWith(
+      unlockedBadges: [..._progress.unlockedBadges, badgeId],
+    );
+  }
+}

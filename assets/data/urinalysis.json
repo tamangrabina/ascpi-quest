@@ -1,0 +1,134 @@
+{
+  "category": "Urinalysis & Body Fluids",
+  "categoryId": "urinalysis",
+  "examWeightMin": 5,
+  "examWeightMax": 10,
+  "questions": [
+    {
+      "id": "ua_001",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Chemical Examination",
+      "difficulty": 1,
+      "question": "A fresh clean-catch urine reagent strip demonstrates 2+ leukocyte esterase and a positive nitrite pad. Which clinical condition is most strongly supported by this combination?",
+      "keywordHints": ["leukocyte esterase", "positive nitrite"],
+      "options": [
+        "Diabetic ketoacidosis",
+        "Bacterial urinary tract infection due to Gram-negative rods",
+        "Intravascular hemolytic transfusion reaction",
+        "Hepatic biliary obstruction"
+      ],
+      "correctIndex": 1,
+      "explanation": "Leukocyte esterase detects esterases released by neutrophils (pyuria), and the nitrite test detects reduction of dietary nitrate to nitrite by Gram-negative bacilli such as E. coli (requires ~4 hours bladder incubation). Together they strongly correlate with bacterial UTI.",
+      "clinicalPearl": "Positive Leukocyte Esterase (WBCs) + Positive Nitrite (Gram-negative nitrate reducers like E. coli) = Bacterial UTI!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 11 Urinalysis and Body Fluids, pp. 914-920; ASCP BOC MLS Content Guideline",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_002",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Microscopic Sediment & Casts",
+      "difficulty": 2,
+      "question": "Microscopic examination of a smoky-brown urine sediment reveals numerous dysmorphic red blood cells and several red blood cell (RBC) casts alongside 2+ proteinuria. Where is the primary site of pathology?",
+      "keywordHints": ["dysmorphic red blood cells", "RBC casts", "proteinuria"],
+      "options": [
+        "Distal urethral mucosal irritation",
+        "Acute bacterial cystitis of the bladder",
+        "Renal glomerulus (acute glomerulonephritis)",
+        "Prostatic hypertrophy"
+      ],
+      "correctIndex": 2,
+      "explanation": "Urinary casts form exclusively inside the distal convoluted tubules and collecting ducts from Tamm-Horsfall mucoprotein (uromodulin). The presence of RBC casts and dysmorphic RBCs proves intrarenal/glomerular bleeding, classic for acute glomerulonephritis.",
+      "clinicalPearl": "RBC casts + dysmorphic RBCs = Glomerular bleeding (Acute Glomerulonephritis). Casts always come from inside the kidney!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 11 Urinalysis and Body Fluids, pp. 924-929",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_003",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Urine Crystals",
+      "difficulty": 2,
+      "question": "Routine urine microscopy at pH 5.5 reveals numerous colorless, octahedral ('envelope-shaped') crystals. Which crystal is observed?",
+      "keywordHints": ["pH 5.5", "colorless", "envelope-shaped"],
+      "options": [
+        "Triple phosphate (magnesium ammonium phosphate)",
+        "Calcium oxalate dihydrate",
+        "Uric acid rhombic plates",
+        "Cystine hexagonal plates"
+      ],
+      "correctIndex": 1,
+      "explanation": "Calcium oxalate dihydrate forms classic colorless, double-pyramid octahedral ('envelope') crystals in acidic or neutral urine. (Note: the monohydrate oval/dumbbell form is notably elevated in ethylene glycol antifreeze poisoning.) Triple phosphate forms 'coffin-lid' prisms in alkaline urine.",
+      "clinicalPearl": "Envelope crystals = Calcium oxalate dihydrate. Coffin lids in alkaline urine = Triple phosphate. Flat hexagons = Cystine!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 11 Urinalysis and Body Fluids, pp. 928-933",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_004",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Cerebrospinal Fluid (CSF)",
+      "difficulty": 3,
+      "question": "A cloudy cerebrospinal fluid specimen has a WBC count of 1,850/µL with 91% neutrophils, CSF glucose of 22 mg/dL (serum glucose 102 mg/dL), and CSF total protein of 210 mg/dL. Which category of meningitis is most consistent with this profile?",
+      "keywordHints": ["91% neutrophils", "glucose of 22", "protein of 210"],
+      "options": [
+        "Viral meningitis",
+        "Acute bacterial meningitis",
+        "Multiple sclerosis demyelination",
+        "Normal traumatic tap artifact"
+      ],
+      "correctIndex": 1,
+      "explanation": "Acute bacterial meningitis classically causes markedly elevated WBCs with neutrophil (PMN) predominance, markedly decreased CSF glucose (<40 mg/dL or <40% of serum glucose) due to consumption by bacteria and leukocytes, and markedly elevated CSF protein. Viral meningitis shows lymphocyte predominance with normal glucose.",
+      "clinicalPearl": "CSF Bacterial Meningitis = HIGH PMNs + VERY LOW Glucose + HIGH Protein. Viral = Lymphocytes + NORMAL Glucose!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 11 Urinalysis and Body Fluids, pp. 936-941",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_005",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Synovial Fluid",
+      "difficulty": 3,
+      "question": "Polarized light microscopy with a first-order red compensator on aspirated knee synovial fluid reveals intracellular needle-shaped crystals that appear yellow when aligned parallel to the slow axis and blue when perpendicular. What are these crystals?",
+      "keywordHints": ["needle-shaped", "yellow when aligned parallel", "synovial fluid"],
+      "options": [
+        "Calcium pyrophosphate dihydrate (CPPD) — pseudogout",
+        "Monosodium urate (MSU) — gout",
+        "Cholesterol notched plates",
+        "Calcium oxalate monohydrate"
+      ],
+      "correctIndex": 1,
+      "explanation": "Monosodium urate (MSU) crystals are needle-shaped and exhibit strong NEGATIVE birefringence: yellow when parallel to the slow axis of the red compensator and blue when perpendicular (mnemonic: 'Yellow Parallel = Gout / MSU'). CPPD crystals are rhomboid and weakly positively birefringent (blue when parallel).",
+      "clinicalPearl": "MSU (Gout) = Needles, Negative birefringence, Yellow when Parallel! CPPD (Pseudogout) = Rhomboids, Positive, Blue when Parallel.",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 11 Urinalysis and Body Fluids, pp. 942-945",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "ua_fc_001",
+      "subtopic": "Urine Casts",
+      "front": "High-Yield Urine Cast Correlations",
+      "back": "RBC casts = Glomerulonephritis | WBC casts = Acute Pyelonephritis | Waxy & Broad casts = Chronic Renal Failure ('renal failure casts') | Fatty/Oval Fat Bodies = Nephrotic Syndrome.",
+      "audioScript": "Match each cast to the disease: Red cell casts mean glomerulonephritis, white cell casts mean pyelonephritis, broad waxy casts mean chronic renal failure, and fatty casts mean nephrotic syndrome!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 11, pp. 924-929"
+    },
+    {
+      "id": "ua_fc_002",
+      "subtopic": "Cerebrospinal Fluid (CSF)",
+      "front": "CSF Meningitis Differentiation Matrix",
+      "back": "Bacterial: PMNs, Very Low Glucose, High Protein. Viral: Lymphocytes, Normal Glucose, Mildly High Protein. Fungal/TB: Lymphocytes/Monocytes, Low Glucose, High Protein (+ pellicle web in TB).",
+      "audioScript": "For CSF meningitis, check glucose and dominant cells: Bacterial has neutrophils and low glucose, Viral has lymphocytes and normal glucose!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 11, pp. 936-941"
+    },
+    {
+      "id": "ua_fc_003",
+      "subtopic": "Synovial Fluid",
+      "front": "Gout (MSU) vs. Pseudogout (CPPD) Compensated Polarized Light",
+      "back": "MSU (Gout): Needle-shaped, Strongly NEGATIVE birefringence -> Yellow when Parallel. CPPD (Pseudogout): Rhomboid/rod-shaped, Weakly POSITIVE -> Blue when Parallel.",
+      "audioScript": "Remember the synovial crystal trick: Gout MSU needles are Yellow when Parallel, while Pseudogout CPPD rhomboids are Blue when Parallel!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 11, pp. 942-945"
+    }
+  ]
+}

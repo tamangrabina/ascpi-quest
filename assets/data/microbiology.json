@@ -1,0 +1,134 @@
+{
+  "category": "Microbiology",
+  "categoryId": "microbiology",
+  "examWeightMin": 17,
+  "examWeightMax": 22,
+  "questions": [
+    {
+      "id": "mb_001",
+      "category": "Microbiology",
+      "subtopic": "Gram-Positive Cocci",
+      "difficulty": 1,
+      "question": "A throat swab grows small translucent beta-hemolytic colonies on 5% sheep blood agar. The isolate is catalase-negative, susceptible to a 0.04-unit bacitracin (A) disk, and strongly PYR-positive. What is the organism?",
+      "keywordHints": ["beta-hemolytic", "catalase-negative", "bacitracin", "PYR-positive"],
+      "options": [
+        "Streptococcus agalactiae (Group B)",
+        "Streptococcus pyogenes (Group A)",
+        "Streptococcus pneumoniae",
+        "Enterococcus faecalis"
+      ],
+      "correctIndex": 1,
+      "explanation": "Streptococcus pyogenes (Group A Streptococcus) is beta-hemolytic, catalase-negative, bacitracin-susceptible, and PYR-positive. Group B strep (S. agalactiae) is hippurate/CAMP-positive and PYR-negative, while Enterococcus is PYR-positive and bile-esculin positive (typically gamma- or alpha-hemolytic).",
+      "clinicalPearl": "Beta-hemolytic + Bacitracin-susceptible + PYR-positive = Streptococcus pyogenes (Group A).",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 6 Bacteriology, pp. 620-626; ASCP BOC MLS Content Guideline",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "mb_002",
+      "category": "Microbiology",
+      "subtopic": "Enterobacterales",
+      "difficulty": 2,
+      "question": "A midstream urine culture yields >100,000 CFU/mL of flat, dry pink (lactose-fermenting) colonies on MacConkey agar with a metallic green sheen on EMB agar. Biochemical reactions show Indole+, Methyl Red+, Voges-Proskauer-, and Citrate-. Identify the pathogen.",
+      "keywordHints": ["lactose-fermenting", "metallic green sheen", "Indole+", "Citrate-"],
+      "options": [
+        "Klebsiella pneumoniae",
+        "Proteus mirabilis",
+        "Escherichia coli",
+        "Pseudomonas aeruginosa"
+      ],
+      "correctIndex": 2,
+      "explanation": "Escherichia coli is the leading cause of uncomplicated UTIs, ferments lactose vigorously (metallic green sheen on EMB), and exhibits the classic IMViC profile ++-- (Indole positive, MR positive, VP negative, Citrate negative). Klebsiella is IMViC --++.",
+      "clinicalPearl": "E. coli = IMViC ++-- and metallic green sheen on EMB. Klebsiella/Enterobacter = IMViC --++.",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 6 Bacteriology, pp. 634-640",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "mb_003",
+      "category": "Microbiology",
+      "subtopic": "Mycology & CLSI Taxonomy Updates",
+      "difficulty": 2,
+      "question": "A multidrug-resistant yeast isolated from an ICU blood culture is flagged by infection control as an urgent healthcare-associated threat. Under recent phylogenetic and CLSI M64 nomenclature updates, Candida auris has been reclassified under which updated genus name?",
+      "keywordHints": ["multidrug-resistant yeast", "CLSI M64", "Candida auris"],
+      "options": [
+        "Nakaseomyces auris",
+        "Candidozyma auris",
+        "Clavispora auris",
+        "Pichia auris"
+      ],
+      "correctIndex": 1,
+      "explanation": "Recent phylogenomic updates reclassified Candida auris as Candidozyma auris (while Candida glabrata moved to Nakaseomyces glabratus). Per CLSI M64 transition guidance, labs should include cross-reference comments ('Candidozyma auris, formerly Candida auris') during adoption windows so clinicians never miss urgent infection-control alerts.",
+      "clinicalPearl": "CLSI M64 high-yield rename: Candida auris -> Candidozyma auris (formerly C. auris). Always use MALDI-TOF or molecular ID!",
+      "sourceRef": "CLSI M64 Taxonomy Nomenclature Updates (2024-2025); CDC C. auris Guidance",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "mb_004",
+      "category": "Microbiology",
+      "subtopic": "Mycobacteriology",
+      "difficulty": 3,
+      "question": "A sputum culture grows rough, buff, non-pigmented ('cauliflower-like') colonies on Lowenstein-Jensen agar after 4 weeks at 37°C. Biochemical testing is positive for niacin accumulation and nitrate reduction, and negative for heat-stable (68°C) catalase. Which organism is isolated?",
+      "keywordHints": ["rough, buff", "niacin", "nitrate reduction", "68°C catalase"],
+      "options": [
+        "Mycobacterium avium complex",
+        "Mycobacterium kansasii",
+        "Mycobacterium tuberculosis",
+        "Mycobacterium gordonae"
+      ],
+      "correctIndex": 2,
+      "explanation": "Mycobacterium tuberculosis displays the classic biochemical triad: Niacin positive, Nitrate reduction positive, and Heat-stable (68°C) catalase negative, forming slow-growing rough buff colonies on LJ medium.",
+      "clinicalPearl": "M. tuberculosis triad: Niacin (+), Nitrate (+), 68°C heat-stable Catalase (-).",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 6 Bacteriology / Mycobacteriology, pp. 664-670",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "mb_005",
+      "category": "Microbiology",
+      "subtopic": "Parasitology",
+      "difficulty": 3,
+      "question": "A Giemsa-stained thin peripheral blood smear from a febrile traveler shows normal-sized RBCs containing multiple delicate ring-form trophozoites, marginal appliqué (accolé) forms, and distinctive banana-shaped (crescentic) gametocytes. Which Plasmodium species is present?",
+      "keywordHints": ["multiple delicate ring", "appliqué", "banana-shaped", "normal-sized RBCs"],
+      "options": [
+        "Plasmodium vivax",
+        "Plasmodium ovale",
+        "Plasmodium malariae",
+        "Plasmodium falciparum"
+      ],
+      "correctIndex": 3,
+      "explanation": "Plasmodium falciparum infects RBCs of all ages (normal-sized RBCs, high parasitemia), frequently presents with multiple delicate rings per RBC, double chromatin dots, appliqué/accolé forms, and unmistakable crescent/banana-shaped gametocytes.",
+      "clinicalPearl": "Multiple rings + appliqué forms + crescent/banana gametocytes + normal-sized RBCs = Plasmodium falciparum (medical emergency!).",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 8 Parasitology, pp. 788-794; CDC DPDx Malaria Reference",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "mb_fc_001",
+      "subtopic": "Gram-Positive Cocci",
+      "front": "Key Streptococci Quick-ID Tests",
+      "back": "Group A (S. pyogenes): Bacitracin-S, PYR+. Group B (S. agalactiae): CAMP+, Hippurate+. S. pneumoniae: Optochin-S, Bile soluble. Enterococcus: Bile esculin+, 6.5% NaCl+, PYR+.",
+      "audioScript": "Here are the four Streps to master: Group A is Bacitracin sensitive and PYR positive; Group B is CAMP positive; S. pneumo is Optochin sensitive; and Enterococcus loves 6.5 percent salt and bile esculin!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 6, pp. 620-628"
+    },
+    {
+      "id": "mb_fc_002",
+      "subtopic": "CLSI Taxonomy Updates",
+      "front": "High-Yield CLSI M64 Organism Renames to Know",
+      "back": "Candida auris -> Candidozyma auris | Propionibacterium acnes -> Cutibacterium acnes | Clostridium difficile -> Clostridioides difficile | Enterobacter aerogenes -> Klebsiella aerogenes.",
+      "audioScript": "Watch out for modern taxonomy updates under CLSI M64: Cutibacterium acnes, Clostridioides difficile, Klebsiella aerogenes, and Candidozyma auris!",
+      "sourceRef": "CLSI M64 Nomenclature Guidance (2024-2025)"
+    },
+    {
+      "id": "mb_fc_003",
+      "subtopic": "Mycobacteriology",
+      "front": "Mycobacterium tuberculosis Classic Lab Profile",
+      "back": "Slow grower (3–6 wks), rough buff colonies on LJ agar, Niacin (+), Nitrate (+), 68°C heat-stable Catalase (-). Perform handling inside a Biosafety Level 3 (BSL-3) / BSC!",
+      "audioScript": "For Mycobacterium tuberculosis, remember Niacin positive, Nitrate positive, and 68-degree catalase negative!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 6, pp. 664-670"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+name: ascpi_quest
+description: "ASCPi Quest — Duolingo meets Cozy RPG study app for Raveena's ASCPi licensing exam."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.10.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  shared_preferences: ^2.3.5
+  audioplayers: ^6.1.0
+  http: ^1.2.2
+  path_provider: ^2.1.5
+  web: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/
+    - assets/audio/sfx/
+    - assets/audio/voices/
+    - assets/microscopy/
+    - assets/mascots/utsav/face/
+    - assets/mascots/utsav/body/
+    - assets/mascots/ram/face/
+    - assets/mascots/ram/body/
+    - assets/mascots/shanti_maya/face/
+    - assets/mascots/shanti_maya/body/
+    - assets/mascots/sabina/face/
+    - assets/mascots/sabina/body/
+    - assets/mascots/sunita/face/
+    - assets/mascots/sunita/body/
+    - assets/mascots/anita/face/
+    - assets/mascots/anita/body/
+    - assets/mascots/kale/face/
+    - assets/mascots/kale/body/
+    - assets/mascots/gopi/face/
+    - assets/mascots/gopi/body/
+    - assets/mascots/lab_princess/face/
+    - assets/mascots/lab_princess/body/
+    - assets/mascots/micro_web/face/
+    - assets/mascots/micro_web/body/
+    - assets/mascots/pocket_bot/face/
+    - assets/mascots/pocket_bot/body/
+    - assets/mascots/lord_amnesia/face/
+    - assets/mascots/lord_amnesia/body/

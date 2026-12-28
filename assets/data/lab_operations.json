@@ -1,0 +1,134 @@
+{
+  "category": "Laboratory Operations",
+  "categoryId": "lab_operations",
+  "examWeightMin": 5,
+  "examWeightMax": 10,
+  "questions": [
+    {
+      "id": "lo_001",
+      "category": "Laboratory Operations",
+      "subtopic": "Quality Control & Westgard Rules",
+      "difficulty": 1,
+      "question": "On a Levey-Jennings control chart for serum glucose, Level 1 QC exceeded +2 SD yesterday and exceeded +2 SD again on today's morning run. Which Westgard multirule is violated, and what type of error does it indicate?",
+      "keywordHints": ["Levey-Jennings", "exceeded +2 SD", "yesterday and", "today"],
+      "options": [
+        "1_2s warning rule — release patient results without investigation",
+        "2_2s rejection rule — indicates systematic error (bias/drift)",
+        "R_4s rejection rule — indicates random imprecision",
+        "10_x rejection rule — indicates random pipetting error"
+      ],
+      "correctIndex": 1,
+      "explanation": "Two consecutive control results exceeding the same +2 SD (or -2 SD) limit violate the 2_2s rejection rule. Unlike 1_3s and R_4s (which detect random error), 2_2s, 4_1s, and 10_x detect systematic error such as calibration drift, reagent deterioration, or temperature shifts. Patient results must be held until resolved.",
+      "clinicalPearl": "Random Error = 1_3s, R_4s. Systematic Error = 2_2s, 4_1s, 10_x. 1_2s is only a warning!",
+      "sourceRef": "CLIA 42 CFR 493.1256; Westgard QC Multirules; SUCCESS! (5th Ed.), Ch. 13, pp. 986-992",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "lo_002",
+      "category": "Laboratory Operations",
+      "subtopic": "Laboratory Math & Dilutions",
+      "difficulty": 2,
+      "question": "A patient's serum amylase exceeds the analyzer linearity limit. The technologist mixes 100 µL of patient serum with 400 µL of saline diluent and obtains a diluted result of 620 U/L. What final amylase result should be reported?",
+      "keywordHints": ["100 µL of patient serum", "400 µL of saline", "620 U/L"],
+      "options": [
+        "1,860 U/L",
+        "2,480 U/L",
+        "3,100 U/L",
+        "3,720 U/L"
+      ],
+      "correctIndex": 2,
+      "explanation": "Total volume = 100 µL serum + 400 µL diluent = 500 µL. Dilution = 100 / 500 = 1:5 (dilution factor = 5). Multiply the measured diluted result by the dilution factor: 620 U/L x 5 = 3,100 U/L.",
+      "clinicalPearl": "Dilution = Sample / (Sample + Diluent). 100 + 400 = 500 total -> 1:5 dilution -> multiply by 5 (NOT 4!).",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 12 Laboratory Calculations, pp. 960-965",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "lo_003",
+      "category": "Laboratory Operations",
+      "subtopic": "Laboratory Safety & NFPA",
+      "difficulty": 2,
+      "question": "On the NFPA 704 hazard identification diamond affixed to a chemical reagent bottle, what hazard category is represented by the BLUE quadrant on the left?",
+      "keywordHints": ["NFPA 704", "BLUE quadrant"],
+      "options": [
+        "Flammability hazard",
+        "Reactivity / instability hazard",
+        "Health hazard",
+        "Special precautions (e.g., oxidizer or water-reactive)"
+      ],
+      "correctIndex": 2,
+      "explanation": "In the NFPA 704 diamond (rated 0 to 4): Blue (left) = Health hazard, Red (top) = Flammability, Yellow (right) = Instability/Reactivity, and White (bottom) = Special hazards (such as OX for oxidizer or W with strikethrough for water-reactive).",
+      "clinicalPearl": "NFPA Diamond: Blue = Health (left), Red = Fire/Flammability (top), Yellow = Reactivity (right), White = Special (bottom).",
+      "sourceRef": "NFPA 704 Standard; SUCCESS! (5th Ed.), Ch. 13 Safety, pp. 996-1002",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "lo_004",
+      "category": "Laboratory Operations",
+      "subtopic": "Method Evaluation & Statistics",
+      "difficulty": 3,
+      "question": "During validation of a new rapid antigen assay, 90 diseased patients tested positive, 10 diseased patients tested negative, 80 healthy controls tested negative, and 20 healthy controls tested positive. What is the diagnostic sensitivity of this assay?",
+      "keywordHints": ["90 diseased patients tested positive", "10 diseased patients tested negative", "diagnostic sensitivity"],
+      "options": [
+        "80%",
+        "82%",
+        "90%",
+        "95%"
+      ],
+      "correctIndex": 2,
+      "explanation": "Diagnostic Sensitivity = TP / (TP + FN) x 100% = 90 / (90 + 10) x 100% = 90%. Diagnostic Specificity = TN / (TN + FP) = 80 / (80 + 20) = 80%. High sensitivity is ideal for screening tests because negative results reliably rule out disease (SnNOut).",
+      "clinicalPearl": "Sensitivity = TP / (TP + FN) [SnNOut: screens rule OUT]. Specificity = TN / (TN + FP) [SpPIn: confirmatory rules IN].",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 13 Quality Assessment, pp. 982-986; ASCP BOC MLS Content Guideline",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "lo_005",
+      "category": "Laboratory Operations",
+      "subtopic": "Instrumentation & Spectrophotometry",
+      "difficulty": 3,
+      "question": "In spectrophotometry following Beer-Lambert's Law, a colored reaction solution exhibits a percent transmittance (%T) of 10%. What is its corresponding absorbance (A)?",
+      "keywordHints": ["Beer-Lambert", "percent transmittance", "10%", "absorbance"],
+      "options": [
+        "0.10",
+        "0.50",
+        "1.00",
+        "2.00"
+      ],
+      "correctIndex": 2,
+      "explanation": "Absorbance and percent transmittance are related logarithmically by A = 2 - log10(%T). When %T = 10%, log10(10) = 1.0, so A = 2 - 1.0 = 1.00. (At 100% T, A = 0; at 1% T, A = 2.0.)",
+      "clinicalPearl": "Absorbance = 2 - log10(%T). Easy checkpoints: 100%T -> A=0 | 10%T -> A=1 | 1%T -> A=2!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 12 & 13 Instrumentation, pp. 968-972",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "lo_fc_001",
+      "subtopic": "Quality Control & Westgard Rules",
+      "front": "Westgard Rules: Random vs. Systematic Error",
+      "back": "Warning: 1_2s. Random Error (precision): 1_3s, R_4s. Systematic Error (accuracy/bias): 2_2s, 4_1s, 10_x. Always hold patient results on any rejection rule!",
+      "audioScript": "Separate Westgard errors instantly: 1-3s and R-4s catch random errors, while 2-2s, 4-1s, and 10-x catch systematic shifts or trends!",
+      "sourceRef": "CLIA 42 CFR 493.1256; Westgard QC"
+    },
+    {
+      "id": "lo_fc_002",
+      "subtopic": "Laboratory Math & Dilutions",
+      "front": "Must-Know Lab Math Shortcuts",
+      "back": "Dilution Factor = Total Volume / Sample Volume | C1V1 = C2V2 | Beer's Law: A = 2 - log10(%T) | CV% = (SD / Mean) x 100%.",
+      "audioScript": "Keep these four lab math tools sharp: Dilution factor equals total volume over sample volume, C1V1 equals C2V2, Absorbance equals 2 minus log percent T, and CV percent equals SD over mean times 100!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 12, pp. 958-972"
+    },
+    {
+      "id": "lo_fc_003",
+      "subtopic": "Method Evaluation & Statistics",
+      "front": "Diagnostic Sensitivity vs. Specificity",
+      "back": "Sensitivity = TP / (TP + FN) -> High sensitivity catches true positives (best for screening: SnNOut). Specificity = TN / (TN + FP) -> High specificity avoids false positives (best for confirmation: SpPIn).",
+      "audioScript": "Remember SnNOut and SpPIn: High sensitivity rules out disease when negative, and high specificity rules in disease when positive!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 13, pp. 982-986"
+    }
+  ]
+}

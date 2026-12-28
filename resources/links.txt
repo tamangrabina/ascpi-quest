@@ -1,0 +1,24 @@
+# User-Supplied & Authoritative Public Reference Links for ASCPi Quest
+
+## User-Provided Links
+- ASCP BOC HT/HTL Content Guideline PDF (Note: see REVIEW_NEEDED.md regarding MLS vs HT/HTL):
+  https://www.ascp.org/boc/docs/default-source/explore-credentials/content-guidelines/ascp_ascpi_ht_htl_content_guideline.pdf?sfvrsn=239cc0dd_1
+- BOC Study Guide Reference PDF:
+  https://labscientists.wordpress.com/wp-content/uploads/2017/12/322723398-boc-study-guide.pdf
+
+## Local Book Reference (Keep local in /resources — excluded from Git via .gitignore)
+- Donald C. Lehman & Janelle M. Chiasera, SUCCESS! in Clinical Laboratory Science (5th Ed., 2020/2019, Pearson)
+
+## Official Public Guidelines Used for Cross-Checking
+- ASCP Board of Certification MLS(ASCP) / MLS(ASCPi) Examination Content Guideline:
+  https://www.ascp.org/content/board-of-certification/get-credentialed
+- AABB & FDA Blood Donor Eligibility & Individual Donor Assessment (IDA):
+  https://www.aabb.org/news-resources/resources/donor-history-questionnaires
+- CLSI M64 Implementation of Taxonomy Nomenclature Changes:
+  https://clsi.org/
+- American Diabetes Association (ADA) Standards of Care in Diabetes (Diagnostic Criteria):
+  https://diabetesjournals.org/care
+- CDC Public Health Image Library (PHIL) — Public Domain Microscopy Images:
+  https://phil.cdc.gov/
+- CLIA Quality Control Regulations (42 CFR 493.1256) & Westgard Multirules:
+  https://www.cdc.gov/clia/
