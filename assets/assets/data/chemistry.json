@@ -1,0 +1,134 @@
+{
+  "category": "Chemistry",
+  "categoryId": "chemistry",
+  "examWeightMin": 17,
+  "examWeightMax": 22,
+  "questions": [
+    {
+      "id": "ch_001",
+      "category": "Chemistry",
+      "subtopic": "Carbohydrates & Diabetes",
+      "difficulty": 1,
+      "question": "According to the American Diabetes Association (ADA) Standards of Care, which laboratory result on an asymptomatic adult (confirmed on repeat testing) meets the diagnostic threshold for diabetes mellitus?",
+      "keywordHints": ["ADA", "diagnostic threshold", "diabetes mellitus"],
+      "options": [
+        "Fasting plasma glucose of 118 mg/dL",
+        "NGSP-certified HbA1c of 6.2%",
+        "2-hour plasma glucose of 188 mg/dL after a 75-g OGTT",
+        "Fasting plasma glucose of 132 mg/dL"
+      ],
+      "correctIndex": 3,
+      "explanation": "ADA diagnostic cutoffs for diabetes mellitus are: Fasting Plasma Glucose >= 126 mg/dL (>= 7.0 mmol/L), 2-hr 75-g OGTT >= 200 mg/dL, NGSP-certified HbA1c >= 6.5%, or random plasma glucose >= 200 mg/dL with classic hyperglycemic symptoms. Values of 118 mg/dL FPG, 6.2% HbA1c, and 188 mg/dL 2-hr OGTT fall in the prediabetes range.",
+      "clinicalPearl": "Diabetes cutoffs: FPG >= 126 mg/dL, HbA1c >= 6.5%, 2-hr OGTT >= 200 mg/dL.",
+      "sourceRef": "ADA Standards of Care in Diabetes (2025/2026); SUCCESS! (5th Ed.), Ch. 1 Clinical Chemistry, pp. 18-24",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ch_002",
+      "category": "Chemistry",
+      "subtopic": "Acid-Base & Blood Gases",
+      "difficulty": 2,
+      "question": "A patient with acute opioid overdose presents with the following arterial blood gas values: pH 7.26 (ref: 7.35–7.45), pCO2 60 mmHg (ref: 35–45), and HCO3- 26 mEq/L (ref: 22–26). How is this acid-base status classified?",
+      "keywordHints": ["pH 7.26", "pCO2 60", "HCO3- 26"],
+      "options": [
+        "Uncompensated respiratory acidosis",
+        "Fully compensated respiratory acidosis",
+        "Uncompensated metabolic acidosis",
+        "Partially compensated metabolic alkalosis"
+      ],
+      "correctIndex": 0,
+      "explanation": "A pH < 7.35 indicates acidemia. Because pCO2 is elevated (60 mmHg), the primary disorder is respiratory acidosis (hypoventilation). Because HCO3- remains within the normal reference interval (26 mEq/L), renal compensation has not yet occurred, making it uncompensated respiratory acidosis.",
+      "clinicalPearl": "ROME: Respiratory Opposite (low pH, high pCO2), Metabolic Equal (low pH, low HCO3-). Normal HCO3- means uncompensated!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 1 Clinical Chemistry, pp. 62-68; ASCP BOC MLS Content Guideline",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ch_003",
+      "category": "Chemistry",
+      "subtopic": "Electrolytes & Anion Gap",
+      "difficulty": 2,
+      "question": "A patient in the emergency department has Na+ = 138 mEq/L, K+ = 4.8 mEq/L, Cl- = 96 mEq/L, and HCO3- = 16 mEq/L. Using the standard formula without potassium, what is the anion gap and its clinical interpretation?",
+      "keywordHints": ["Na+ = 138", "Cl- = 96", "HCO3- = 16", "without potassium"],
+      "options": [
+        "12 mEq/L — normal anion gap",
+        "26 mEq/L — elevated anion gap suggesting unmeasured organic acids",
+        "30.8 mEq/L — hyperchloremic normal anion gap acidosis",
+        "16 mEq/L — decreased anion gap due to hypoalbuminemia"
+      ],
+      "correctIndex": 1,
+      "explanation": "Anion Gap = Na+ - (Cl- + HCO3-) = 138 - (96 + 16) = 138 - 112 = 26 mEq/L. Reference range without K+ is typically 8–16 mEq/L (or 7–16 mEq/L). An elevated anion gap points to accumulation of unmeasured anions such as ketones (DKA), lactate, uremia, or toxic alcohols.",
+      "clinicalPearl": "Anion Gap = Na - (Cl + HCO3). Normal is ~8–16 mEq/L; high AG points to MUDPILES (ketoacids, lactate, uremia, toxins).",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 1 Clinical Chemistry, pp. 52-57",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ch_004",
+      "category": "Chemistry",
+      "subtopic": "Lipids & Lipoproteins",
+      "difficulty": 3,
+      "question": "A fasting lipid panel yields Total Cholesterol 265 mg/dL, HDL-C 38 mg/dL, and Triglycerides 480 mg/dL. Why should the laboratory NOT report an LDL-C value calculated by the Friedewald equation?",
+      "keywordHints": ["Triglycerides 480", "Friedewald equation"],
+      "options": [
+        "Total cholesterol exceeds 250 mg/dL",
+        "HDL-C is below 40 mg/dL",
+        "Triglycerides exceed 400 mg/dL, invalidating the VLDL estimation (TG/5)",
+        "Friedewald calculation is only valid on non-fasting capillary samples"
+      ],
+      "correctIndex": 2,
+      "explanation": "The Friedewald equation (LDL = TC - HDL - TG/5) estimates VLDL-C as TG/5. When triglycerides exceed 400 mg/dL, chylomicrons and triglyceride-rich lipoproteins alter the TG:cholesterol ratio, making the formula inaccurate. A direct homogeneous LDL assay or ultracentrifugation is required.",
+      "clinicalPearl": "Friedewald LDL = TC - HDL - (TG / 5) is INVALID whenever Triglycerides > 400 mg/dL!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 1 Clinical Chemistry, pp. 30-35; ASCP BOC MLS Content Guideline",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ch_005",
+      "category": "Chemistry",
+      "subtopic": "Cardiac Biomarkers",
+      "difficulty": 3,
+      "question": "Which laboratory biomarker is recommended as the gold-standard test for diagnosing acute myocardial infarction (AMI) due to its near-complete cardiac tissue specificity and sustained elevation over several days?",
+      "keywordHints": ["gold-standard", "acute myocardial infarction", "cardiac tissue specificity"],
+      "options": [
+        "Serum myoglobin",
+        "Total creatine kinase (CK)",
+        "High-sensitivity cardiac troponin (hs-cTnI or hs-cTnT)",
+        "Lactate dehydrogenase isoenzyme LD-1"
+      ],
+      "correctIndex": 2,
+      "explanation": "High-sensitivity cardiac troponin I (hs-cTnI) and T (hs-cTnT) are the preferred biomarkers for detecting myocardial injury and diagnosing AMI. Unlike myoglobin and total CK (which are abundant in skeletal muscle), cardiac troponins rise within 1–3 hours on hs assays and remain elevated for 4–10 days.",
+      "clinicalPearl": "Cardiac troponin (cTnI/cTnT) beats CK-MB and myoglobin for both myocardial specificity and diagnostic window.",
+      "sourceRef": "Fourth Universal Definition of MI; SUCCESS! (5th Ed.), Ch. 1, pp. 82-86",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "ch_fc_001",
+      "subtopic": "Carbohydrates & Diabetes",
+      "front": "ADA Diabetes Mellitus Diagnostic Cutoffs (3 Key Numbers)",
+      "back": "Fasting Plasma Glucose >= 126 mg/dL | 2-hr 75g OGTT >= 200 mg/dL | NGSP-certified HbA1c >= 6.5%. (HbA1c is unreliable in hemolytic anemias or altered RBC lifespan.)",
+      "audioScript": "Lock in the three ADA diabetes numbers: Fasting glucose 126 or higher, 2-hour OGTT 200 or higher, and HbA1c 6.5 percent or higher!",
+      "sourceRef": "ADA Standards of Care (2025/2026)"
+    },
+    {
+      "id": "ch_fc_002",
+      "subtopic": "Acid-Base & Blood Gases",
+      "front": "Quick Acid-Base Solver (ROME Rule)",
+      "back": "Respiratory = Opposite (pH down, pCO2 up = acidosis; pH up, pCO2 down = alkalosis). Metabolic = Equal (pH & HCO3- move in the same direction). Normal pH with abnormal both = Fully Compensated.",
+      "audioScript": "Use ROME for blood gases: Respiratory moves Opposite to pH, while Metabolic moves Equal with pH!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 1, pp. 62-68"
+    },
+    {
+      "id": "ch_fc_003",
+      "subtopic": "Lipids & Lipoproteins",
+      "front": "Friedewald Formula & Its #1 Exam Trap",
+      "back": "LDL-C = Total Cholesterol - HDL-C - (Triglycerides / 5). Exam trap: CANNOT be used if Triglycerides > 400 mg/dL (use direct LDL assay instead).",
+      "audioScript": "Always check triglycerides first! If triglycerides are above 400 milligrams per deciliter, do not use the Friedewald formula for LDL.",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 1, pp. 30-35"
+    }
+  ]
+}

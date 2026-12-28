@@ -1,0 +1,134 @@
+{
+  "category": "Hematology",
+  "categoryId": "hematology",
+  "examWeightMin": 17,
+  "examWeightMax": 22,
+  "questions": [
+    {
+      "id": "hm_001",
+      "category": "Hematology",
+      "subtopic": "Red Cell Disorders & Indices",
+      "difficulty": 1,
+      "question": "A 29-year-old woman has Hgb 8.6 g/dL, MCV 69 fL, MCHC 29.5 g/dL, RDW 19.2% (elevated), serum ferritin 7 ng/mL (low), and elevated TIBC. Which diagnosis best matches these laboratory findings?",
+      "keywordHints": ["MCV 69 fL", "RDW 19.2%", "ferritin 7 ng/mL", "elevated TIBC"],
+      "options": [
+        "Beta-thalassemia minor",
+        "Iron deficiency anemia",
+        "Anemia of chronic inflammation",
+        "Vitamin B12 deficiency megaloblastic anemia"
+      ],
+      "correctIndex": 1,
+      "explanation": "Iron deficiency anemia produces microcytic (low MCV), hypochromic (low MCHC) red cells with an elevated RDW, markedly decreased ferritin (depleted iron stores), and elevated TIBC. Beta-thalassemia minor typically shows normal ferritin and normal RDW, while anemia of chronic disease displays normal/high ferritin and low TIBC.",
+      "clinicalPearl": "Low MCV + HIGH RDW + LOW Ferritin + HIGH TIBC = classic Iron Deficiency Anemia!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 2 Hematology, pp. 245-251; ASCP BOC MLS Content Guideline",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "hm_002",
+      "category": "Hematology",
+      "subtopic": "Acute Leukemias & Cytogenetics",
+      "difficulty": 2,
+      "question": "A bone marrow aspirate reveals hypergranular abnormal promyelocytes packed with bundles of Auer rods ('faggot cells'), strong myeloperoxidase (MPO) positivity, and t(15;17)(q24;q21) PML::RARA rearrangement. Which urgent hematologic complication is most closely associated with this leukemia?",
+      "keywordHints": ["bundles of Auer rods", "t(15;17)", "PML::RARA"],
+      "options": [
+        "Disseminated intravascular coagulation (DIC)",
+        "Cold agglutinin hemolytic crisis",
+        "Polycythemia vera hyperviscosity",
+        "Severe isolated erythrocytosis"
+      ],
+      "correctIndex": 0,
+      "explanation": "Acute promyelocytic leukemia (APL) with PML::RARA t(15;17) releases procoagulant tissue factor and fibrinolytic enzymes from abundant primary granules, creating a high risk for life-threatening DIC. It responds dramatically to all-trans retinoic acid (ATRA) differentiation therapy.",
+      "clinicalPearl": "t(15;17) PML::RARA = Acute Promyelocytic Leukemia (APL) -> Bundles of Auer rods -> High risk of DIC!",
+      "sourceRef": "WHO Classification of Hematolymphoid Tumors; SUCCESS! (5th Ed.), Ch. 2, pp. 276-282",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "hm_003",
+      "category": "Hematology",
+      "subtopic": "Hemostasis & Mixing Studies",
+      "difficulty": 2,
+      "question": "A preoperative patient has a normal PT (12.1 sec) and a prolonged aPTT (62.0 sec). A 1:1 mixing study with normal pooled plasma corrects the aPTT to 32.0 sec immediately and remains 33.0 sec after 2 hours of incubation at 37°C. What does this pattern indicate?",
+      "keywordHints": ["normal PT", "prolonged aPTT", "corrects", "remains 33.0 sec after 2 hours"],
+      "options": [
+        "A time-dependent Factor VIII inhibitor",
+        "Lupus anticoagulant interfering with phospholipids",
+        "A deficiency of an intrinsic pathway coagulation factor (VIII, IX, XI, or XII)",
+        "Factor VII deficiency in the extrinsic pathway"
+      ],
+      "correctIndex": 2,
+      "explanation": "An isolated prolonged aPTT with normal PT localizes to the intrinsic pathway (Factors XII, XI, IX, VIII). Correction in a 1:1 mix that stays corrected after 2-hour incubation at 37°C indicates a factor deficiency. In contrast, Factor VIII inhibitors typically prolong the incubated mix, and lupus anticoagulants fail to correct immediately.",
+      "clinicalPearl": "1:1 mix corrects & STAYS corrected after 37°C incubation = Factor Deficiency. Prolongs after incubation = Factor VIII inhibitor!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 3 Hemostasis, pp. 386-392; ASCP BOC MLS Content Guideline",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "hm_004",
+      "category": "Hematology",
+      "subtopic": "Platelet Function & vWD",
+      "difficulty": 3,
+      "question": "A patient with mucocutaneous bleeding has a normal platelet count and normal morphology. Platelet aggregation is normal with ADP, collagen, and epinephrine, but absent with ristocetin. Adding normal plasma restores ristocetin-induced aggregation. What is the most likely disorder?",
+      "keywordHints": ["absent with ristocetin", "Adding normal plasma restores"],
+      "options": [
+        "Glanzmann thrombasthenia",
+        "Bernard-Soulier syndrome",
+        "von Willebrand disease",
+        "Aspirin-induced cyclooxygenase inhibition"
+      ],
+      "correctIndex": 2,
+      "explanation": "Both von Willebrand disease (vWD) and Bernard-Soulier syndrome (GPIb deficiency) show impaired ristocetin-induced platelet aggregation (RIPA). However, adding normal plasma supplies functional von Willebrand factor and corrects vWD, whereas Bernard-Soulier does NOT correct because the defect lies on the platelet membrane itself (and features giant platelets).",
+      "clinicalPearl": "Abnormal Ristocetin that CORRECTS with normal plasma = von Willebrand disease. Does NOT correct (+ giant platelets) = Bernard-Soulier!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 3 Hemostasis, pp. 380-385",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "hm_005",
+      "category": "Hematology",
+      "subtopic": "Hemoglobinopathies",
+      "difficulty": 3,
+      "question": "Cellulose acetate hemoglobin electrophoresis at alkaline pH (8.4) demonstrates a prominent band migrating in the 'S' position. When confirmatory citrate agar electrophoresis at acid pH (6.0–6.2) is performed, the unknown hemoglobin migrates together with HbA rather than in the HbS position. Which hemoglobin variant is most likely present?",
+      "keywordHints": ["alkaline pH", "'S' position", "citrate agar", "migrates together with HbA"],
+      "options": [
+        "Hemoglobin S",
+        "Hemoglobin C",
+        "Hemoglobin D or Hemoglobin G",
+        "Hemoglobin F"
+      ],
+      "correctIndex": 2,
+      "explanation": "On alkaline electrophoresis (pH 8.4), HbS, HbD, and HbG comigrate in the 'S' band. Confirmatory acid citrate agar electrophoresis (pH 6.0–6.2) separates them: true HbS migrates in its distinct 'S' position, while HbD and HbG migrate with HbA (and give a negative solubility test).",
+      "clinicalPearl": "Alkaline pH (C-S-F-A from cathode to anode): S, D, and G overlap! Acid citrate agar separates true S from D/G (D & G move with A).",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 2 Hematology, pp. 256-261",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "hm_fc_001",
+      "subtopic": "Red Cell Disorders & Indices",
+      "front": "Iron Deficiency Anemia vs. Beta-Thalassemia Minor",
+      "back": "IDA: Low MCV, High RDW, Low Ferritin, High TIBC, Low RBC count. Beta-Thalassemia Minor: Very low MCV, Normal RDW, Normal/High Ferritin, Normal/High RBC count, elevated HbA2.",
+      "audioScript": "Compare microcytic anemias cleanly: Iron deficiency has high RDW and low ferritin, whereas beta-thalassemia minor has normal RDW, normal ferritin, and high HbA2!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 2, pp. 245-251"
+    },
+    {
+      "id": "hm_fc_002",
+      "subtopic": "Hemostasis & Mixing Studies",
+      "front": "1:1 Coagulation Mixing Study Decision Tree",
+      "back": "Corrects immediately & after 2-hr 37°C incubation = Factor Deficiency. Corrects immediately but prolongs after incubation = Factor VIII Inhibitor. Fails to correct immediately = Lupus Anticoagulant or immediate inhibitor.",
+      "audioScript": "In a 1-to-1 mixing study, sustained correction points to a factor deficiency, while re-prolongation after 2 hours at 37 degrees is classic for a Factor 8 inhibitor!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 3, pp. 386-392"
+    },
+    {
+      "id": "hm_fc_003",
+      "subtopic": "Hemoglobinopathies",
+      "front": "Alkaline vs. Acid Hemoglobin Electrophoresis",
+      "back": "Alkaline (pH 8.4): C/E/O/A2 co-migrate; S/D/G co-migrate. Acid citrate agar (pH 6.0–6.2): True C and S separate cleanly, while E/O/D/G migrate with HbA!",
+      "audioScript": "Remember the classic hemoglobin pairing: use acid citrate agar to separate true Hemoglobin S from D and G, and true Hemoglobin C from E and O!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 2, pp. 256-261"
+    }
+  ]
+}

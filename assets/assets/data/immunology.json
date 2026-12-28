@@ -1,0 +1,134 @@
+{
+  "category": "Immunology",
+  "categoryId": "immunology",
+  "examWeightMin": 5,
+  "examWeightMax": 10,
+  "questions": [
+    {
+      "id": "im_001",
+      "category": "Immunology",
+      "subtopic": "Immunoglobulins",
+      "difficulty": 1,
+      "question": "Which immunoglobulin class circulates predominantly as a pentamer joined by a J chain, appears first during a primary immune response, and is the most potent activator of the classical complement pathway?",
+      "keywordHints": ["pentamer", "primary immune response", "classical complement"],
+      "options": [
+        "IgG",
+        "IgA",
+        "IgM",
+        "IgE"
+      ],
+      "correctIndex": 2,
+      "explanation": "IgM exists in serum as a large pentamer (10 antigen-binding sites) linked by a J chain. It is the first immunoglobulin synthesized in a primary humoral response and requires only a single pentamer bound to antigen to fix C1q and trigger the classical complement cascade.",
+      "clinicalPearl": "IgM = Mega pentamer! First in primary response, best classical complement fixer, does NOT cross the placenta.",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 4 Immunology and Serology, pp. 426-431; ASCP BOC MLS Content Guideline",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "im_002",
+      "category": "Immunology",
+      "subtopic": "Autoimmune Disease Serology",
+      "difficulty": 2,
+      "question": "A patient with malar rash, arthralgia, and proteinuria has a high-titer homogeneous/peripheral ANA on HEp-2 cells. Which pair of confirmatory autoantibodies provides the highest specificity for Systemic Lupus Erythematosus (SLE)?",
+      "keywordHints": ["highest specificity", "Systemic Lupus Erythematosus", "ANA"],
+      "options": [
+        "Anti-CCP and Rheumatoid Factor",
+        "Anti-dsDNA and Anti-Smith (anti-Sm)",
+        "Anti-SSA (Ro) and Anti-SSB (La)",
+        "Anti-centromere and Anti-Scl-70"
+      ],
+      "correctIndex": 1,
+      "explanation": "While ANA is the sensitive initial screening test for SLE, anti-double-stranded DNA (anti-dsDNA, correlates with lupus nephritis disease activity) and anti-Smith (anti-Sm) are the hallmark autoantibodies with highest specificity for SLE.",
+      "clinicalPearl": "ANA = Sensitive screen for SLE. Anti-dsDNA & Anti-Sm = Specific confirmation for SLE!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 4 Immunology and Serology, pp. 444-450",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "im_003",
+      "category": "Immunology",
+      "subtopic": "Viral Hepatitis Serology",
+      "difficulty": 2,
+      "question": "A healthcare worker's pre-employment Hepatitis B panel shows: HBsAg Negative, Anti-HBc (Total) Negative, and Anti-HBs Positive (>100 mIU/mL). How should these findings be interpreted?",
+      "keywordHints": ["HBsAg Negative", "Anti-HBc (Total) Negative", "Anti-HBs Positive"],
+      "options": [
+        "Acute Hepatitis B infection in the window period",
+        "Chronic active Hepatitis B carrier state",
+        "Immunity due to Hepatitis B vaccination",
+        "Immunity following resolved natural Hepatitis B infection"
+      ],
+      "correctIndex": 2,
+      "explanation": "Recombinant Hepatitis B vaccine contains only purified HBsAg, so vaccinated individuals develop ONLY Anti-HBs while remaining Anti-HBc negative. In contrast, immunity from a past natural infection produces both Anti-HBs AND Anti-HBc positive.",
+      "clinicalPearl": "Anti-HBs (+) ALONE = Vaccinated! Anti-HBs (+) + Anti-HBc (+) = Recovered from natural infection!",
+      "sourceRef": "CDC Hepatitis B Serology Interpretation; SUCCESS! (5th Ed.), Ch. 4, pp. 458-463",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "im_004",
+      "category": "Immunology",
+      "subtopic": "Hypersensitivity Reactions",
+      "difficulty": 3,
+      "question": "A Mantoux tuberculin skin test (PPD) yields 16 mm of induration at 48 hours. Which immune mechanism mediates this reaction?",
+      "keywordHints": ["Mantoux tuberculin", "48 hours", "induration"],
+      "options": [
+        "Type I — IgE-mediated mast cell degranulation",
+        "Type II — Antibody-mediated complement lysis of target cells",
+        "Type III — Immune complex deposition activating neutrophils",
+        "Type IV — T-cell-mediated delayed-type hypersensitivity"
+      ],
+      "correctIndex": 3,
+      "explanation": "The PPD tuberculin test and contact dermatitis (e.g., poison ivy, nickel) are classic Type IV (cell-mediated / delayed-type) hypersensitivity reactions driven by sensitized Th1 CD4+ T cells releasing cytokines (IFN-gamma) that recruit macrophages over 48–72 hours, without antibody involvement.",
+      "clinicalPearl": "ACID mnemonic: Type I Anaphylactic (IgE), Type II Cytotoxic (IgG/IgM), Type III Immune complex, Type IV Delayed (T-cells, NO antibodies).",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 4 Immunology and Serology, pp. 438-442",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "im_005",
+      "category": "Immunology",
+      "subtopic": "HIV Diagnostic Algorithm",
+      "difficulty": 3,
+      "question": "Under the CDC/APHL laboratory HIV diagnostic algorithm, a serum sample is repeatedly reactive on a 4th-generation HIV-1/2 antigen/antibody combination immunoassay. What is the required next step?",
+      "keywordHints": ["CDC/APHL", "4th-generation", "next step"],
+      "options": [
+        "Report the patient as confirmed HIV-1 positive immediately",
+        "Perform an HIV-1/HIV-2 antibody differentiation immunoassay",
+        "Perform a traditional HIV-1 Western blot",
+        "Repeat the same 4th-generation test in 6 months"
+      ],
+      "correctIndex": 1,
+      "explanation": "The CDC/APHL algorithm replaced the Western blot with an HIV-1/HIV-2 antibody differentiation immunoassay after a reactive 4th-generation Ag/Ab screen. If the differentiation assay is nonreactive or indeterminate, an HIV-1 RNA NAT is performed to detect acute p24-positive/antibody-negative infection.",
+      "clinicalPearl": "CDC HIV Algorithm: Step 1 = 4th-gen Ag/Ab -> Step 2 = HIV-1/2 Ab Differentiation -> Step 3 (if negative/indeterminate) = HIV-1 RNA NAT!",
+      "sourceRef": "CDC/APHL HIV Laboratory Testing Guidelines; SUCCESS! (5th Ed.), Ch. 4, pp. 464-467",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "im_fc_001",
+      "subtopic": "Immunoglobulins",
+      "front": "GAMED Immunoglobulin Superpowers",
+      "back": "IgG: Highest serum concentration, crosses placenta, secondary response. IgA: Secretory dimer in mucosa. IgM: Primary pentamer, #1 complement fixer. IgE: Allergies & parasites (mast cells). IgD: B-cell surface receptor.",
+      "audioScript": "Remember GAMED: IgG crosses the placenta, IgA guards mucosal secretions, IgM leads the primary response, IgE drives allergies and fights parasites, and IgD sits on B cells!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 4, pp. 426-431"
+    },
+    {
+      "id": "im_fc_002",
+      "subtopic": "Viral Hepatitis Serology",
+      "front": "Hepatitis B Serology Fast Decoder",
+      "back": "Vaccinated: Anti-HBs (+) ONLY. Resolved Natural: Anti-HBs (+) & Anti-HBc (+). Acute: HBsAg (+) & IgM Anti-HBc (+). Window Period: IgM Anti-HBc (+) ONLY.",
+      "audioScript": "Hepatitis B shortcut: Anti-HBs alone means vaccinated; IgM Anti-HBc alone catches the acute window period!",
+      "sourceRef": "CDC Hepatitis B Guidelines"
+    },
+    {
+      "id": "im_fc_003",
+      "subtopic": "Hypersensitivity Reactions",
+      "front": "Hypersensitivity Types I–IV (ACID)",
+      "back": "I = Anaphylaxis/Allergy (IgE, mast cells). II = Cytotoxic (IgG/IgM, e.g., HTR, AIHA). III = Immune Complexes (e.g., SLE, Arthus). IV = Delayed Cell-Mediated (T cells, e.g., PPD, poison ivy).",
+      "audioScript": "Use ACID for hypersensitivity: Type 1 Anaphylaxis, Type 2 Cytotoxic, Type 3 Immune complex, and Type 4 Delayed T-cell!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 4, pp. 438-442"
+    }
+  ]
+}

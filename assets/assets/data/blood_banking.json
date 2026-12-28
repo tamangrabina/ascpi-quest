@@ -1,0 +1,134 @@
+{
+  "category": "Blood Banking",
+  "categoryId": "blood_banking",
+  "examWeightMin": 17,
+  "examWeightMax": 22,
+  "questions": [
+    {
+      "id": "bb_001",
+      "category": "Blood Banking",
+      "subtopic": "ABO Discrepancies",
+      "difficulty": 1,
+      "question": "A patient's forward ABO grouping shows 4+ agglutination with anti-A and 0 with anti-B. Reverse grouping shows 1+ agglutination with A1 reagent red cells and 4+ with B cells at immediate spin. What is the most likely cause of this discrepancy?",
+      "keywordHints": ["forward", "1+ agglutination with A1", "anti-A"],
+      "options": [
+        "Acquired B antigen due to colonic bacterial deacetylation",
+        "Group A2 individual possessing an anti-A1 antibody",
+        "Rouleaux formation caused by hypergammaglobulinemia",
+        "Cold autoantibody reacting with all adult reagent red cells"
+      ],
+      "correctIndex": 1,
+      "explanation": "Approximately 1–8% of A2 individuals produce anti-A1, which reacts weakly to moderately with A1 reagent cells in reverse typing while forward typing appears as group A. Confirm by testing patient RBCs with Dolichos biflorus lectin (negative) and retesting serum against A2 reagent cells (negative).",
+      "clinicalPearl": "When a group A patient has an unexpected reaction ONLY with A1 cells in reverse typing, think A2 subgroup with anti-A1 and confirm with Dolichos biflorus lectin.",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (5th Ed.), Ch. 5 Immunohematology, pp. 500-505; ASCP BOC MLS Content Guideline",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "bb_002",
+      "category": "Blood Banking",
+      "subtopic": "Donor Eligibility",
+      "difficulty": 2,
+      "question": "Under current FDA and AABB whole blood donor eligibility standards, what is the minimum hemoglobin requirement for an allogeneic male donor and the minimum waiting interval before donating whole blood again?",
+      "keywordHints": ["FDA and AABB", "male donor", "waiting interval"],
+      "options": [
+        "12.0 g/dL minimum hemoglobin; 42-day waiting interval",
+        "12.5 g/dL minimum hemoglobin; 56-day waiting interval",
+        "13.0 g/dL minimum hemoglobin; 56-day waiting interval",
+        "13.5 g/dL minimum hemoglobin; 84-day waiting interval"
+      ],
+      "correctIndex": 2,
+      "explanation": "FDA regulations and AABB standards require a minimum hemoglobin of 13.0 g/dL (Hct >= 39%) for allogeneic male whole blood donors and 12.5 g/dL (Hct >= 38%) for female donors (some centers with FDA-approved iron safeguards allow 12.0–12.5 g/dL for females). Whole blood donations require at least 56 days (8 weeks) between collections.",
+      "clinicalPearl": "Male whole blood donors need >= 13.0 g/dL Hgb (female >= 12.5 g/dL), and whole blood takes 8 weeks (56 days) to wait between donations.",
+      "sourceRef": "FDA/AABB Donor Eligibility Standards (2024-2025); SUCCESS! (5th Ed.), Ch. 5, pp. 524-527",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "bb_003",
+      "category": "Blood Banking",
+      "subtopic": "Rh Blood Group System",
+      "difficulty": 2,
+      "question": "A first-time blood donor's red cells show 0 reactivity with anti-D at immediate spin, but demonstrate 2+ agglutination after incubation at 37°C and conversion to the antiglobulin (AHG) phase with a valid negative Rh control. How must this donor unit be labeled?",
+      "keywordHints": ["blood donor", "antiglobulin (AHG) phase", "labeled"],
+      "options": [
+        "Rh-negative, suitable for all Rh-negative recipients",
+        "Rh-positive, because the unit carries the weak D antigen",
+        "Quarantined and discarded due to an invalid Rh control",
+        "Group O negative emergency release only"
+      ],
+      "correctIndex": 1,
+      "explanation": "Donor red cells that react with anti-D only at the AHG phase possess the weak D phenotype. Because weak D donor cells carry D antigen epitopes capable of alloimmunizing an Rh-negative recipient, AABB standards require weak D donor units to be labeled Rh-positive.",
+      "clinicalPearl": "Weak D DONOR = label Rh-positive! Always protect Rh-negative recipients from D-antigen exposure.",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 5 Immunohematology, pp. 506-510; AABB Standards",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "bb_004",
+      "category": "Blood Banking",
+      "subtopic": "HDFN & RhIG Calculation",
+      "difficulty": 3,
+      "question": "A Kleihauer-Betke acid elution test performed on a postpartum Rh-negative mother who delivered an Rh-positive infant reveals 1.2% fetal cells in the maternal circulation. Assuming a 5,000 mL maternal blood volume, how many standard 300-mcg vials of RhIG should be administered?",
+      "keywordHints": ["1.2% fetal cells", "5,000 mL", "300-mcg vials"],
+      "options": [
+        "1 vial",
+        "2 vials",
+        "3 vials",
+        "4 vials"
+      ],
+      "correctIndex": 2,
+      "explanation": "Volume of fetal whole blood = (% fetal cells) x 50 = 1.2 x 50 = 60 mL. One 300-mcg vial of RhIG covers 30 mL of fetal whole blood (or 15 mL packed fetal RBCs): 60 / 30 = 2.0 vials. Per AABB rounding rules, when the decimal is < 0.5, round down and add 1 safety vial: 2 + 1 = 3 vials.",
+      "clinicalPearl": "Fetal bleed (mL) = % fetal cells x 50. Divide by 30 mL/vial, then apply rounding rule (<0.5 round down + 1; >=0.5 round up + 1).",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 5 Immunohematology, pp. 534-537; AABB Technical Manual",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "bb_005",
+      "category": "Blood Banking",
+      "subtopic": "Antibody Identification",
+      "difficulty": 3,
+      "question": "Ten days after receiving two units of packed RBCs, a patient develops hemoglobinuria, elevated indirect bilirubin, and a newly positive DAT (C3d+). Panel testing reveals an IgG antibody that reacts 3+ with homozygous cells, 1+ with heterozygous cells, and shows enhanced reactivity after ficin enzyme treatment. Which antibody best fits this profile?",
+      "keywordHints": ["Ten days after", "C3d+", "enhanced reactivity after ficin", "homozygous"],
+      "options": [
+        "Anti-Fya",
+        "Anti-M",
+        "Anti-Jka",
+        "Anti-S"
+      ],
+      "correctIndex": 2,
+      "explanation": "Kidd antibodies (anti-Jka, anti-Jkb) are notorious causes of delayed hemolytic transfusion reactions (DHTR). They show marked dosage, bind complement (often C3d+ on DAT), drop rapidly below detectable titers, and are enhanced by proteolytic enzymes like ficin/papain. In contrast, Fya, M, and S antigens are destroyed by ficin.",
+      "clinicalPearl": "Kidd = Killer delayed HTR + Complement binder + Dosage + Enhanced by enzymes (Fya/Fyb/M/N/S are destroyed by enzymes).",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 5 Immunohematology, pp. 512-519; ASCP BOC MLS Content Guideline",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    }
+  ],
+  "flashcards": [
+    {
+      "id": "bb_fc_001",
+      "subtopic": "ABO Discrepancies",
+      "front": "How do you distinguish an A2 with anti-A1 discrepancy from rouleaux?",
+      "back": "A2 with anti-A1 reacts ONLY with A1 cells in reverse typing (Dolichos biflorus lectin negative on patient RBCs). Rouleaux affects ALL serum tests and disperses with saline replacement.",
+      "audioScript": "Remember Raveena: if a group A patient reacts unexpectedly with A1 cells in reverse typing, test with Dolichos biflorus lectin to confirm subgroup A2 with anti-A1!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 5, pp. 500-505"
+    },
+    {
+      "id": "bb_fc_002",
+      "subtopic": "Donor Eligibility",
+      "front": "FDA/AABB Whole Blood Donor Minimum Hgb & Inter-Donation Interval",
+      "back": "Males: >= 13.0 g/dL (Hct >= 39%). Females: >= 12.5 g/dL (Hct >= 38%). Whole blood wait interval: 56 days (8 weeks). Donor risk screening now uses Individual Donor Assessment (IDA).",
+      "audioScript": "For whole blood donation, men need at least 13.0 grams per deciliter hemoglobin, women need at least 12.5, and the wait between donations is 56 days or 8 weeks.",
+      "sourceRef": "FDA/AABB Standards (2024-2025)"
+    },
+    {
+      "id": "bb_fc_003",
+      "subtopic": "Antibody Identification",
+      "front": "Enzyme Effects (Ficin / Papain) on Blood Group Antigens",
+      "back": "ENHANCED: Rh, Kidd (Jk), Lewis, P1, I. DESTROYED: Duffy (Fya, Fyb), M, N, S, s (mnemonic: 'MNS and Duffy get Destroyed by enzymes').",
+      "audioScript": "Quick enzyme pearl: Ficin and papain destroy Duffy and MNS antigens, while enhancing Rh, Kidd, and Lewis reactions!",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 5, pp. 514-518"
+    }
+  ]
+}
