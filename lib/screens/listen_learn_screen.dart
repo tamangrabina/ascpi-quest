@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:ascpi_quest/models/category_info.dart';
 import 'package:ascpi_quest/models/mascot.dart';
@@ -24,9 +25,14 @@ class _AudioItem {
   });
 }
 
-/// Hands-Free "Listen & Learn" Audio Mode powered by Sherpa-ONNX (Native)
-/// or Web Speech API (Web preview). Reads facts & Q&A pairs aloud with a
-/// 3-second thinking countdown before revealing the answer.
+/// Hands-Free "Listen & Learn" Audio Mode powered by multi-speaker Sherpa-ONNX (Native)
+/// or Web Speech API (Web preview).
+///
+/// In Family Rotation Mode (default ON):
+/// - Ram reads the clinical concept / prompt
+/// - 3-second thinking pause countdown
+/// - Utsav or Shanti Maya alternates reading the explanation & answer
+/// - A randomly chosen sister (Sabina / Sunita / Anita) delivers an upbeat cheer!
 class ListenLearnScreen extends StatefulWidget {
   final AppState appState;
   final String categoryId;
@@ -42,14 +48,24 @@ class ListenLearnScreen extends StatefulWidget {
 }
 
 class _ListenLearnScreenState extends State<ListenLearnScreen> {
+  final Random _rng = Random();
   late final CategoryInfo _category;
   late final List<_AudioItem> _items;
   int _index = 0;
   bool _isPlaying = false;
   bool _showAnswer = false;
   int _thinkingCountdown = 0; // 3 -> 2 -> 1 -> 0
-  MascotId _speaker = MascotId.ram;
+  bool _familyRotation = true;
+  MascotId _manualSpeaker = MascotId.ram;
+  MascotId _currentSpeaker = MascotId.ram;
+  String _speakerRoleBanner = 'Ram · Reading clinical prompt';
   Timer? _timer;
+
+  static const List<String> _sisterCheers = [
+    'Boom! Another ASCPi pearl locked in, Raveena!',
+    'You are glowing! Keep absorbing these high-yield facts!',
+    'Next card coming up—you are going to ace this exam!',
+  ];
 
   @override
   void initState() {
@@ -89,6 +105,14 @@ class _ListenLearnScreenState extends State<ListenLearnScreen> {
     super.dispose();
   }
 
+  MascotId get _promptSpeaker =>
+      _familyRotation ? MascotId.ram : _manualSpeaker;
+
+  MascotId get _answerSpeaker {
+    if (!_familyRotation) return _manualSpeaker;
+    return _index.isEven ? MascotId.utsav : MascotId.shantiMaya;
+  }
+
   void _startAutoPlay() {
     if (_items.isEmpty) return;
     _timer?.cancel();
@@ -96,13 +120,16 @@ class _ListenLearnScreenState extends State<ListenLearnScreen> {
       _isPlaying = true;
       _showAnswer = false;
       _thinkingCountdown = 3;
+      _currentSpeaker = _promptSpeaker;
+      _speakerRoleBanner =
+          '${kMascots[_promptSpeaker]!.displayName} · Reading clinical concept';
     });
     _speakCurrentPrompt();
   }
 
   Future<void> _speakCurrentPrompt() async {
     final item = _items[_index];
-    await widget.appState.voice.speakAsMascot(_speaker, item.audioPrompt);
+    await widget.appState.voice.speak(_promptSpeaker, item.audioPrompt);
     if (!mounted || !_isPlaying) return;
 
     // 3-second thinking pause countdown before revealing answer
@@ -116,20 +143,40 @@ class _ListenLearnScreenState extends State<ListenLearnScreen> {
         setState(() => _thinkingCountdown -= 1);
       } else {
         t.cancel();
+        final ansSpeaker = _answerSpeaker;
         setState(() {
           _thinkingCountdown = 0;
           _showAnswer = true;
+          _currentSpeaker = ansSpeaker;
+          _speakerRoleBanner =
+              '${kMascots[ansSpeaker]!.displayName} · Explaining answer & clinical pearl';
         });
-        await widget.appState.voice.speakAsMascot(_speaker, item.audioAnswer);
+        await widget.appState.voice.speak(ansSpeaker, item.audioAnswer);
         if (!mounted || !_isPlaying) return;
-        _timer = Timer(const Duration(seconds: 5), () {
+
+        // Sister Hype Squad victory cheer before advancing!
+        _timer = Timer(const Duration(seconds: 4), () async {
           if (!mounted || !_isPlaying) return;
-          if (_index + 1 < _items.length) {
-            setState(() => _index += 1);
-            _startAutoPlay();
-          } else {
-            setState(() => _isPlaying = false);
+          if (_familyRotation) {
+            final sister = kSisterSquad[_rng.nextInt(kSisterSquad.length)];
+            final cheer = _sisterCheers[_rng.nextInt(_sisterCheers.length)];
+            setState(() {
+              _currentSpeaker = sister;
+              _speakerRoleBanner =
+                  '${kMascots[sister]!.displayName} · Sister Hype Cheer!';
+            });
+            await widget.appState.voice.speak(sister, cheer);
+            if (!mounted || !_isPlaying) return;
           }
+          _timer = Timer(const Duration(seconds: 2), () {
+            if (!mounted || !_isPlaying) return;
+            if (_index + 1 < _items.length) {
+              setState(() => _index += 1);
+              _startAutoPlay();
+            } else {
+              setState(() => _isPlaying = false);
+            }
+          });
         });
       }
     });
@@ -167,47 +214,54 @@ class _ListenLearnScreenState extends State<ListenLearnScreen> {
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 720),
+            constraints: const BoxConstraints(maxWidth: 740),
             child: Padding(
               padding: const EdgeInsets.all(20),
               child: Column(
                 children: [
-                  // Voice profile selector
+                  // Family Audio Rotation toggle + manual speaker override
                   Row(
                     children: [
-                      const Text(
-                        'Tutor Voice:',
-                        style: TextStyle(fontWeight: FontWeight.w800),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Row(
-                            children: voiceSpeakers.map((m) {
-                              final selected = m == _speaker;
-                              final profile = kMascots[m]!;
-                              return Padding(
-                                padding: const EdgeInsets.only(right: 8),
-                                child: ChoiceChip(
-                                  avatar: MascotFaceBadge(
-                                    mascotId: m,
-                                    size: 24,
-                                    showBorder: false,
-                                    animatePop: false,
-                                  ),
-                                  label: Text(profile.displayName),
-                                  selected: selected,
-                                  onSelected: (_) =>
-                                      setState(() => _speaker = m),
-                                ),
-                              );
-                            }).toList(),
-                          ),
-                        ),
+                      FilterChip(
+                        avatar: const Icon(Icons.groups_rounded, size: 18),
+                        label: const Text('Family Rotation (Ram → Utsav/Mom → Sisters)'),
+                        selected: _familyRotation,
+                        onSelected: (v) => setState(() {
+                          _familyRotation = v;
+                          _currentSpeaker = _promptSpeaker;
+                        }),
                       ),
                     ],
                   ),
+                  if (!_familyRotation) ...[
+                    const SizedBox(height: 8),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: voiceSpeakers.map((m) {
+                          final selected = m == _manualSpeaker;
+                          final profile = kMascots[m]!;
+                          return Padding(
+                            padding: const EdgeInsets.only(right: 8),
+                            child: ChoiceChip(
+                              avatar: MascotFaceBadge(
+                                mascotId: m,
+                                size: 24,
+                                showBorder: false,
+                                animatePop: false,
+                              ),
+                              label: Text(profile.displayName),
+                              selected: selected,
+                              onSelected: (_) => setState(() {
+                                _manualSpeaker = m;
+                                _currentSpeaker = m;
+                              }),
+                            ),
+                          );
+                        }).toList(),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 8),
                   Align(
                     alignment: Alignment.centerLeft,
@@ -220,7 +274,7 @@ class _ListenLearnScreenState extends State<ListenLearnScreen> {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 14),
 
                   // Audio card
                   Expanded(
@@ -239,11 +293,22 @@ class _ListenLearnScreenState extends State<ListenLearnScreen> {
                         child: Column(
                           children: [
                             MascotStage(
-                              mascotId: _speaker,
+                              mascotId: _currentSpeaker,
                               pose: _isPlaying
                                   ? MascotPose.cheering
                                   : MascotPose.idle,
-                              height: 120,
+                              height: 124,
+                              showConfetti:
+                                  kSisterSquad.contains(_currentSpeaker),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              _speakerRoleBanner,
+                              style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                fontSize: 12.5,
+                                color: kMascots[_currentSpeaker]!.primaryColor,
+                              ),
                             ),
                             const SizedBox(height: 10),
                             Container(
@@ -331,9 +396,15 @@ class _ListenLearnScreenState extends State<ListenLearnScreen> {
                             else
                               OutlinedButton.icon(
                                 onPressed: () {
-                                  setState(() => _showAnswer = true);
+                                  final sp = _answerSpeaker;
+                                  setState(() {
+                                    _showAnswer = true;
+                                    _currentSpeaker = sp;
+                                    _speakerRoleBanner =
+                                        '${kMascots[sp]!.displayName} · Explaining answer';
+                                  });
                                   widget.appState.voice
-                                      .speakAsMascot(_speaker, item.audioAnswer);
+                                      .speak(sp, item.audioAnswer);
                                 },
                                 icon: const Icon(Icons.visibility_rounded),
                                 label: const Text('Reveal & Speak Answer Now'),

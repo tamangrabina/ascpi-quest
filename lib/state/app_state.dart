@@ -6,6 +6,7 @@ import 'package:ascpi_quest/models/mascot.dart';
 import 'package:ascpi_quest/models/question.dart';
 import 'package:ascpi_quest/models/user_progress.dart';
 import 'package:ascpi_quest/services/content_repository.dart';
+import 'package:ascpi_quest/services/mascot_voice_profiles.dart';
 import 'package:ascpi_quest/services/sound_service.dart';
 import 'package:ascpi_quest/services/sync_service.dart';
 import 'package:ascpi_quest/services/voice_tutor_service.dart';
@@ -83,8 +84,12 @@ class AppState extends ChangeNotifier {
     _refreshDailyStateAndHearts();
     sound.sfxEnabled = _progress.sfxEnabled;
     sound.hapticsEnabled = _progress.hapticsEnabled;
+    voice.attachSoundService(sound);
     voice.voiceEnabled = _progress.voiceEnabled;
-    voice.hydrateCachedState(_progress.voiceModelDownloaded);
+    voice.hydrateState(
+      downloaded: _progress.voiceModelDownloaded,
+      overrides: _progress.voiceOverrides,
+    );
 
     if (!kIsWeb) {
       _progress = await sync.triggerSilentSync(_progress);
@@ -376,12 +381,13 @@ class AppState extends ChangeNotifier {
         pose: MascotPose.signatureMove,
         message: isBossBattle
             ? 'Lord Amnesia retreated in a puff of purple smoke! Amazing revision victory, Raveena!'
-            : 'Woof! Kale zoomed in and fetched +$kaleBonusXp bonus XP${kaleCharge ? " + 1 Power-Up Charge!" : "!"}',
+            : 'Kale zoomed in and fetched +$kaleBonusXp bonus XP${kaleCharge ? " plus 1 Power-Up Charge!" : "!"}',
         moveBadge: isBossBattle
             ? 'Boss Defeated!'
             : 'Happy Zoomies & Bonus Treat Fetch',
         showConfetti: true,
       ),
+      speak: true,
     );
 
     await _persist();
@@ -526,6 +532,7 @@ class AppState extends ChangeNotifier {
             'Mwahaha! $catName went unreviewed for 4 days! Face my Revision Battle to save your crown!',
         moveBadge: 'Memory Decay Snap!',
       ),
+      speak: true,
     );
     await _persist();
   }
@@ -555,6 +562,38 @@ class AppState extends ChangeNotifier {
   Future<void> downloadVoiceTutorModel() async {
     await voice.downloadVoiceTutor();
     _progress = _progress.copyWith(voiceModelDownloaded: true);
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> updateMascotVoiceOverride(
+    MascotId id, {
+    int? speakerId,
+    double? speed,
+  }) async {
+    final next = Map<String, MascotVoiceOverride>.from(_progress.voiceOverrides);
+    final prev = next[id.folderName];
+    next[id.folderName] = MascotVoiceOverride(
+      speakerId: speakerId ?? prev?.speakerId,
+      speed: speed ?? prev?.speed,
+    );
+    _progress = _progress.copyWith(voiceOverrides: next);
+    voice.hydrateState(
+      downloaded: _progress.voiceModelDownloaded,
+      overrides: next,
+    );
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> resetMascotVoiceOverride(MascotId id) async {
+    final next = Map<String, MascotVoiceOverride>.from(_progress.voiceOverrides)
+      ..remove(id.folderName);
+    _progress = _progress.copyWith(voiceOverrides: next);
+    voice.hydrateState(
+      downloaded: _progress.voiceModelDownloaded,
+      overrides: next,
+    );
     await _persist();
     notifyListeners();
   }

@@ -13,21 +13,26 @@ class ContentRepository {
 
   Future<void> loadAll() async {
     if (_loaded) return;
-    for (final cat in kAscpiCategories) {
-      final raw = await rootBundle.loadString(cat.assetPath);
-      final map = jsonDecode(raw) as Map<String, dynamic>;
-      final questions = (map['questions'] as List<dynamic>)
-          .map((e) => Question.fromJson(e as Map<String, dynamic>, cat.id))
-          .toList();
-      final flashcards = (map['flashcards'] as List<dynamic>)
-          .map((e) => Flashcard.fromJson(e as Map<String, dynamic>, cat.id))
-          .toList();
-      _banks[cat.id] = CategoryBank(
-        categoryId: cat.id,
-        categoryName: cat.name,
-        questions: questions,
-        flashcards: flashcards,
-      );
+    final loadedBanks = await Future.wait(
+      kAscpiCategories.map((cat) async {
+        final raw = await rootBundle.loadString(cat.assetPath);
+        final map = jsonDecode(raw) as Map<String, dynamic>;
+        final questions = (map['questions'] as List<dynamic>)
+            .map((e) => Question.fromJson(e as Map<String, dynamic>, cat.id))
+            .toList();
+        final flashcards = (map['flashcards'] as List<dynamic>)
+            .map((e) => Flashcard.fromJson(e as Map<String, dynamic>, cat.id))
+            .toList();
+        return CategoryBank(
+          categoryId: cat.id,
+          categoryName: cat.name,
+          questions: questions,
+          flashcards: flashcards,
+        );
+      }),
+    );
+    for (final bank in loadedBanks) {
+      _banks[bank.categoryId] = bank;
     }
     _loaded = true;
   }

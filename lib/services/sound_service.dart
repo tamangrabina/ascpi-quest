@@ -23,7 +23,7 @@ enum SfxType {
 }
 
 class SoundService {
-  final AudioPlayer _player = AudioPlayer();
+  AudioPlayer? _player;
   bool sfxEnabled = true;
   bool hapticsEnabled = true;
 
@@ -79,8 +79,9 @@ class SoundService {
 
     if (!sfxEnabled) return;
     try {
-      await _player.stop();
-      await _player.play(AssetSource(_assetName(type)));
+      final player = _player ??= AudioPlayer();
+      await player.stop();
+      await player.play(AssetSource(_assetName(type)));
     } catch (_) {
       // Gracefully ignore browser autoplay lock before first gesture
     }
@@ -103,6 +104,6 @@ class SoundService {
   }
 
   void dispose() {
-    _player.dispose();
+    _player?.dispose();
   }
 }

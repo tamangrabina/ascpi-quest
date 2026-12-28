@@ -147,40 +147,198 @@ class SettingsScreen extends StatelessWidget {
                           value: appState.voice.downloadProgress,
                         ),
                       ],
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 14),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          const Text(
+                            'Preview Mascot Voices (All 12 Characters)',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w900,
+                              fontSize: 14.5,
+                            ),
+                          ),
+                          Text(
+                            'Model speakers: ${appState.voice.numSpeakers}',
+                            style: const TextStyle(
+                              fontSize: 11.5,
+                              color: AppColors.inkMuted,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
                       const Text(
-                        'Test Mascot Voice Profiles:',
+                        'Uses one shared multi-speaker Sherpa-ONNX model (Web Speech fallback on Web). Tap Play to audition or Tune to customize speed & speaker ID.',
                         style: TextStyle(
-                          fontWeight: FontWeight.w800,
-                          fontSize: 13,
+                          fontSize: 12,
+                          color: AppColors.inkMuted,
                         ),
                       ),
-                      const SizedBox(height: 8),
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: const [
-                          MascotId.utsav,
-                          MascotId.ram,
-                          MascotId.shantiMaya,
-                          MascotId.sabina,
-                          MascotId.sunita,
-                          MascotId.anita,
-                        ].map((m) {
-                          final prof = kMascots[m]!;
-                          return ActionChip(
-                            avatar: MascotFaceBadge(
+                      const SizedBox(height: 10),
+                      ...MascotId.values.map((m) {
+                        final mascot = kMascots[m]!;
+                        final vp = appState.voice.profileFor(m);
+                        final safeSid = appState.voice.resolvedSpeakerIdFor(m);
+                        final isActive = appState.voice.activeSpeaker == m &&
+                            appState.voice.isSpeaking;
+                        final hasOverride =
+                            p.voiceOverrides.containsKey(m.folderName);
+
+                        return Container(
+                          margin: const EdgeInsets.only(bottom: 8),
+                          decoration: BoxDecoration(
+                            color: isActive
+                                ? mascot.primaryColor.withValues(alpha: 0.08)
+                                : const Color(0xFFF8FAFC),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(
+                              color: isActive
+                                  ? mascot.primaryColor
+                                  : AppColors.borderSoft,
+                            ),
+                          ),
+                          child: ExpansionTile(
+                            tilePadding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 2,
+                            ),
+                            childrenPadding: const EdgeInsets.fromLTRB(
+                              14,
+                              0,
+                              14,
+                              12,
+                            ),
+                            leading: MascotFaceBadge(
                               mascotId: m,
-                              size: 24,
-                              showBorder: false,
+                              size: 36,
                               animatePop: false,
                             ),
-                            label: Text(prof.displayName),
-                            onPressed: () => appState.voice
-                                .speakAsMascot(m, prof.lines.first),
-                          );
-                        }).toList(),
-                      ),
+                            title: Text(
+                              mascot.displayName,
+                              style: const TextStyle(
+                                fontWeight: FontWeight.w800,
+                                fontSize: 14,
+                              ),
+                            ),
+                            subtitle: Text(
+                              '${vp.personalityTag} · SID #$safeSid · ${vp.speed.toStringAsFixed(2)}x',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 11.5,
+                                color: AppColors.inkMuted,
+                              ),
+                            ),
+                            trailing: IconButton.filledTonal(
+                              tooltip: 'Preview ${mascot.displayName} voice',
+                              onPressed: () => appState.voice.previewMascot(m),
+                              icon: Icon(
+                                isActive
+                                    ? Icons.graphic_eq_rounded
+                                    : Icons.play_arrow_rounded,
+                                color: mascot.primaryColor,
+                              ),
+                            ),
+                            children: [
+                              Row(
+                                children: [
+                                  const Text(
+                                    'Speed:',
+                                    style: TextStyle(
+                                      fontWeight: FontWeight.w700,
+                                      fontSize: 12.5,
+                                    ),
+                                  ),
+                                  Expanded(
+                                    child: Slider(
+                                      value: vp.speed.clamp(0.75, 1.30),
+                                      min: 0.75,
+                                      max: 1.30,
+                                      divisions: 11,
+                                      label: '${vp.speed.toStringAsFixed(2)}x',
+                                      onChanged: (val) => appState
+                                          .updateMascotVoiceOverride(
+                                        m,
+                                        speed: val,
+                                      ),
+                                    ),
+                                  ),
+                                  Text(
+                                    '${vp.speed.toStringAsFixed(2)}x',
+                                    style: const TextStyle(
+                                      fontWeight: FontWeight.w800,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Row(
+                                    children: [
+                                      const Text(
+                                        'Speaker ID:',
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.w700,
+                                          fontSize: 12.5,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      IconButton(
+                                        visualDensity: VisualDensity.compact,
+                                        onPressed: () {
+                                          final maxSid =
+                                              appState.voice.numSpeakers;
+                                          final prevSid = (safeSid - 1) < 0
+                                              ? maxSid - 1
+                                              : safeSid - 1;
+                                          appState.updateMascotVoiceOverride(
+                                            m,
+                                            speakerId: prevSid,
+                                          );
+                                        },
+                                        icon: const Icon(
+                                            Icons.remove_circle_outline_rounded),
+                                      ),
+                                      Text(
+                                        '#$safeSid',
+                                        style: const TextStyle(
+                                          fontWeight: FontWeight.w900,
+                                        ),
+                                      ),
+                                      IconButton(
+                                        visualDensity: VisualDensity.compact,
+                                        onPressed: () {
+                                          final maxSid =
+                                              appState.voice.numSpeakers;
+                                          final nextSid =
+                                              (safeSid + 1) % maxSid;
+                                          appState.updateMascotVoiceOverride(
+                                            m,
+                                            speakerId: nextSid,
+                                          );
+                                        },
+                                        icon: const Icon(
+                                            Icons.add_circle_outline_rounded),
+                                      ),
+                                    ],
+                                  ),
+                                  if (hasOverride)
+                                    TextButton(
+                                      onPressed: () => appState
+                                          .resetMascotVoiceOverride(m),
+                                      child: const Text('Reset Default'),
+                                    ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        );
+                      }),
                     ],
                   ),
                 ),

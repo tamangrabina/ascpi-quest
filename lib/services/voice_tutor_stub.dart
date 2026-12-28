@@ -1,4 +1,4 @@
-import 'package:ascpi_quest/models/mascot.dart';
+import 'package:ascpi_quest/services/mascot_voice_profiles.dart';
 import 'package:ascpi_quest/services/voice_tutor_interface.dart';
 
 VoicePlatformBackend createVoiceBackend() => _StubVoiceBackend();
@@ -8,13 +8,19 @@ class _StubVoiceBackend implements VoicePlatformBackend {
   String get engineLabel => 'Offline Audio Engine';
 
   @override
+  String get modelName => 'Multi-Speaker Fallback';
+
+  @override
   bool get supportsModelDownload => false;
 
   @override
   bool get isModelReady => true;
 
   @override
-  Future<void> speak(String text, VoiceProfile profile) async {}
+  int get numSpeakers => 12;
+
+  @override
+  Future<void> speak(String text, MascotVoiceProfile profile) async {}
 
   @override
   Future<void> stop() async {}

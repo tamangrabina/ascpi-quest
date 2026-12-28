@@ -10,7 +10,10 @@
       "subtopic": "Chemical Examination",
       "difficulty": 1,
       "question": "A fresh clean-catch urine reagent strip demonstrates 2+ leukocyte esterase and a positive nitrite pad. Which clinical condition is most strongly supported by this combination?",
-      "keywordHints": ["leukocyte esterase", "positive nitrite"],
+      "keywordHints": [
+        "leukocyte esterase",
+        "positive nitrite"
+      ],
       "options": [
         "Diabetic ketoacidosis",
         "Bacterial urinary tract infection due to Gram-negative rods",
@@ -30,7 +33,11 @@
       "subtopic": "Microscopic Sediment & Casts",
       "difficulty": 2,
       "question": "Microscopic examination of a smoky-brown urine sediment reveals numerous dysmorphic red blood cells and several red blood cell (RBC) casts alongside 2+ proteinuria. Where is the primary site of pathology?",
-      "keywordHints": ["dysmorphic red blood cells", "RBC casts", "proteinuria"],
+      "keywordHints": [
+        "dysmorphic red blood cells",
+        "RBC casts",
+        "proteinuria"
+      ],
       "options": [
         "Distal urethral mucosal irritation",
         "Acute bacterial cystitis of the bladder",
@@ -50,7 +57,11 @@
       "subtopic": "Urine Crystals",
       "difficulty": 2,
       "question": "Routine urine microscopy at pH 5.5 reveals numerous colorless, octahedral ('envelope-shaped') crystals. Which crystal is observed?",
-      "keywordHints": ["pH 5.5", "colorless", "envelope-shaped"],
+      "keywordHints": [
+        "pH 5.5",
+        "colorless",
+        "envelope-shaped"
+      ],
       "options": [
         "Triple phosphate (magnesium ammonium phosphate)",
         "Calcium oxalate dihydrate",
@@ -70,7 +81,11 @@
       "subtopic": "Cerebrospinal Fluid (CSF)",
       "difficulty": 3,
       "question": "A cloudy cerebrospinal fluid specimen has a WBC count of 1,850/µL with 91% neutrophils, CSF glucose of 22 mg/dL (serum glucose 102 mg/dL), and CSF total protein of 210 mg/dL. Which category of meningitis is most consistent with this profile?",
-      "keywordHints": ["91% neutrophils", "glucose of 22", "protein of 210"],
+      "keywordHints": [
+        "91% neutrophils",
+        "glucose of 22",
+        "protein of 210"
+      ],
       "options": [
         "Viral meningitis",
         "Acute bacterial meningitis",
@@ -90,7 +105,11 @@
       "subtopic": "Synovial Fluid",
       "difficulty": 3,
       "question": "Polarized light microscopy with a first-order red compensator on aspirated knee synovial fluid reveals intracellular needle-shaped crystals that appear yellow when aligned parallel to the slow axis and blue when perpendicular. What are these crystals?",
-      "keywordHints": ["needle-shaped", "yellow when aligned parallel", "synovial fluid"],
+      "keywordHints": [
+        "needle-shaped",
+        "yellow when aligned parallel",
+        "synovial fluid"
+      ],
       "options": [
         "Calcium pyrophosphate dihydrate (CPPD) — pseudogout",
         "Monosodium urate (MSU) — gout",
@@ -101,6 +120,1801 @@
       "explanation": "Monosodium urate (MSU) crystals are needle-shaped and exhibit strong NEGATIVE birefringence: yellow when parallel to the slow axis of the red compensator and blue when perpendicular (mnemonic: 'Yellow Parallel = Gout / MSU'). CPPD crystals are rhomboid and weakly positively birefringent (blue when parallel).",
       "clinicalPearl": "MSU (Gout) = Needles, Negative birefringence, Yellow when Parallel! CPPD (Pseudogout) = Rhomboids, Positive, Blue when Parallel.",
       "sourceRef": "SUCCESS! (5th Ed.), Ch. 11 Urinalysis and Body Fluids, pp. 942-945",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_001",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Urine Composition",
+      "difficulty": 1,
+      "question": "A medical laboratory scientist reviews the chemical composition of normal adult urine. Which single organic compound accounts for approximately 50% of all dissolved solutes in urine, and which inorganic ion is typically present in the highest concentration?",
+      "keywordHints": [
+        "50% of all dissolved solutes",
+        "inorganic ion",
+        "highest concentration"
+      ],
+      "options": [
+        "Urea; chloride",
+        "Creatinine; potassium",
+        "Uric acid; sodium",
+        "Glucose; phosphate"
+      ],
+      "correctIndex": 0,
+      "explanation": "Urea makes up roughly 50% of all dissolved solids in normal urine, followed by other major organic solutes like creatinine and uric acid. Among inorganic ions, average concentrations rank from highest to lowest as chloride > sodium > potassium.",
+      "clinicalPearl": "Urine Solutes: Organic #1 = Urea (~50% of all dissolved solids); Inorganic order = Cl− > Na+ > K+!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 939 (Book p. 908)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_002",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Renal Anatomy & Nephron Structure",
+      "difficulty": 1,
+      "question": "Which nephron structures are located primarily within the renal medulla rather than the renal cortex?",
+      "keywordHints": [
+        "renal medulla",
+        "nephron structures"
+      ],
+      "options": [
+        "Glomeruli and Bowman's capsules",
+        "Loops of Henle and collecting ducts",
+        "Proximal and distal convoluted tubules",
+        "Afferent and efferent arterioles only"
+      ],
+      "correctIndex": 1,
+      "explanation": "The outer renal cortex contains the renal corpuscles (glomeruli and Bowman's capsules) as well as the proximal and distal convoluted tubules. The inner renal medulla houses the loops of Henle and the collecting ducts, which drain into the renal pelvis via papillary ducts.",
+      "clinicalPearl": "Cortex = Corpuscles (glomeruli) + Convoluted tubules (PCT & DCT). Medulla = Loops of Henle + Collecting ducts!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 940 (Book p. 909)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_003",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Glomerular Filtration & Tubular Reabsorption",
+      "difficulty": 2,
+      "question": "A patient with poorly controlled diabetes mellitus has a plasma glucose of 230 mg/dL and presents with 2+ glucosuria. In which segment of the nephron is filtered glucose normally reabsorbed, and what is the normal renal threshold for glucose?",
+      "keywordHints": [
+        "filtered glucose",
+        "reabsorbed",
+        "renal threshold"
+      ],
+      "options": [
+        "Distal convoluted tubule; 100–120 mg/dL",
+        "Ascending loop of Henle; 200–220 mg/dL",
+        "Proximal convoluted tubule; 160–180 mg/dL",
+        "Collecting duct; 140–150 mg/dL"
+      ],
+      "correctIndex": 2,
+      "explanation": "The proximal convoluted tubule (PCT) performs approximately 65% of tubular reabsorption, reclaiming water, electrolytes, amino acids, and glucose up to the renal threshold of 160–180 mg/dL. Above that plasma concentration, tubular transport saturates and glucose spills into urine.",
+      "clinicalPearl": "PCT handles ~65% of reabsorption and reclaims glucose up to its renal threshold of 160–180 mg/dL!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 941 (Book p. 910)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_004",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Tubular Physiology — Loop of Henle & Collecting Duct",
+      "difficulty": 2,
+      "question": "How do the reabsorptive roles of the descending limb and ascending limb of the loop of Henle differ as filtrate passes through the renal medulla?",
+      "keywordHints": [
+        "descending limb",
+        "ascending limb",
+        "loop of Henle"
+      ],
+      "options": [
+        "The descending limb reabsorbs Na+ and Cl−, while the ascending limb reabsorbs water under ADH control",
+        "Neither limb participates in reabsorption until aldosterone reaches the renal pelvis",
+        "Both limbs actively secrete glucose and reabsorb intact plasma proteins",
+        "The descending limb reabsorbs water, whereas the ascending limb reabsorbs Na+ and Cl−"
+      ],
+      "correctIndex": 3,
+      "explanation": "In the loop of Henle, the descending limb reabsorbs water while the ascending limb reabsorbs sodium (Na+) and chloride (Cl−). By the time filtrate exits the loop of Henle into the distal convoluted tubule, about 85% of water and salt reabsorption is complete.",
+      "clinicalPearl": "Loop of Henle: Descending limb reabsorbs WATER; Ascending limb reabsorbs Na+ and Cl− (~85% reabsorption done before DCT)!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 941 (Book p. 910)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_005",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Renal Endocrinology",
+      "difficulty": 2,
+      "question": "A dehydrated patient with hypotension experiences reduced renal perfusion, triggering the renin-angiotensin-aldosterone system (RAAS). Which hormone directly stimulates renal distal convoluted tubules and collecting ducts to reabsorb Na+ (and water) while secreting K+ and H+, and where is it synthesized?",
+      "keywordHints": [
+        "RAAS",
+        "reabsorb Na+",
+        "secreting K+ and H+",
+        "synthesized"
+      ],
+      "options": [
+        "Aldosterone, synthesized by the adrenal cortex",
+        "Antidiuretic hormone (ADH), synthesized by the juxtaglomerular apparatus",
+        "Renin, synthesized by the lungs",
+        "Parathyroid hormone, synthesized by peritubular fibroblasts"
+      ],
+      "correctIndex": 0,
+      "explanation": "Renin from the kidney's juxtaglomerular apparatus converts angiotensinogen to angiotensin I, which becomes active angiotensin II in the lungs. Angiotensin II constricts arterioles and stimulates the adrenal cortex to secrete aldosterone, which promotes Na+ (and secondary water) reabsorption and K+/H+ secretion in the DCT and collecting duct.",
+      "clinicalPearl": "Hormone Quick Map: Renin (JGA) → Angiotensin II (lungs) → Aldosterone (adrenal cortex: keeps Na+, dumps K+/H+); ADH (posterior pituitary: keeps H2O); PTH (keeps Ca2+, dumps PO4); EPO (peritubular fibroblasts: RBCs).",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 941-942 (Book pp. 910-911)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_006",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Renal Pathology — Glomerular Disease",
+      "difficulty": 2,
+      "question": "A 9-year-old boy develops periorbital edema and smoky-brown urine 2 weeks after an untreated Group A `Streptococcus` pharyngitis. Which combination of urinalysis findings is most characteristic of acute poststreptococcal glomerulonephritis?",
+      "keywordHints": [
+        "Group A Streptococcus",
+        "acute glomerulonephritis",
+        "urinalysis findings"
+      ],
+      "options": [
+        "Heavy lipiduria, oval fat bodies, and fatty casts without hematuria",
+        "Hematuria, proteinuria, WBCs, and RBC, granular, and hyaline casts",
+        "Marked eosinophiluria and WBC casts following antibiotic exposure",
+        "Glucosuria, ketonuria, and broad waxy casts"
+      ],
+      "correctIndex": 1,
+      "explanation": "Acute glomerulonephritis (classic after Group A streptococcal respiratory infection) causes glomerular capillary inflammation resulting in hematuria, proteinuria, WBCs, and RBC, granular, and hyaline casts.",
+      "clinicalPearl": "Post-strep Acute Glomerulonephritis = Hematuria + Proteinuria + RBC casts (hallmark of glomerular bleeding)!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 942 (Book p. 911)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_007",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Renal Pathology — Interstitial & Infectious Disease",
+      "difficulty": 2,
+      "question": "A hospitalized patient develops a skin rash, fever, and rising serum creatinine 6 days after starting a new beta-lactam antibiotic. Urine sediment shows hematuria, mild proteinuria, WBC casts, and numerous eosinophils without bacteria. Which renal disorder is most likely?",
+      "keywordHints": [
+        "beta-lactam antibiotic",
+        "WBC casts",
+        "eosinophils",
+        "without bacteria"
+      ],
+      "options": [
+        "Acute pyelonephritis",
+        "Nephrotic syndrome",
+        "Acute interstitial nephritis (AIN)",
+        "Membranous glomerulonephritis"
+      ],
+      "correctIndex": 2,
+      "explanation": "Acute interstitial nephritis (AIN) is commonly caused by an allergic reaction to medications and presents with hematuria, proteinuria, WBC casts, and prominent urine eosinophils without bacterial infection. Acute pyelonephritis also produces WBC casts, but is accompanied by bacteriuria and bacterial casts.",
+      "clinicalPearl": "WBC casts + EOSINOPHILS (no bacteria, drug allergy) = Acute Interstitial Nephritis. WBC casts + BACTERIA = Acute Pyelonephritis!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 942 (Book p. 911)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_008",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Renal Pathology — Nephrotic Syndrome",
+      "difficulty": 2,
+      "question": "A 24-hour urine collection from an edematous adult yields 5.2 g of total protein. Microscopic examination of the sediment is most likely to reveal which characteristic constellation of elements?",
+      "keywordHints": [
+        "5.2 g of total protein",
+        "edematous",
+        "Microscopic examination"
+      ],
+      "options": [
+        "Bacteria, WBC casts, and triple phosphate crystals",
+        "Pure hyaline casts with negative protein dipstick",
+        "Numerous eosinophils and uric acid crystals only",
+        "Oval fat bodies, renal tubular epithelial cells, lipiduria, and epithelial, fatty, and waxy casts"
+      ],
+      "correctIndex": 3,
+      "explanation": "Nephrotic syndrome is defined by massive proteinuria (>3.5 g/24 hr) and is characterized microscopically by lipiduria, oval fat bodies, renal tubular epithelial (RTE) cells, hematuria, and epithelial, fatty, and waxy casts.",
+      "clinicalPearl": "Nephrotic Syndrome = Heavy proteinuria (>3.5 g/24 h) + Lipiduria + Oval fat bodies + Fatty, epithelial, and waxy casts!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 942 (Book p. 911)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_009",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Renal Pathology — Chronic Renal Disease",
+      "difficulty": 2,
+      "question": "A patient with long-standing IgA nephropathy (Berger disease) progresses to chronic glomerulonephritis. Which cast type in the urinary sediment most strongly signals severe, dilated tubular stasis and advanced chronic renal disease?",
+      "keywordHints": [
+        "IgA nephropathy",
+        "Berger disease",
+        "chronic glomerulonephritis",
+        "cast type"
+      ],
+      "options": [
+        "Broad casts (often waxy)",
+        "Hyaline casts",
+        "Bacterial casts",
+        "Mucus threads"
+      ],
+      "correctIndex": 0,
+      "explanation": "Chronic glomerulonephritis (which can develop from Berger disease/IgA nephropathy) and chronic pyelonephritis feature progressive nephron loss with extreme urinary stasis in dilated collecting ducts, producing broad and waxy casts—hallmarks of end-stage/chronic renal failure.",
+      "clinicalPearl": "Broad and waxy casts ('renal failure casts') signal severe tubular stasis in chronic glomerulonephritis or chronic pyelonephritis!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 942-943 (Book pp. 911-912)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_010",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Renal Function Tests — Concentration & Secretion",
+      "difficulty": 2,
+      "question": "A clinician wants to assess renal tubular concentrating ability versus renal blood flow/tubular secretion. Which pairing of analytes and physiological principles is accurate?",
+      "keywordHints": [
+        "concentrating ability",
+        "renal blood flow",
+        "tubular secretion"
+      ],
+      "options": [
+        "Osmolality depends on both solute particle number and solute molecular weight; urea clearance is the gold standard for tubular secretion",
+        "Osmolality depends solely on the number of dissolved solute particles, specific gravity depends on both particle number and density, and p-aminohippuric acid (PAH) assesses tubular secretion/renal blood flow",
+        "Specific gravity measures only urea concentration, while PAH estimates glomerular capillary basement membrane thickness",
+        "Creatinine clearance measures tubular reabsorption, while osmolality measures renal erythropoietin output"
+      ],
+      "correctIndex": 1,
+      "explanation": "Osmolality measures only the number of dissolved solute particles in solution, whereas specific gravity depends on both the number and the density (mass) of dissolved solutes; both evaluate tubular concentrating ability. Infused p-aminohippuric acid (PAH) is completely cleared by functional renal tubules to assess tubular secretion and renal blood flow.",
+      "clinicalPearl": "Osmolality = particle NUMBER only; Specific Gravity = particle NUMBER + DENSITY; PAH = Tubular secretion / Renal blood flow!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 943 (Book p. 912)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_011",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Glomerular Filtration Rate & Creatinine Clearance",
+      "difficulty": 3,
+      "question": "A 24-hour urine collection is submitted for creatinine clearance from an adult with a body surface area (BSA) of 1.73 m². The total 24-hour urine volume is 2,160 mL, urine creatinine is 90 mg/dL, and plasma creatinine is 1.2 mg/dL. What is this patient's corrected creatinine clearance?",
+      "keywordHints": [
+        "24-hour urine",
+        "2,160 mL",
+        "urine creatinine is 90",
+        "plasma creatinine is 1.2"
+      ],
+      "options": [
+        "75.0 mL/min/1.73 m²",
+        "162.0 mL/min/1.73 m²",
+        "112.5 mL/min/1.73 m²",
+        "50.0 mL/min/1.73 m²"
+      ],
+      "correctIndex": 2,
+      "explanation": "First convert 24-hour volume to mL/min: V = 2,160 mL / 1,440 min = 1.5 mL/min. Then apply C = (U × V / P) × (1.73 / SA) = (90 × 1.5 / 1.2) × (1.73 / 1.73) = 135 / 1.2 = 112.5 mL/min/1.73 m². Reference ranges: males 105 ± 20, females 95 ± 20 mL/min/1.73 m².",
+      "clinicalPearl": "Always divide 24-hr volume by 1,440 min to get V (mL/min), then plug into (U × V / P) × (1.73 / BSA)!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 943 (Book p. 912)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_012",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Estimated GFR (eGFR) Equations",
+      "difficulty": 2,
+      "question": "A laboratory director updates its automated eGFR reporting protocols for both adult and pediatric patients. Which pair of equations matches the National Kidney Foundation's recommended adult eGFR formula (capable of reporting values >90 mL/min/1.73 m²) and the standard pediatric formula?",
+      "keywordHints": [
+        "National Kidney Foundation",
+        "reporting values >90",
+        "pediatric formula"
+      ],
+      "options": [
+        "MDRD for adults; Cockcroft-Gault for children",
+        "Schwartz equation for adults; CKD-EPI for children",
+        "PAH clearance for adults; MDRD for children",
+        "CKD-EPI for adults; Schwartz equation for children"
+      ],
+      "correctIndex": 3,
+      "explanation": "The National Kidney Foundation recommends the CKD-EPI creatinine equation for adults (which accurately reports values >90 mL/min/1.73 m², unlike MDRD which reports exact numbers only below 60 mL/min/1.73 m²). For children, the Schwartz equation ([0.55 × length in cm] / plasma creatinine) estimates GFR.",
+      "clinicalPearl": "eGFR Trio: CKD-EPI = NKF-recommended adult formula (reports >90); MDRD = exact number only if <60; Schwartz = pediatrics ([0.55 × length cm] / Cr).",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 943-944 (Book pp. 912-913)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_013",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Urine Volume Abnormalities",
+      "difficulty": 1,
+      "question": "A patient with severe vomiting, diarrhea, and thermal burns produces only 250 mL of urine over 24 hours, whereas a second patient with diabetes insipidus produces 4.2 L/24 hours. Which terms correctly classify these two abnormal urine outputs?",
+      "keywordHints": [
+        "250 mL",
+        "dehydration",
+        "4.2 L/24 hours",
+        "diabetes insipidus"
+      ],
+      "options": [
+        "Oliguria and polyuria",
+        "Anuria and nocturia",
+        "Polyuria and oliguria",
+        "Nocturia and anuria"
+      ],
+      "correctIndex": 0,
+      "explanation": "Normal adult urine output averages 1,200–1,500 mL/24 hr (range 600–2,000 mL/24 hr). Oliguria is decreased urine output commonly due to dehydration (vomiting, diarrhea, burns), whereas polyuria is markedly increased output (>2 L/day) seen in diabetes mellitus, diabetes insipidus, diuretic use, or alcohol/caffeine intake.",
+      "clinicalPearl": "Volume terms: Normal ~1200–1500 mL/day (600–2000) | Oliguria = ↓ output (dehydration) | Anuria = NO output (renal failure) | Polyuria = >2 L/day (DM, DI, diuretics, alcohol) | Nocturia = ↑ night voiding.",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 944 (Book p. 913)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_014",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Preanalytical Specimen Handling & Preservation",
+      "difficulty": 2,
+      "question": "A routine urine specimen sits unrefrigerated on a clinic counter for 5 hours before reaching the laboratory. Which set of preanalytical changes is expected in this unpreserved specimen?",
+      "keywordHints": [
+        "unrefrigerated",
+        "5 hours",
+        "unpreserved specimen"
+      ],
+      "options": [
+        "Decreased pH, decreased nitrites, increased glucose, and increased bilirubin",
+        "Increased pH, nitrites, bacteria, and turbidity; decreased glucose, ketones, bilirubin, and urobilinogen; and formed element lysis",
+        "Increased ketones, increased urobilinogen, and preservation of all RBCs and casts",
+        "Decreased turbidity and lighter pale-yellow color due to urochrome breakdown"
+      ],
+      "correctIndex": 1,
+      "explanation": "Urine should be analyzed within 2 hours or preserved. In unpreserved urine at room temperature, bacterial proliferation raises pH (ammonia production), nitrites, and turbidity; consumes glucose; causes volatilization/oxidation decreasing ketones, bilirubin, and urobilinogen (darkening color to orange-brown via urobilin); and lyses cells and casts.",
+      "clinicalPearl": "Unpreserved urine (>2 hr): UP go pH, bacteria, nitrites, turbidity; DOWN go glucose, ketones, bilirubin, urobilinogen, and cells/casts!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 944-945 (Book pp. 913-914)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_015",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Specimen Refrigeration & Labeling",
+      "difficulty": 1,
+      "question": "A refrigerated urine specimen arrives at the urinalysis bench with heavy cloudiness at the bottom of the cup. What is the most likely cause of this cloudiness, and what step is mandatory before chemical dipstick testing?",
+      "keywordHints": [
+        "refrigerated urine",
+        "cloudiness",
+        "before chemical dipstick testing"
+      ],
+      "options": [
+        "Bacterial overgrowth; filter the urine through sterile gauze immediately while cold",
+        "Massive cast formation induced by cold temperature; centrifuge at high speed before dipstick testing",
+        "Precipitation of amorphous urates or amorphous phosphates; allow the urine to return to room temperature before testing",
+        "Conversion of urochrome to bilirubin; dilute the specimen 1:2 with saline"
+      ],
+      "correctIndex": 2,
+      "explanation": "Refrigeration slows bacterial growth but promotes precipitation of amorphous urates (in acidic urine) or amorphous phosphates (in alkaline urine), increasing turbidity. Refrigerated specimens MUST be warmed to room temperature before dipstick and specific gravity testing to ensure proper enzymatic reactions and re-dissolution of temperature-sensitive precipitates.",
+      "clinicalPearl": "Refrigeration curbs bacteria but precipitates amorphous urates/phosphates—ALWAYS warm refrigerated urine to room temperature before testing (and never label only the lid!).",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 944 (Book p. 913)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_016",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Urine Specimen Types & Collection",
+      "difficulty": 2,
+      "question": "A teenage athlete has proteinuria on an afternoon physical exam, and the physician wants to evaluate for benign orthostatic (postural) proteinuria as well as perform a separate 24-hour timed collection on another patient. Which instructions correspond accurately to these two specimen types?",
+      "keywordHints": [
+        "orthostatic proteinuria",
+        "24-hour timed collection",
+        "instructions"
+      ],
+      "options": [
+        "Collect a random afternoon sample for orthostatic proteinuria; collect the initial time-zero void into the 24-hour jug",
+        "Perform suprapubic aspiration for orthostatic proteinuria; collect only daytime voids for a 24-hour test",
+        "Collect a 2-hour postprandial specimen for orthostatic proteinuria; discard both the initial and final voids in a 24-hour collection",
+        "Collect a concentrated first-morning specimen for orthostatic proteinuria; for a 24-hour collection, discard the time-zero void and collect all subsequent voids including the final 24-hour void"
+      ],
+      "correctIndex": 3,
+      "explanation": "A first-morning specimen is the most concentrated urine of the day and is preferred for routine screening, pregnancy testing, and ruling out orthostatic proteinuria (protein is absent upon waking after lying flat). For a 24-hour timed specimen, the patient empties the bladder into the toilet at time zero, then collects every void over the next 24 hours including the exact 24-hour void.",
+      "clinicalPearl": "First morning = pregnancy & orthostatic proteinuria! 24-hour urine = DISCARD time-0 void, KEEP all voids through AND INCLUDING the 24-hour void! Suprapubic aspiration = sterile culture & cytology.",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 945 (Book p. 914)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_017",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Physical Examination — Urine Color & Pigments",
+      "difficulty": 2,
+      "question": "A patient with biliary tract obstruction submits an amber urine specimen that forms bright yellow foam when shaken. Why is bilirubin detectable in this patient's urine, and why would a patient with pure prehepatic unconjugated hyperbilirubinemia NOT show bilirubinuria?",
+      "keywordHints": [
+        "amber urine",
+        "yellow foam",
+        "conjugated",
+        "unconjugated hyperbilirubinemia"
+      ],
+      "options": [
+        "Conjugated bilirubin (bilirubin diglucuronide) is water-soluble and excreted by the kidneys, whereas unconjugated bilirubin is albumin-bound and lipid-soluble and cannot enter urine",
+        "Unconjugated bilirubin is water-soluble and freely filtered, whereas conjugated bilirubin is lipid-soluble",
+        "Both forms enter urine equally, but unconjugated bilirubin immediately oxidizes to urochrome",
+        "Yellow foam is exclusively produced by phenazopyridine (Pyridium) rather than bilirubin"
+      ],
+      "correctIndex": 0,
+      "explanation": "Conjugated bilirubin formed in the liver is water-soluble and passes through the glomerulus into urine when blood levels rise (producing amber urine with yellow foam upon shaking). Unconjugated bilirubin is lipid-soluble and bound to albumin, so it never appears in urine even when markedly elevated in blood.",
+      "clinicalPearl": "Yellow foam = Conjugated (water-soluble) bilirubinuria! White foam = Proteinuria! Thick orange urine masking pads = Pyridium (phenazopyridine). Green/blue = Pseudomonas or amitriptyline.",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 946, 952 (Book pp. 915, 921)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_018",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Physical Examination — Specific Gravity",
+      "difficulty": 2,
+      "question": "A patient with advanced chronic kidney disease submits three consecutive urine specimens collected at different times of day, all measuring a fixed specific gravity of 1.010 by refractometry. What term describes this finding, and what physiological reference value does 1.010 represent?",
+      "keywordHints": [
+        "fixed specific gravity of 1.010",
+        "term",
+        "physiological reference"
+      ],
+      "options": [
+        "Hyposthenuria; the specific gravity of pure deionized water",
+        "Isosthenuria; the specific gravity of protein-free plasma ultrafiltrate entering the glomerulus",
+        "Hypersthenuria; the specific gravity of radiographic contrast media",
+        "Polyuria; the specific gravity of fully concentrated collecting-duct urine"
+      ],
+      "correctIndex": 1,
+      "explanation": "Glomerular plasma filtrate has a specific gravity of 1.010. A fixed specific gravity of 1.010 (isosthenuria) demonstrates that the renal tubules have lost both their concentrating and diluting capabilities. Hyposthenuria is <1.010, and hypersthenuria is >1.010 (normal random range 1.003–1.035; radiographic contrast yields >1.035).",
+      "clinicalPearl": "SG 1.010 = Glomerular plasma ultrafiltrate → Fixed 1.010 = Isosthenuria (severe tubular damage); <1.010 = Hyposthenuria; >1.010 = Hypersthenuria; >1.035 = Radiographic contrast dye!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 947 (Book p. 916)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_019",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Chemical Examination — Specific Gravity Pad vs. Refractometer",
+      "difficulty": 3,
+      "question": "A diabetic patient's urine has a specific gravity of 1.032 by refractometer, yet the reagent strip specific gravity pad reads only 1.015 (urine pH = 7.0, glucose = 1,000 mg/dL, protein = negative). Why do the two methods disagree, and what correction applies to the reagent strip reading?",
+      "keywordHints": [
+        "1.032 by refractometer",
+        "reagent strip",
+        "1.015",
+        "pH = 7.0",
+        "glucose = 1,000"
+      ],
+      "options": [
+        "Refractometry measures only ionized electrolytes, while the reagent strip responds to glucose",
+        "High glucose hydrolyzes bromthymol blue into an alkaline blue pigment on the refractometer",
+        "The reagent strip polyelectrolyte pad detects only ionized solutes (missing nonionized glucose) and reads falsely low at pH >6.5 (requiring +0.005 addition)",
+        "The refractometer requires manual temperature correction whenever glucose exceeds 500 mg/dL"
+      ],
+      "correctIndex": 2,
+      "explanation": "The reagent strip specific gravity pad measures ionic concentration via pKa shifts of a polyelectrolyte (detected by bromthymol blue); it does NOT detect nonionized solutes like glucose or radiographic dye, which DO raise refractometer readings. Additionally, when urine pH exceeds 6.5, 0.005 must be added to the strip specific gravity reading.",
+      "clinicalPearl": "SG Strip = IONS ONLY (misses glucose & X-ray dye; add +0.005 if pH >6.5). Refractometer = ALL solutes (high in glucose/protein/X-ray dye; no temp correction needed)!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 947, 953 (Book pp. 916, 922)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_020",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Chemical Examination — Urine pH",
+      "difficulty": 1,
+      "question": "A urinalysis reagent strip uses a double-indicator system (methyl red and bromthymol blue) to report urine pH from 5.0 (orange) to 9.0 (blue). Which clinical state typically produces an ALKALINE urine pH (>7.0)?",
+      "keywordHints": [
+        "methyl red and bromthymol blue",
+        "ALKALINE urine pH"
+      ],
+      "options": [
+        "High-protein diet and uncontrolled diabetes mellitus",
+        "Starvation ketosis and metabolic acidosis",
+        "Respiratory acidosis and first-morning void after normal sleep",
+        "Postprandial alkaline tide, vomiting, vegetable-rich diet, renal tubular acidosis, or bacterial UTI"
+      ],
+      "correctIndex": 3,
+      "explanation": "Normal random urine pH spans 4.5–8.0 (first morning 5.0–6.0). Alkaline urine (>7.0) occurs after meals (response to gastric HCl secretion), with vomiting, high-vegetable diets, renal tubular acidosis, respiratory/metabolic alkalosis, UTIs, or delayed testing due to bacterial urea breakdown into ammonia.",
+      "clinicalPearl": "pH Strip = Methyl red + Bromthymol blue (orange 5 → blue 9). Acidic (≤6.0) = high protein, sleep, acidosis, DKA. Alkaline (>7.0) = post-meal, vomiting, vegetarian diet, RTA, UTI, old sample!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 948 (Book p. 917)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_021",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Chemical Examination — Protein & Microalbumin",
+      "difficulty": 2,
+      "question": "A 68-year-old man with lytic bone lesions and suspected multiple myeloma has a negative routine urine dipstick for protein, yet a sulfosalicylic acid (SSA) precipitation test is strongly positive (3+). What explains this discrepancy?",
+      "keywordHints": [
+        "multiple myeloma",
+        "negative routine urine dipstick",
+        "sulfosalicylic acid",
+        "3+"
+      ],
+      "options": [
+        "The tetrabromphenol blue reagent strip reacts primarily with albumin, whereas SSA precipitates all proteins including monoclonal immunoglobulin light chains (Bence Jones protein)",
+        "The urine pH exceeded 9.0, causing a false-negative reaction on the tetrabromphenol blue pad",
+        "Uromodulin prevents albumin from binding to sulfosalicylic acid",
+        "Bence Jones proteins are excreted exclusively in alkaline urine above pH 8.5"
+      ],
+      "correctIndex": 0,
+      "explanation": "Routine protein reagent strips rely on the 'protein error of indicators' (tetrabromphenol blue) and are selective for albumin, missing globulins and monoclonal light chains (Bence Jones proteins) seen in multiple myeloma. Acid precipitation (SSA) detects all protein classes, yielding a positive test despite a negative dipstick.",
+      "clinicalPearl": "Negative dipstick + Positive SSA = Non-albumin protein (think Bence Jones light chains in multiple myeloma)! High pH (>9) or prolonged dipping causes FALSE-POSITIVE dipstick protein.",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 949, 968 (Book pp. 918, 937)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_022",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Chemical Examination — Glucose & Reducing Substances",
+      "difficulty": 2,
+      "question": "A 2-week-old neonate with vomiting, jaundice, and hepatomegaly undergoes urine screening. The glucose oxidase reagent strip is NEGATIVE, while the copper reduction (Clinitest) tablet turns orange-red (strongly positive). What condition is strongly suggested?",
+      "keywordHints": [
+        "neonate",
+        "glucose oxidase reagent strip is NEGATIVE",
+        "copper reduction",
+        "Clinitest"
+      ],
+      "options": [
+        "Diabetic ketoacidosis caused by hyperglycemia",
+        "Galactosemia due to a non-glucose reducing sugar (galactose) in the urine",
+        "Therapeutic SGLT2 inhibitor (canagliflozin/dapagliflozin) administration",
+        "Bleach contamination of the diaper specimen"
+      ],
+      "correctIndex": 1,
+      "explanation": "Reagent strips use glucose oxidase and are strictly specific for glucose, whereas copper reduction (Clinitest/Benedict's) reduces blue Cu2+ to yellow/orange cuprous oxide in the presence of ANY reducing sugar. A negative glucose strip paired with a positive Clinitest in a newborn points to galactosemia.",
+      "clinicalPearl": "Dipstick Glucose (−) + Clinitest (+) in an infant = Galactosemia! Remember bleach/oxidants cause false (+) dipstick glucose, while ascorbic acid causes false (−) dipstick glucose.",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 950 (Book p. 919)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_023",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Chemical Examination — Ketone Bodies",
+      "difficulty": 2,
+      "question": "A patient recovering from severe diabetic ketoacidosis has high circulating beta-hydroxybutyric acid, yet the routine sodium nitroprusside urine ketone pad reads only 'trace'. Why does this occur?",
+      "keywordHints": [
+        "beta-hydroxybutyric acid",
+        "sodium nitroprusside",
+        "trace"
+      ],
+      "options": [
+        "Glucose above 250 mg/dL blocks the nitroprusside chromogen",
+        "Beta-hydroxybutyric acid rapidly evaporates before the lid is removed",
+        "Sodium nitroprusside measures acetoacetic acid (and acetone when glycine is added), but does NOT react with beta-hydroxybutyric acid",
+        "Beta-hydroxybutyric acid is reabsorbed 100% by the collecting duct"
+      ],
+      "correctIndex": 2,
+      "explanation": "Reagent strips and Acetest tablets use sodium nitroprusside to detect acetoacetic acid (plus acetone when glycine is included), but neither detects beta-hydroxybutyric acid—which requires an enzymatic beta-hydroxybutyrate dehydrogenase assay.",
+      "clinicalPearl": "Nitroprusside detects Acetoacetic acid (+ Acetone with glycine), NOT Beta-hydroxybutyrate! Uncapped/old urine loses volatile ketones & bacteria break down acetoacetic acid → false negatives.",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 950-951 (Book pp. 919-920)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_024",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Chemical Examination — Blood, Hemoglobin & Myoglobin",
+      "difficulty": 3,
+      "question": "A marathon runner collapses with severe muscle cramps and submits a clear, red-brown urine specimen. The reagent strip blood pad shows a uniform 3+ green-blue color, and microscopic exam shows 0–1 RBC/hpf. After saturating the urine with ammonium sulfate and filtering, the supernatant STILL tests strongly positive on the blood pad. What is the correct interpretation?",
+      "keywordHints": [
+        "marathon runner",
+        "uniform 3+",
+        "0–1 RBC/hpf",
+        "ammonium sulfate",
+        "supernatant STILL tests strongly positive"
+      ],
+      "options": [
+        "Intact hematuria from bladder stones",
+        "False-positive reaction caused by ascorbic acid",
+        "Intravascular hemoglobinuria from hemolytic anemia",
+        "Myoglobinuria from skeletal muscle injury (rhabdomyolysis)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Both hemoglobin and myoglobin produce a uniform positive pseudoperoxidase reaction on the tetramethylbenzidine blood pad (intact RBCs in low numbers create a speckled pattern). Ammonium sulfate precipitates hemoglobin out of solution while leaving smaller myoglobin molecules dissolved in the supernatant—so a positive supernatant confirms myoglobinuria.",
+      "clinicalPearl": "Ammonium Sulfate Screen: Precipitates HEMOGLOBIN (supernatant = NEGATIVE). Leaves MYOGLOBIN dissolved (supernatant = POSITIVE)! Speckled pad = intact RBCs; Uniform pad = free Hgb/myoglobin or many RBCs.",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 951 (Book p. 920)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_025",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Chemical Examination — Bilirubin & Urobilinogen Patterns",
+      "difficulty": 2,
+      "question": "A patient with severe intravascular hemolytic anemia undergoes routine urinalysis. Which combination of urine bilirubin and urine urobilinogen results is classically expected?",
+      "keywordHints": [
+        "hemolytic anemia",
+        "urine bilirubin",
+        "urine urobilinogen"
+      ],
+      "options": [
+        "Negative urine bilirubin; increased (positive) urine urobilinogen",
+        "Positive urine bilirubin; normal urine urobilinogen",
+        "Positive urine bilirubin; absent (zero) urine urobilinogen reported on dipstick",
+        "Negative urine bilirubin; negative urine urobilinogen"
+      ],
+      "correctIndex": 0,
+      "explanation": "In hemolytic disease, excessive unconjugated bilirubin cannot cross into urine (negative urine bilirubin), but the liver conjugates more bilirubin into the intestine where bacteria convert it into excess urobilinogen that is reabsorbed and excreted in urine (increased urine urobilinogen). By contrast, bile duct obstruction gives positive urine bilirubin and normal urobilinogen.",
+      "clinicalPearl": "Jaundice UA Matrix: Hemolysis = Bili (−), Urobili (↑) | Bile Duct Obstruction = Bili (+), Urobili (normal; dipstick cannot detect absence!) | Hepatitis = Bili (+), Urobili (↑).",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 952 (Book p. 921)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_026",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Chemical Examination — Nitrite & Leukocyte Esterase",
+      "difficulty": 2,
+      "question": "A urine specimen from a patient with acute cystitis shows numerous Gram-positive cocci and 30–50 WBC/hpf microscopically, yet the dipstick nitrite pad is NEGATIVE while leukocyte esterase is 2+. Which explanation best accounts for the negative nitrite reaction?",
+      "keywordHints": [
+        "Gram-positive cocci",
+        "30–50 WBC/hpf",
+        "nitrite pad is NEGATIVE",
+        "leukocyte esterase is 2+"
+      ],
+      "options": [
+        "Leukocyte esterase destroys nitrite before the strip is read",
+        "The infecting organism lacks nitrate reductase (does not reduce urinary nitrate to nitrite), or dietary nitrate / bladder dwell time was insufficient",
+        "Neutrophils consume urinary nitrate in the bladder",
+        "Gram-positive cocci produce false-positive leukocyte esterase in the absence of WBCs"
+      ],
+      "correctIndex": 1,
+      "explanation": "The nitrite pad detects bacteria capable of reducing dietary urinary nitrate to nitrite (primarily Gram-negative enteric rods) after sufficient incubation in the bladder. Many Gram-positive organisms do not reduce nitrate; ascorbic acid, antibiotics, low-nitrate diets, or heavy bacterial conversion all the way to nitrogen gas also cause false-negative nitrite results.",
+      "clinicalPearl": "False (−) Nitrite causes: Non-nitrate-reducing bacteria (many Gram+), <4 h bladder dwell, low dietary nitrate, ascorbic acid, antibiotics, or excess bacteria reducing nitrite → N2 gas!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 952-953 (Book pp. 921-922)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_027",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Chemical Examination — Leukocyte Esterase Interferences",
+      "difficulty": 2,
+      "question": "A renal transplant recipient experiencing acute cellular rejection has numerous mononuclear leukocytes in her urine sediment, yet the dipstick leukocyte esterase pad is NEGATIVE. Which leukocyte property explains this result?",
+      "keywordHints": [
+        "transplant",
+        "mononuclear leukocytes",
+        "leukocyte esterase pad is NEGATIVE"
+      ],
+      "options": [
+        "Neutrophils lack esterase enzymes when urine specific gravity is 1.010",
+        "Leukocyte esterase detects only intact WBCs and misses lysed cells",
+        "Lymphocytes do not contain leukocyte esterase",
+        "Uromodulin binds leukocyte esterase and shifts the pad to yellow"
+      ],
+      "correctIndex": 2,
+      "explanation": "The leukocyte esterase pad detects esterases released from granulocytes (primarily neutrophils, both intact and lysed), yielding a purple diazonium product. Lymphocytes do not contain leukocyte esterase and therefore yield a negative strip test despite lymphocytic pyuria. High SG, protein, glucose, ascorbic acid, gentamicin, and tetracycline can also cause false negatives.",
+      "clinicalPearl": "Leukocyte esterase detects BOTH intact & lysed neutrophils (granulocytes), but MISSES lymphocytes! High SG prevents WBC lysis on the pad → false negative.",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 953 (Book p. 922)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_028",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Microscopic Examination — Cells & Differentiating Techniques",
+      "difficulty": 2,
+      "question": "While examining a hazy urine sediment under high power, a technologist observes colorless, round 7-µm structures that could be either erythrocytes or budding yeast cells, alongside large swollen neutrophils whose cytoplasmic granules exhibit sparkling Brownian motion. Which reagent differentiates the RBCs from yeast, and what are the sparkling neutrophils called?",
+      "keywordHints": [
+        "erythrocytes or budding yeast",
+        "swollen neutrophils",
+        "sparkling Brownian motion"
+      ],
+      "options": [
+        "Sudan III; oval fat bodies",
+        "Ammonium sulfate; bubble cells",
+        "Sodium nitroprusside; clue cells",
+        "Dilute acetic acid (lyses RBCs while leaving yeast, oil droplets, and WBCs intact); glitter cells"
+      ],
+      "correctIndex": 3,
+      "explanation": "Adding dilute acetic acid lyses red blood cells while sparing yeast cells (which also show budding/pseudohyphae), oil droplets, and leukocytes (enhancing WBC nuclear detail). Swollen neutrophils in dilute hypotonic alkaline urine with sparkling Brownian granule motion are termed glitter cells.",
+      "clinicalPearl": "Dilute acetic acid LYSES RBCs (yeast, WBCs, oil survive)! Hypotonic/dilute alkaline urine → RBCs swell into GHOST cells & WBCs swell into GLITTER cells; concentrated urine → CRENATED RBCs!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 954 (Book p. 923)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_029",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Microscopic Examination — Epithelial Cells",
+      "difficulty": 2,
+      "question": "A patient exposed to nephrotoxic heavy metals has >8 epithelial cells/hpf characterized by a small eccentric nucleus, finely to coarsely granular cytoplasm, and large nonlipid-filled cytoplasmic vacuoles. What are these cells, and what underlying lesion do they indicate?",
+      "keywordHints": [
+        "small eccentric nucleus",
+        "nonlipid-filled cytoplasmic vacuoles",
+        "nephrotoxic"
+      ],
+      "options": [
+        "Bubble cells (injured renal tubular epithelial cells with dilated endoplasmic reticulum) indicating renal tubular necrosis",
+        "Clue cells indicating Gardnerella vaginalis vaginosis",
+        "Transitional epithelial cells shed after urethral catheterization",
+        "Histiocytes indicating systemic lipid-storage disease"
+      ],
+      "correctIndex": 0,
+      "explanation": "Renal tubular epithelial (RTE) cells are the most clinically significant epithelial cells in urine, identified by their small eccentric nucleus (>5/hpf suggests tubular injury). Bubble cells are RTE cells containing large nonlipid vacuoles from dilated endoplasmic reticulum prior to cell death in acute renal tubular necrosis.",
+      "clinicalPearl": "Epithelial Trio: Squamous (largest, central RBC-sized nucleus; clue cells = Gardnerella) | Transitional (spherical/caudate, ↑ after catheter) | RTE (eccentric nucleus, >5/hpf = tubular injury; Bubble cells = nonlipid vacuoles in ATN; Oval fat bodies = lipid-filled in nephrotic syndrome)!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 955 (Book p. 924)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_030",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Microscopic Examination — Cast Matrix & Formation",
+      "difficulty": 2,
+      "question": "Which protein forms the primary structural matrix of all urinary casts, where in the nephron is it secreted, and what intratubular conditions promote cast formation?",
+      "keywordHints": [
+        "primary structural matrix",
+        "urinary casts",
+        "secreted",
+        "conditions promote"
+      ],
+      "options": [
+        "Albumin secreted by the glomerulus; alkaline pH, rapid urine flow, and low solute concentration",
+        "Uromodulin (Tamm-Horsfall glycoprotein) secreted by RTE cells of the DCT and upper collecting duct; urinary stasis, acid pH, and increased solute concentration",
+        "Bence Jones light chains secreted by the proximal convoluted tubule; neutral pH and polyuria",
+        "Hyaluronic acid secreted by the renal pelvis; cold refrigeration and bacteriuria"
+      ],
+      "correctIndex": 1,
+      "explanation": "Casts are unique to the kidney and form within the lumens of the distal convoluted tubule (DCT) and collecting duct (CD). Their primary matrix is uromodulin (Tamm-Horsfall glycoprotein)—secreted by DCT/CD tubular cells and poorly detected by dipstick—precipitating under urinary stasis, acid pH, and high solute concentration.",
+      "clinicalPearl": "Casts = Uromodulin (Tamm-Horsfall protein) molded in DCT & Collecting Duct! Favored by STASIS + ACID pH + HIGH solutes! Report casts under LOW power (lpf).",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 954-956 (Book pp. 923-925)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_031",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Microscopic Examination — Fatty & Waxy Casts",
+      "difficulty": 2,
+      "question": "Under polarized microscopy, refractile droplets inside a urinary cast and accompanying oval fat bodies produce a bright 'Maltese cross' pattern and stain orange-red with Sudan III. Which cast type and renal syndrome does this confirm?",
+      "keywordHints": [
+        "polarized microscopy",
+        "Maltese cross",
+        "Sudan III",
+        "oval fat bodies"
+      ],
+      "options": [
+        "Waxy cast in chronic pyelonephritis",
+        "Hyaline cast after strenuous exercise",
+        "Fatty cast in nephrotic syndrome (or toxic tubular necrosis / diabetes mellitus)",
+        "RBC cast in acute poststreptococcal glomerulonephritis"
+      ],
+      "correctIndex": 2,
+      "explanation": "Fatty casts contain highly refractile lipid droplets and accompany oval fat bodies in lipiduric disorders such as nephrotic syndrome, diabetes mellitus, and toxic tubular necrosis. Cholesterol esters display a classic Maltese cross under polarized light, while neutral fats stain with Sudan III or Oil Red O.",
+      "clinicalPearl": "Polarized Maltese Cross + Sudan III = Fatty casts / Oval fat bodies (Nephrotic syndrome). Smooth, high-refractile, cracked edges = Waxy casts (severe stasis / chronic renal failure).",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 955, 957 (Book pp. 924, 926)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_032",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Microscopic Examination — Acidic & Pathologic Crystals",
+      "difficulty": 3,
+      "question": "A toddler arrives in the emergency department with severe metabolic acidosis after accidentally swallowing an automotive fluid. Urine microscopy at pH 5.5 reveals abundant colorless, dumbbell- and oval-shaped crystals alongside occasional octahedral envelopes. Which crystal form and toxin are implicated?",
+      "keywordHints": [
+        "toddler",
+        "metabolic acidosis",
+        "dumbbell- and oval-shaped",
+        "octahedral envelopes"
+      ],
+      "options": [
+        "Calcium carbonate dumbbells; salicylate toxicity",
+        "Cystine hexagonal plates; sulfonamide overdose",
+        "Ammonium biurate spheres; lead toxicity",
+        "Calcium oxalate monohydrate (dumbbell/oval) and dihydrate (envelope); ethylene glycol (antifreeze) ingestion"
+      ],
+      "correctIndex": 3,
+      "explanation": "Calcium oxalate crystals occur in acidic/neutral urine in two forms: dihydrate (colorless octahedral 'envelopes') and monohydrate (colorless dumbbells or ovals). Abundant monohydrate calcium oxalate crystals are a classic toxicological hallmark of ethylene glycol (antifreeze) poisoning.",
+      "clinicalPearl": "Calcium Oxalate: Dihydrate = Envelopes (dietary/stones); Monohydrate = Dumbbells/ovals (ETHYLENE GLYCOL / antifreeze poisoning!). All clinically significant crystals form in ACIDIC/neutral urine!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 958 (Book p. 927)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_033",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Microscopic Examination — Abnormal vs. Alkaline Crystals",
+      "difficulty": 2,
+      "question": "A urine specimen with pH 5.5 and positive bilirubin displays colorless-to-yellow fine delicate needles in rosettes alongside yellow-brown oily spheres showing concentric circles and radial striations. Which pair of abnormal crystals and underlying condition do these represent?",
+      "keywordHints": [
+        "pH 5.5",
+        "positive bilirubin",
+        "fine delicate needles in rosettes",
+        "oily spheres showing concentric circles"
+      ],
+      "options": [
+        "Tyrosine and leucine; severe liver disease or inherited amino acid metabolism disorder",
+        "Uric acid and triple phosphate; urinary tract infection",
+        "Cystine and cholesterol; nephrotic syndrome",
+        "Ampicillin and sulfonamide; high-dose antibiotic therapy"
+      ],
+      "correctIndex": 0,
+      "explanation": "Tyrosine (fine delicate needles in clumps/rosettes) and leucine (yellow-brown oily spheres with concentric circles and radial striations) are abnormal acidic-urine crystals frequently found together in bilirubin-positive urine from patients with severe liver disease or inherited amino acid disorders.",
+      "clinicalPearl": "Abnormal Acidic Crystals: Tyrosine (fine needle sheaves) + Leucine (concentric oily spheres) = Severe liver disease! Cystine (colorless hexagons) = Cystinuria! Cholesterol (notched flat rectangles) = Nephrotic syndrome!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 958-959 (Book pp. 927-928)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_034",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Alkaline Crystals & Special PKU Screening",
+      "difficulty": 2,
+      "question": "A newborn (>24 hours old) undergoes state-mandated phenylketonuria (PKU) screening. Why does the classic Guthrie bacterial inhibition test show growth of `Bacillus subtilis` around a positive heel-stick blood disk, and what enzyme is deficient in PKU?",
+      "keywordHints": [
+        "Guthrie",
+        "Bacillus subtilis",
+        "growth",
+        "enzyme is deficient in PKU"
+      ],
+      "options": [
+        "Excess tyrosine destroys penicillin in the agar; homogentisic acid oxidase deficiency",
+        "Elevated phenylalanine counteracts the growth inhibitor beta-2-thienylalanine in the agar; phenylalanine hydroxylase deficiency",
+        "Elevated branched-chain keto acids supply essential vitamins to B. subtilis; keto acid decarboxylase deficiency",
+        "Excess phenylpyruvate turns the agar blue-green; cystine transporter deficiency"
+      ],
+      "correctIndex": 1,
+      "explanation": "PKU results from deficiency of phenylalanine hydroxylase (blocking conversion of phenylalanine to tyrosine), causing mousy-odor phenylpyruvate in urine (blue-green with ferric chloride). In the Guthrie assay, elevated blood phenylalanine antagonizes beta-2-thienylalanine in the agar, allowing B. subtilis to grow around the disk; quantitative microfluorometry avoids antibiotic interference, and positive screens are confirmed by HPLC.",
+      "clinicalPearl": "PKU = Phenylalanine hydroxylase deficiency (mousy odor, ferric chloride = blue-green, Guthrie B. subtilis + beta-2-thienylalanine, confirm by HPLC!).",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 960 (Book p. 929)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_035",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Inborn Errors & Special Urine Screens",
+      "difficulty": 2,
+      "question": "An adult with early-onset osteoarthritis and dark cartilage pigmentation submits a freshly voided urine that turns dark brown-black when alkalinized, reacts blue with ferric chloride, and gives a yellow precipitate on Benedict's test. What enzyme defect causes this disorder?",
+      "keywordHints": [
+        "turns dark brown-black when alkalinized",
+        "blue with ferric chloride",
+        "yellow precipitate on Benedict's"
+      ],
+      "options": [
+        "Phenylalanine hydroxylase deficiency (PKU)",
+        "Branched-chain keto acid decarboxylase deficiency (maple syrup urine disease)",
+        "Homogentisic acid oxidase deficiency (alkaptonuria)",
+        "Tyrosinase overexpression (malignant melanoma)"
+      ],
+      "correctIndex": 2,
+      "explanation": "Alkaptonuria is caused by homogentisic acid oxidase deficiency, leading to accumulation of homogentisic acid in blood, tissues (causing dark pigment deposits, arthritis, and liver/cardiac disease), and urine. Urine darkens upon alkalinization/standing, tests blue with ferric chloride, and gives a yellow reducing reaction with Benedict's test.",
+      "clinicalPearl": "Blackening Urine Pair: Alkaptonuria (homogentisic acid oxidase defect → darkens with ALKALI, blue FeCl3, +Benedict's) vs. Melanuria (malignant melanoma → darkens in AIR, gray/black FeCl3, red nitroprusside)!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 961 (Book p. 930)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_036",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Special Urine Screens — MSUD & Carcinoid (5-HIAA)",
+      "difficulty": 2,
+      "question": "A patient with flushing episodes and suspected gastrointestinal argentaffinoma (carcinoid tumor) is scheduled for a urinary 5-hydroxyindoleacetic acid (5-HIAA) screen using 1-nitroso-2-naphthol. Which dietary foods must be avoided prior to collection to prevent a false-positive purple reaction?",
+      "keywordHints": [
+        "argentaffinoma",
+        "5-HIAA",
+        "1-nitroso-2-naphthol",
+        "dietary foods"
+      ],
+      "options": [
+        "Red meat, spinach, and citrus juice",
+        "Seafood, eggs, and caffeine",
+        "Dairy products, oats, and white bread",
+        "Bananas, pineapples, and tomatoes (rich in serotonin)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Argentaffinomas (enterochromaffin cell tumors) secrete excess serotonin, whose major urinary metabolite is 5-HIAA (purple with 1-nitroso-2-naphthol). Patients must abstain from serotonin-rich foods—specifically bananas, pineapples, and tomatoes—before testing to prevent false elevations.",
+      "clinicalPearl": "5-HIAA (Argentaffinoma/serotonin metabolite, 1-nitroso-2-naphthol = purple): Avoid Bananas, Pineapples, Tomatoes! MSUD (leucine/isoleucine/valine) = 2,4-DNPH yellow precipitate!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 961 (Book p. 930)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_037",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Cerebrospinal Fluid — Collection & Tube Distribution",
+      "difficulty": 1,
+      "question": "A physician performs a lumbar puncture between vertebrae L3 and L4 and collects three sterile, numbered CSF tubes. Which standard tube-to-department distribution minimizes contamination of cultures and cell counts?",
+      "keywordHints": [
+        "lumbar puncture",
+        "three sterile, numbered CSF tubes",
+        "distribution"
+      ],
+      "options": [
+        "Tube #1 Chemistry/Serology, Tube #2 Microbiology, Tube #3 Hematology",
+        "Tube #1 Microbiology, Tube #2 Hematology, Tube #3 Chemistry/Serology",
+        "Tube #1 Hematology, Tube #2 Chemistry/Serology, Tube #3 Microbiology",
+        "Tube #1 Cytology only, Tube #2 Chemistry, Tube #3 discarded"
+      ],
+      "correctIndex": 0,
+      "explanation": "Standard CSF tube distribution is Tube #1 for Chemistry and Serology (also compared visually with Tube #3 by hematology to evaluate for a traumatic tap), Tube #2 for Microbiology (least likely to carry skin-plug contaminants after Tube #1 flushes the needle), and Tube #3 for Hematology cell counts.",
+      "clinicalPearl": "CSF Order of Draw: #1 Chemistry/Serology (least affected by a few RBCs/skin cells) → #2 Microbiology → #3 Hematology (clearest for cell counts; compare #1 vs #3 for traumatic tap)!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 962 (Book p. 931)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_038",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Cerebrospinal Fluid — Traumatic Tap vs. Subarachnoid Hemorrhage",
+      "difficulty": 2,
+      "question": "Three numbered CSF tubes arrive from the emergency department for a patient with a sudden severe headache. All three tubes appear uniformly bloody, and after centrifugation the supernatant is distinctly yellow (xanthochromic). What do these observations indicate?",
+      "keywordHints": [
+        "uniformly bloody",
+        "all three tubes",
+        "supernatant is distinctly yellow",
+        "xanthochromic"
+      ],
+      "options": [
+        "A traumatic lumbar puncture caused by nicking a superficial spinal vein",
+        "True central nervous system (subarachnoid) hemorrhage",
+        "Uncomplicated viral meningitis",
+        "Normal CSF colored by dietary urochrome"
+      ],
+      "correctIndex": 1,
+      "explanation": "In a traumatic tap, blood clears progressively from Tube #1 to Tube #3 and the supernatant is clear. Uniform blood across all three tubes accompanied by a xanthochromic (yellow) supernatant—indicating RBC lysis/hemoglobin breakdown, bilirubin, or elevated protein—strongly indicates true CNS/subarachnoid hemorrhage.",
+      "clinicalPearl": "Traumatic tap = Tube #1 bloodier than #3 + clear supernatant. Subarachnoid hemorrhage = ALL tubes equally bloody + Xanthochromia (yellow supernatant)!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 962, 971 (Book pp. 931, 940)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_039",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Cerebrospinal Fluid — Chemistry, Cytology & Microbiology",
+      "difficulty": 2,
+      "question": "A patient with fever and nuchal rigidity has a fasting plasma glucose of 120 mg/dL. What is the expected normal CSF glucose range, and which CSF cell predominance and diagnostic stain match acute bacterial meningitis versus AIDS-associated `Cryptococcus neoformans` meningitis?",
+      "keywordHints": [
+        "plasma glucose of 120 mg/dL",
+        "normal CSF glucose",
+        "bacterial meningitis",
+        "Cryptococcus neoformans"
+      ],
+      "options": [
+        "100–120 mg/dL; lymphocytes in bacterial meningitis; Sudan III for Cryptococcus",
+        "20–40 mg/dL; plasma cells in bacterial meningitis; Wright stain for Cryptococcus",
+        "72–84 mg/dL (60–70% of plasma glucose); PMNs (neutrophils) in bacterial meningitis; India ink preparation for Cryptococcus",
+        "150–180 mg/dL; monocytes in bacterial meningitis; acid-fast stain for Cryptococcus"
+      ],
+      "correctIndex": 2,
+      "explanation": "Normal CSF glucose is 60–70% of plasma glucose (60–70% of 120 mg/dL = 72–84 mg/dL). Normal CSF has 0–5 WBC/µL (lymphocytes/monocytes). Neutrophils (PMNs) predominate in bacterial meningitis, lymphocytes predominate in viral and fungal meningitis (with India ink demonstrating encapsulated Cryptococcus neoformans), and plasma cells/intrathecal Ig occur in multiple sclerosis.",
+      "clinicalPearl": "CSF Essentials: Normal WBC 0–5/µL; Glucose = 60–70% of plasma! PMNs = Bacterial meningitis; Lymphs = Viral/Fungal (India ink → Cryptococcus); Plasma cells & CNS Ig = Multiple Sclerosis!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 962, 975 (Book pp. 931, 944)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_040",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Seminal Fluid Analysis — Preanalytical & Reference Ranges",
+      "difficulty": 2,
+      "question": "A man scheduled for an infertility semen analysis asks about collection and transport requirements. Which preanalytical instruction and normal analytical reference combination is correct?",
+      "keywordHints": [
+        "infertility semen analysis",
+        "collection",
+        "normal analytical reference"
+      ],
+      "options": [
+        "Collect in a lubricated condom after 24 hours of abstinence and refrigerate at 4°C; normal volume 0.5–1.0 mL, pH 6.0–6.8",
+        "Wait 4 hours for complete coagulation before assessing motility; pH >8.5 is ideal",
+        "Collect immediately with no abstinence required and freeze during transport; normal count >5 million/mL",
+        "Abstain for 3 days, avoid spermicidal condoms and plastic containers (which inhibit motility), keep at room temperature, deliver within 1 hour, and allow 30–60 min for liquefaction; normal volume 2–5 mL, pH 7.2–8.0, count 20–160 million/mL"
+      ],
+      "correctIndex": 3,
+      "explanation": "Infertility semen samples require 3 days of abstinence (postvasectomy requires none), sterile non-plastic collection without spermicidal condoms, room-temperature transport within 1 hour, and 30–60 minutes for complete liquefaction. Normal values: volume 2–5 mL, translucent gray-white, pH 7.2–8.0 (>8.0 suggests infection), count 20–160 million/mL (<10 million/mL sterile), motility ≥50–60% at grade ≥2.",
+      "clinicalPearl": "Semen Rules: 3-day abstinence (infertility), NO plastic/spermicidal condoms, RT within 1 hr, liquefies 30–60 min! Normals: 2–5 mL, pH 7.2–8.0, 20–160M/mL, ≥50–60% motility!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 963 (Book p. 932)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_041",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Synovial Fluid Analysis",
+      "difficulty": 2,
+      "question": "Aspirated knee joint fluid from a patient with an acutely swollen joint appears watery with markedly decreased viscosity instead of forming a normal viscous string. What substance normally confers viscosity to synovial fluid, and what does its loss suggest?",
+      "keywordHints": [
+        "joint fluid",
+        "decreased viscosity",
+        "substance normally confers viscosity"
+      ],
+      "options": [
+        "Hyaluronic acid; bacterial joint infection secreting hyaluronidase (or inflammation)",
+        "Uromodulin; nephrotic syndrome",
+        "Phosphatidylglycerol; traumatic tap",
+        "Albumin; gouty uric acid crystal precipitation"
+      ],
+      "correctIndex": 0,
+      "explanation": "Normal synovial fluid is clear to straw-colored and derives its characteristic high viscosity from hyaluronic acid. Loss of viscosity suggests degradation of hyaluronic acid by hyaluronidase-secreting bacteria (septic arthritis) or severe inflammation; polarized microscopy is also performed to detect gout (uric acid) or calcium phosphate crystals.",
+      "clinicalPearl": "Synovial Fluid: Clear/straw + viscous (hyaluronic acid). Low viscosity → suspect bacterial hyaluronidase! Always use polarized microscopy for gout (uric acid) & calcium phosphate crystals.",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 963 (Book p. 932)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_042",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Amniotic Fluid & Fetal Lung Maturity",
+      "difficulty": 2,
+      "question": "An obstetrician orders amniotic fluid testing by amniocentesis to evaluate fetal lung maturity prior to a planned delivery. Which laboratory finding indicates mature fetal lungs?",
+      "keywordHints": [
+        "amniotic fluid",
+        "fetal lung maturity",
+        "indicates mature"
+      ],
+      "options": [
+        "Dark green fluid containing abundant meconium",
+        "Increasing phospholipids (lecithin/phosphatidylcholine and phosphatidylglycerol) and a lamellar body count >50,000/µL",
+        "Total protein <3.0 g/dL and cell count <1,000/µL",
+        "Absence of phosphatidylglycerol and lamellar body count <10,000/µL"
+      ],
+      "correctIndex": 1,
+      "explanation": "As fetal lungs mature, pulmonary surfactant phospholipids—specifically phosphatidylcholine (lecithin) and phosphatidylglycerol—increase. Surfactant is packaged into lamellar bodies counted on automated hematology analyzers; a lamellar body count >50,000/µL indicates fetal lung maturity. Dark green meconium indicates fetal intestinal secretions and risk of meconium aspiration syndrome.",
+      "clinicalPearl": "Fetal Lung Maturity = ↑ Lecithin (phosphatidylcholine) & Phosphatidylglycerol + Lamellar bodies >50,000/µL! Dark green amniotic fluid = Meconium!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 964 (Book p. 933)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_043",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Serous Effusions — Transudate vs. Exudate",
+      "difficulty": 2,
+      "question": "Fluid obtained via thoracentesis from a patient with pneumonia yields a total protein of 5.1 g/dL and a nucleated cell count of 4,200 cells/µL. How is this pleural effusion classified, and what underlying mechanism produces it?",
+      "keywordHints": [
+        "thoracentesis",
+        "total protein of 5.1 g/dL",
+        "4,200 cells/µL",
+        "classified"
+      ],
+      "options": [
+        "Transudate caused by a systemic noninflammatory pressure imbalance",
+        "Ascites caused by portal hypertension",
+        "Exudate caused by an inflammatory or infectious process",
+        "Normal physiologic pleural fluid"
+      ],
+      "correctIndex": 2,
+      "explanation": "Serous effusions (pleural via thoracentesis, peritoneal/ascites via peritoneocentesis, pericardial via pericardiocentesis) are divided into noninflammatory transudates (<1,000 cells/µL and <3.0 g/dL protein) and inflammatory/infectious exudates (>1,000 cells/µL and >3.0 g/dL protein).",
+      "clinicalPearl": "Effusion Cutoffs: Transudate (noninflammatory) = <1,000 cells/µL & <3 g/dL protein. Exudate (inflammatory) = >1,000 cells/µL & >3 g/dL protein!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 964 (Book p. 933)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_044",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Fecal Analysis — Macroscopic & Microscopic Evaluation",
+      "difficulty": 2,
+      "question": "A child with cystic fibrosis presents with foul-smelling, bulky, greasy stools. Microscopic examination reveals >80 orange-red fat globules/hpf on Sudan III staining along with numerous undigested striated muscle fibers. What do these two findings confirm?",
+      "keywordHints": [
+        "cystic fibrosis",
+        ">80 orange-red fat globules/hpf",
+        "Sudan III",
+        "undigested striated muscle fibers"
+      ],
+      "options": [
+        "Invasive bacterial colitis and lower GI hemorrhage",
+        "Upper GI bleeding and Zollinger-Ellison syndrome",
+        "Bile duct obstruction with viral gastroenteritis",
+        "Steatorrhea (fat malabsorption) and pancreatic insufficiency"
+      ],
+      "correctIndex": 3,
+      "explanation": "More than 60 fat droplets/hpf on qualitative Sudan III or Oil Red O fecal staining indicates steatorrhea (fat malabsorption). Undigested striated muscle fibers (creatorrhea) indicate deficient digestive protease output from pancreatic insufficiency, classically seen in cystic fibrosis.",
+      "clinicalPearl": "Fecal Clues: >60 Sudan III fat droplets/hpf = Steatorrhea; Undigested striated muscle fibers = Pancreatic insufficiency (CF); Fecal PMNs = Invasive bacteria/UC (NO PMNs = toxins/viruses/parasites); Clay stool = Bile obstruction!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 965 (Book p. 934)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_045",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Fecal Occult Blood & Colorectal Cancer Screening",
+      "difficulty": 2,
+      "question": "A clinic transitions from gum guaiac fecal occult blood cards to an immunochemical anti-hemoglobin fecal occult blood test (iFOBT). What is the primary preanalytical advantage of the immunochemical test, and why may it fail to detect a bleeding esophageal or gastric ulcer?",
+      "keywordHints": [
+        "immunochemical anti-hemoglobin",
+        "advantage",
+        "bleeding esophageal or gastric ulcer"
+      ],
+      "options": [
+        "It requires no special dietary restrictions before collection, but upper GI hemoglobin is degraded during intestinal transit and is no longer recognized by the anti-hemoglobin antibody",
+        "It requires strict meat-free dieting; it cannot detect intact red blood cells",
+        "It detects only K-ras DNA mutations; gastric acid neutralizes gum guaiac",
+        "It relies on ortho-toluidine pseudoperoxidase; bilirubin inhibits the antibody"
+      ],
+      "correctIndex": 0,
+      "explanation": "Immunochemical fecal occult blood tests use antibodies specific for human hemoglobin, eliminating dietary false positives from meat or plant peroxidases (unlike chemical guaiac or ortho-toluidine methods). However, hemoglobin from upper GI bleeds (esophagus/stomach) is enzymatically degraded before excretion and escapes antibody detection. Fecal DNA testing targets K-ras mutations in colorectal cancer.",
+      "clinicalPearl": "Anti-Hgb FOBT: NO special diet needed, specific for lower GI bleeding (upper GI Hgb gets degraded!). Gum guaiac = least sensitive, most common chemical test. Fecal DNA = K-ras mutation!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 965, 971 (Book pp. 934, 940)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_046",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Urinalysis Automation",
+      "difficulty": 2,
+      "question": "In a modern fully automated urinalysis system, which analytical principles are used respectively for chemical reagent strip reading and automated microscopic formed-element classification?",
+      "keywordHints": [
+        "automated urinalysis",
+        "chemical reagent strip",
+        "microscopic formed-element classification"
+      ],
+      "options": [
+        "Atomic absorption spectrophotometry; manual coverslip scanning",
+        "Reflectance colorimetry calibrated to a 100% white reference area; flow-cell sheathing with digital strobe camera imaging sorted by size, contrast, shape, and texture",
+        "Nephelometry; polarized darkfield hand-counting",
+        "Chemiluminescence; pulsed-field gel electrophoresis"
+      ],
+      "correctIndex": 1,
+      "explanation": "Automated urinalysis instruments measure color/clarity via white light and light scatter (and SG via refractometer), read reagent strips via reflectance colorimetry referenced against a 100% white calibration block, and classify sediment using laminar sheathing fluid passing a strobe digital camera that categorizes images by size, contrast, shape, and texture for technologist review.",
+      "clinicalPearl": "UA Automation Trio: Physical = white light/scatter + refractometer | Chemical = reflectance colorimetry (vs 100% white reference) | Microscopic = sheathing flow + strobe digital camera collage!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 966 (Book p. 935)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_047",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Microalbumin-to-Creatinine Ratio Calculation",
+      "difficulty": 3,
+      "question": "A diabetic patient's random urine specimen yields an albumin concentration of 72 mg/dL and a creatinine concentration of 300 mg/dL. What is the calculated albumin-to-creatinine ratio (mg/g), and how is it classified?",
+      "keywordHints": [
+        "albumin concentration of 72 mg/dL",
+        "creatinine concentration of 300 mg/dL",
+        "albumin-to-creatinine ratio"
+      ],
+      "options": [
+        "24 mg/g — normal",
+        "417 mg/g — overt macroalbuminuria (>300 mg/g)",
+        "240 mg/g — microalbuminuria (30–299 mg/g)",
+        "0.24 mg/g — specimen too dilute"
+      ],
+      "correctIndex": 2,
+      "explanation": "Convert urine creatinine from mg/dL to g/dL: 300 mg/dL = 0.300 g/dL. Divide albumin (72 mg/dL) by creatinine (0.300 g/dL): 72 / 0.300 = 240 mg albumin/g creatinine. Because abnormal microalbuminuria spans 30–299 mg/g creatinine, this confirms microalbuminuria.",
+      "clinicalPearl": "Albumin/Creatinine Ratio formula: [Urine Albumin (mg/dL) ÷ Urine Creatinine (mg/dL)] × 1,000 = mg/g! Microalbuminuria = 30–299 mg/g creatinine.",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 949, 970 (Book pp. 918, 939)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_048",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Reagent Strip Quality Control & Reading Timing",
+      "difficulty": 1,
+      "question": "A technologist removes a urinalysis reagent strip from a newly opened bottle and notices no discoloration on any pad. During manual testing, the leukocyte esterase pad remains unchanged at the 2-minute reading mark, but turns faint purple 4 minutes later. How should this late color change be handled?",
+      "keywordHints": [
+        "leukocyte esterase pad",
+        "2-minute reading mark",
+        "4 minutes later"
+      ],
+      "options": [
+        "Report leukocyte esterase as trace positive",
+        "Report as 1+ positive only if specific gravity is below 1.015",
+        "Re-dip the same strip for an additional 10 seconds",
+        "Ignore any color developing after the specified 2-minute reading time"
+      ],
+      "correctIndex": 3,
+      "explanation": "Strict adherence to manufacturer reaction times is mandatory in reagent strip urinalysis. Leukocyte esterase has the longest read time (2 minutes); any color developing after the 2-minute timer expires is a false/nonspecific reaction and must be ignored. Additionally, any bottle showing pad discoloration before use must be discarded.",
+      "clinicalPearl": "Reagent Strip QC: Run normal & abnormal controls DAILY, discard discolored strips, and IGNORE any pad color developing after its timed read window (2 min for leukocyte esterase)!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 948, 970 (Book pp. 917, 939)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_049",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Chemical & Microscopic Correlation — Ascorbic Acid Interference",
+      "difficulty": 2,
+      "question": "A patient taking high-dose vitamin C supplements submits a urine specimen that shows 25–35 RBC/hpf microscopically, yet the dipstick blood pad is completely NEGATIVE. Which analytical property of the reagent strip is compromised by ascorbic acid interference?",
+      "keywordHints": [
+        "vitamin C",
+        "25–35 RBC/hpf",
+        "dipstick blood pad is completely NEGATIVE",
+        "analytical property"
+      ],
+      "options": [
+        "Specificity",
+        "Precision",
+        "Linearity",
+        "Calibration slope"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ascorbic acid (a strong reducing agent) interferes with peroxide/diazo-based reagent pads (blood, glucose, bilirubin, nitrite, leukocyte esterase, creatinine), causing false-negative results. Chemical interference by an unintended substance reflects a limitation in analytical specificity (whether the reaction measures solely the intended analyte without interference).",
+      "clinicalPearl": "Ascorbic acid (Vitamin C) causes FALSE NEGATIVES on Blood, Glucose, Bilirubin, Nitrite, Leukocyte esterase, and Creatinine pads—and represents a specificity interference!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 948, 950-953, 970-971 (Book pp. 917, 919-922, 939-940)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_050",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Clinical Urinalysis Correlation — Lower vs. Upper UTI",
+      "difficulty": 2,
+      "question": "A 26-year-old woman with dysuria submits a clean-catch urine showing cloudy yellow appearance, pH 7.5, positive nitrite, 2+ leukocyte esterase, 30–50 WBC/hpf, moderate bacteria, 1–3 squamous epithelial cells/hpf, and NO casts. Which clinical diagnosis best matches this profile?",
+      "keywordHints": [
+        "dysuria",
+        "positive nitrite",
+        "2+ leukocyte esterase",
+        "30–50 WBC/hpf",
+        "NO casts"
+      ],
+      "options": [
+        "Acute pyelonephritis (upper UTI)",
+        "Lower urinary tract infection (cystitis)",
+        "Improperly collected normal urine contaminated with vaginal flora",
+        "Acute poststreptococcal glomerulonephritis"
+      ],
+      "correctIndex": 1,
+      "explanation": "Positive nitrite, leukocyte esterase, pyuria (30–50 WBC/hpf), bacteriuria, and minimal squamous epithelial cells confirm a true urinary tract infection. The absence of WBC casts and bacterial casts localizes the infection to the lower urinary tract (cystitis) rather than renal parenchymal involvement (pyelonephritis).",
+      "clinicalPearl": "Lower UTI (cystitis) = WBCs + Bacteria + Nitrite/LE (+) with NO casts! Upper UTI (pyelonephritis) = same PLUS WBC casts / bacterial casts! Many squamous cells + bacteria + no WBCs = collection contamination!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 942, 969, 973 (Book pp. 911, 938, 942)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_051",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Clinical Urinalysis — Non-Diabetic Ketonuria & Microscopy Selection",
+      "difficulty": 2,
+      "question": "A toddler with persistent gastroenteritis and diarrhea has a urine dipstick showing NEGATIVE glucose and MODERATE ketones. Additionally, which specialized microscopic technique is optimal for visualizing low-refractive-index hyaline casts versus birefringent lipid droplets?",
+      "keywordHints": [
+        "diarrhea",
+        "NEGATIVE glucose",
+        "MODERATE ketones",
+        "hyaline casts",
+        "lipid droplets"
+      ],
+      "options": [
+        "Type 1 diabetes mellitus; brightfield for both",
+        "Galactosemia; fluorescent microscopy for hyaline casts and darkfield for lipids",
+        "Increased fat catabolism from poor carbohydrate absorption; phase-contrast microscopy for hyaline casts and polarized microscopy for lipids/oval fat bodies",
+        "Lactic acidosis falsely reacting with nitroprusside; polarized microscopy for hyaline casts"
+      ],
+      "correctIndex": 2,
+      "explanation": "Dehydration, vomiting, diarrhea, or starvation limits carbohydrate availability, triggering fat catabolism and ketonuria without glucosuria. For sediment microscopy, phase-contrast microscopy enhances low-refractive-index translucent elements like hyaline casts and mucus, whereas polarized microscopy identifies birefringent lipids (Maltese cross) and crystals.",
+      "clinicalPearl": "Ketones (+) + Glucose (−) = Starvation/vomiting/diarrhea (fat breakdown, NOT diabetes!). Phase-contrast → Hyaline casts/mucus; Polarized → Lipids/oval fat bodies/crystals!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 950, 972 (Book pp. 919, 941)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_052",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Reagent Strip Protein Chemistry & Buffer Failure",
+      "difficulty": 2,
+      "question": "A routine urine specimen with a pH of 8.5 yields a 1+ protein result on the tetrabromphenol blue reagent strip, but a follow-up sulfosalicylic acid (SSA) test is completely negative. Which chemical mechanism best explains the false-positive strip reaction?",
+      "keywordHints": [
+        "pH of 8.5",
+        "tetrabromphenol blue",
+        "SSA test is completely negative",
+        "false-positive"
+      ],
+      "options": [
+        "Ascorbic acid reduces the tetrabromphenol blue pad to a dark green hue",
+        "High glucose concentrations hydrolyze the pH indicator",
+        "Uric acid crystals precipitate onto the pad and simulate albumin",
+        "The highly alkaline urine exceeds the pH 3.0 buffering capacity of the reagent pad, causing a pH-driven color shift rather than true protein binding"
+      ],
+      "correctIndex": 3,
+      "explanation": "The protein reagent strip pad contains tetrabromphenol blue buffered to pH 3.0. When urine pH exceeds 8.0, it overwhelms the pad's acid buffer, shifting the indicator from yellow to green/blue even in the absence of protein. Vitamin C, uric acid, and glucose do not interfere with the protein pad.",
+      "clinicalPearl": "Protein pad is buffered at pH 3.0! Urine pH >8.0 overrides the buffer → FALSE-POSITIVE protein (while SSA stays negative). Vitamin C does NOT affect the protein pad!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 977 (Book p. 946)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_053",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Urinalysis Quality Assurance Phases",
+      "difficulty": 1,
+      "question": "A urinalysis supervisor audits the department's quality assurance manual. Which activity represents a PREANALYTICAL quality assurance component rather than an analytical or postanalytical component?",
+      "keywordHints": [
+        "PREANALYTICAL",
+        "quality assurance"
+      ],
+      "options": [
+        "Establishing written patient collection and preservation instructions for 24-hour timed urines",
+        "Verifying daily positive and negative control strip results prior to releasing patient reports",
+        "Standardizing the reporting units used for microscopic casts and crystals",
+        "Performing preventive maintenance and alignment on brightfield microscopes"
+      ],
+      "correctIndex": 0,
+      "explanation": "Preanalytical QA governs all steps before testing begins, such as specimen collection, labeling, transport, and preservation guidelines. Analytical QA covers instrument maintenance, temperature, timing, and interferences; postanalytical QA covers reporting units, critical value notification, and QC sign-off before releasing results.",
+      "clinicalPearl": "QA Phases: Preanalytical = collection/labeling/preservation | Analytical = instruments/temp/timing/interferences | Postanalytical = reporting units/critical values/QC release review.",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 978 (Book p. 947)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_054",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Cystinuria Confirmation & Amino Acid Transport",
+      "difficulty": 3,
+      "question": "A pediatric urine specimen at pH 5.0 contains numerous colorless, perfectly six-sided hexagonal plates. Because hexagonal uric acid crystals can mimic this morphology, what chemical confirmatory test should be performed, and which three soluble amino acids are co-excreted in this autosomal recessive disorder?",
+      "keywordHints": [
+        "six-sided hexagonal plates",
+        "confirmatory test",
+        "co-excreted"
+      ],
+      "options": [
+        "Ferric chloride (blue-green); phenylalanine, tyrosine, and tryptophan",
+        "Cyanide-nitroprusside test (purple color); lysine, arginine, and ornithine",
+        "2,4-DNPH (yellow precipitate); leucine, isoleucine, and valine",
+        "1-Nitroso-2-naphthol (purple color); serotonin, glycine, and alanine"
+      ],
+      "correctIndex": 1,
+      "explanation": "Cystinuria is an autosomal recessive renal tubular and intestinal reabsorption defect affecting four dibasic amino acids—cystine, ornithine, lysine, and arginine (COLA). Cystine is least soluble and precipitates as colorless hexagons in acid urine; because uric acid can also appear six-sided, cystine is confirmed by a purple nitroprusside reaction and warrants prompt clinician notification.",
+      "clinicalPearl": "Cystinuria = Autosomal recessive defect in COLA (Cystine, Ornithine, Lysine, Arginine)! Confirm hexagonal cystine crystals with nitroprusside (purple) to differentiate from hexagonal uric acid!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 959, 978, 983 (Book pp. 928, 947, 952)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_055",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Cast Degeneration Sequence",
+      "difficulty": 1,
+      "question": "As tubular urine flow progressively slows toward severe urinary stasis in chronic kidney disease, casts undergo a predictable morphologic degeneration sequence. Which progression is in the correct chronological order?",
+      "keywordHints": [
+        "morphologic degeneration sequence",
+        "chronological order",
+        "severe urinary stasis"
+      ],
+      "options": [
+        "Waxy → Granular → Cellular → Hyaline",
+        "Cellular → Hyaline → Waxy → Granular",
+        "Hyaline → Cellular → Granular → Waxy",
+        "Granular → Hyaline → Cellular → Waxy"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cast maturation begins with a hyaline uromodulin matrix, which may trap cells to form a cellular cast. With slowed intratubular flow, encased cells disintegrate into coarse and fine granules (granular cast), and under prolonged extreme stasis the granules fuse into a homogeneous, high-refractile waxy cast characteristic of chronic renal failure.",
+      "clinicalPearl": "Cast Aging Timeline: Hyaline → Cellular → Granular (coarse → fine) → Waxy (extreme stasis / chronic renal failure)!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 979 (Book p. 948)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_056",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Reagent Strip Stability & Moisture Damage",
+      "difficulty": 2,
+      "question": "A bottle of urinalysis reagent strips is accidentally left loosely capped overnight in a humid laboratory. Even with a desiccant packet inside, which two reagent pads are typically the FIRST to show visible discoloration from moisture exposure?",
+      "keywordHints": [
+        "moisture exposure",
+        "FIRST to show visible discoloration",
+        "two reagent pads"
+      ],
+      "options": [
+        "Specific gravity and pH pads",
+        "Blood and ketone pads",
+        "Protein and glucose pads",
+        "Nitrite and leukocyte esterase pads"
+      ],
+      "correctIndex": 3,
+      "explanation": "Moisture entering a reagent strip container rapidly degrades sensitive diazonium-based pads. Discoloration is the primary visual indicator that strips are compromised, and the nitrite and leukocyte esterase pads are the earliest pads to exhibit moisture-induced discoloration.",
+      "clinicalPearl": "Moisture ruins reagent strips even with a desiccant—check the NITRITE and LEUKOCYTE ESTERASE pads first for early discoloration!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 979 (Book p. 948)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_057",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Nitrite Physiology — Four Prerequisites",
+      "difficulty": 2,
+      "question": "A clean-catch urine specimen collected after an 8-hour overnight sleep is analyzed within 20 minutes and displays abundant `Escherichia coli` (a strong nitrate reducer) microscopically, yet the nitrite pad is negative. The patient reports eating a strict meat-and-refined-carbohydrate diet with zero green leafy vegetables. Which of the four mandatory conditions for a positive nitrite test was missing?",
+      "keywordHints": [
+        "Escherichia coli",
+        "8-hour overnight sleep",
+        "zero green leafy vegetables",
+        "four mandatory conditions"
+      ],
+      "options": [
+        "Adequate dietary urinary nitrate substrate (typically derived from green leafy vegetables)",
+        "Presence of nitrate-reductase-producing bacteria",
+        "Sufficient bladder incubation time (>4 hours)",
+        "Bacterial count exceeding 100,000 CFU/mL"
+      ],
+      "correctIndex": 0,
+      "explanation": "A positive nitrite reaction requires four simultaneous prerequisites: (1) sufficient urinary nitrate from diet (such as green leafy vegetables), (2) ≥100,000 bacteria/mL, (3) bacteria possessing nitrate reductase, and (4) ≥4 hours of bladder incubation. Bacteria introduced as contaminants at collection also lack the 4-hour incubation needed to produce nitrite immediately.",
+      "clinicalPearl": "4 Nitrite Must-Haves: (1) Dietary nitrate (leafy greens) + (2) ≥100,000 bacteria/mL + (3) Nitrate reductase + (4) ≥4 hours bladder incubation!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 978, 981, 985 (Book pp. 947, 950, 954)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_058",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Specific Gravity — Dissolved Solutes vs. Formed Elements",
+      "difficulty": 2,
+      "question": "A heavily turbid urine specimen contains 50–100 RBC/hpf, 3+ amorphous phosphates, moderate bacteria, and 2,500 mg/dL (2.5 g/dL) glucose. Which constituent(s) actually contribute to an elevated refractometer specific gravity measurement?",
+      "keywordHints": [
+        "50–100 RBC/hpf",
+        "amorphous phosphates",
+        "bacteria",
+        "2,500 mg/dL",
+        "refractometer specific gravity"
+      ],
+      "options": [
+        "All four constituents equally elevate the refractometer reading",
+        "Only the dissolved glucose elevates the refractometer reading; insoluble formed elements (RBCs, crystals, bacteria, mucus) have no effect on specific gravity",
+        "Only the amorphous phosphates and bacteria raise specific gravity",
+        "None of them affect refractometry because glucose is nonionized"
+      ],
+      "correctIndex": 1,
+      "explanation": "Only dissolved solutes affect specific gravity; suspended formed elements such as cells, bacteria, mucus, and precipitated crystals do not change specific gravity regardless of abundance. High dissolved glucose (>2 g/dL) elevates refractometer specific gravity (requiring correction) while having zero effect on the ionic reagent strip specific gravity pad.",
+      "clinicalPearl": "Insoluble elements (RBCs, WBCs, bacteria, mucus, crystals) NEVER change specific gravity—only DISSOLVED solutes do! Glucose >2 g/dL raises refractometer SG (not strip SG).",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 981 (Book p. 950)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_059",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Nephrotic Syndrome Pathophysiology",
+      "difficulty": 2,
+      "question": "A 45-year-old woman with nephrotic syndrome presents with 4+ proteinuria, markedly decreased serum albumin, oval fat bodies, fatty casts, periorbital puffiness, and abdominal ascites. What physiologic mechanism directly drives her generalized edema?",
+      "keywordHints": [
+        "nephrotic syndrome",
+        "decreased serum albumin",
+        "generalized edema",
+        "physiologic mechanism"
+      ],
+      "options": [
+        "Excessive renal retention of potassium causing intracellular swelling",
+        "Obstruction of the renal pelvis by fatty casts",
+        "Loss of plasma oncotic pressure due to massive urinary albumin excretion, allowing intravascular water to shift into tissue spaces",
+        "Excess production of monoclonal immunoglobulin light chains"
+      ],
+      "correctIndex": 2,
+      "explanation": "In nephrotic syndrome, heavy glomerular loss of albumin depletes serum albumin and reduces plasma colloid oncotic pressure. As intravascular oncotic pull falls, plasma water escapes into interstitial tissue spaces, causing periorbital edema, peripheral swelling, and ascites.",
+      "clinicalPearl": "Nephrotic Edema Cascade: Glomerular damage → Massive albuminuria (>3.5 g/24 h) → Hypoalbuminemia → ↓ Plasma oncotic pressure → Generalized & periorbital edema!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 982 (Book p. 951)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_060",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "CSF Glucose Transport in Hyperglycemia",
+      "difficulty": 3,
+      "question": "Normally, fasting CSF glucose is 60–70% of plasma glucose (50–80 mg/dL). However, when a patient with severe uncontrolled diabetes has a plasma glucose of 350 mg/dL, the measured CSF glucose is only ~105 mg/dL (~30% of plasma glucose) despite no CNS infection. Why is the CSF-to-plasma glucose ratio substantially lower than 60%?",
+      "keywordHints": [
+        "plasma glucose of 350 mg/dL",
+        "CSF glucose is only ~105 mg/dL",
+        "30% of plasma glucose"
+      ],
+      "options": [
+        "Normal CSF lymphocytes rapidly ferment excess glucose in vitro within seconds",
+        "CSF glucose can never exceed 100 mg/dL under any physiologic circumstance",
+        "Insulin degrades CSF glucose whenever serum glucose exceeds 200 mg/dL",
+        "The active transport mechanism transferring glucose across the blood-brain barrier reaches saturation at high plasma glucose levels (~300 mg/dL)"
+      ],
+      "correctIndex": 3,
+      "explanation": "Glucose enters CSF by both active transport and passive diffusion. When plasma glucose rises to ~300 mg/dL or higher, active transport carriers saturate, lowering the expected CSF-to-plasma ratio from 60–70% down to approximately 30%. True low CSF glucose occurs in hypoglycemia, defective transport, or increased consumption by bacteria, RBCs, WBCs, or CNS tumors.",
+      "clinicalPearl": "CSF Glucose Ratio: Normal plasma → CSF is 60–70% of plasma (50–80 mg/dL); Severe hyperglycemia (≥300 mg/dL) → active transport saturates, dropping ratio to ~30%!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 982 (Book p. 951)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_061",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Cerebrospinal Fluid Electrophoresis — Multiple Sclerosis",
+      "difficulty": 2,
+      "question": "A 32-year-old woman with episodic optic neuritis and focal demyelination undergoes lumbar puncture. CSF analysis shows normal glucose, mildly elevated protein with occasional plasma cells, and intrathecally synthesized immunoglobulins not matched in serum. What classic CSF protein electrophoresis finding supports the diagnosis of multiple sclerosis?",
+      "keywordHints": [
+        "demyelination",
+        "intrathecally synthesized immunoglobulins",
+        "CSF protein electrophoresis",
+        "multiple sclerosis"
+      ],
+      "options": [
+        "Oligoclonal banding in the gamma region of CSF electrophoresis",
+        "A solitary monoclonal M-spike present identically in serum and urine",
+        "Complete absence of the prealbumin band",
+        "A broad polyclonal elevation exclusively in the alpha-1 globulin zone"
+      ],
+      "correctIndex": 0,
+      "explanation": "In multiple sclerosis, immune-mediated demyelination stimulates local intrathecal immunoglobulin production by CNS plasma cells, yielding characteristic 'oligoclonal bands' on CSF electrophoresis that are absent from matched serum. By contrast, multiple myeloma produces a single monoclonal spike in plasma/urine.",
+      "clinicalPearl": "Multiple Sclerosis CSF = Intrathecal IgG synthesis + Plasma cells + OLIGOCLONAL BANDING on CSF electrophoresis (not present in matched serum)!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 962, 984 (Book pp. 931, 953)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_062",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Diabetes Insipidus vs. Diabetes Mellitus Urinalysis",
+      "difficulty": 1,
+      "question": "Two patients both present with polyuria (>3.5 L/day). Patient 1 has diabetes insipidus, whereas Patient 2 has uncontrolled diabetes mellitus. How do their urine specific gravity readings typically compare?",
+      "keywordHints": [
+        "polyuria",
+        "diabetes insipidus",
+        "diabetes mellitus",
+        "specific gravity"
+      ],
+      "options": [
+        "Patient 1 (DI): high specific gravity; Patient 2 (DM): low specific gravity",
+        "Patient 1 (DI): low specific gravity (hyposthenuria); Patient 2 (DM): high specific gravity (hypersthenuria)",
+        "Both patients consistently exhibit fixed isosthenuria at 1.010",
+        "Both patients have low specific gravity because any polyuria dilutes all solutes equally"
+      ],
+      "correctIndex": 1,
+      "explanation": "Diabetes insipidus stems from ADH deficiency, impairing water reabsorption in the DCT and collecting duct so normal solute loads are excreted in huge water volumes → HIGH volume + LOW specific gravity. Uncontrolled diabetes mellitus produces osmotic diuresis packed with dissolved glucose → HIGH volume + HIGH specific gravity (on refractometry).",
+      "clinicalPearl": "Polyuria Differential: Diabetes Insipidus = ↑ Volume + ↓ SG (lack of ADH). Diabetes Mellitus = ↑ Volume + ↑ SG (glucose solute overload)!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 947, 983 (Book pp. 916, 952)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_063",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Microscopic Artifacts vs. True Casts & Birefringent Crystals",
+      "difficulty": 2,
+      "question": "While scanning a sediment under low power, a technologist notices a long, highly refractile cylindrical structure with a sharply fringed, frayed end, as well as several yellow-brown diamond and six-sided crystals that display multicolored birefringence under polarized light and dissolve upon adding NaOH. What are these two elements?",
+      "keywordHints": [
+        "fringed, frayed end",
+        "diamond and six-sided crystals",
+        "multicolored birefringence",
+        "dissolve upon adding NaOH"
+      ],
+      "options": [
+        "Waxy cast and cystine crystals",
+        "Hyaline cast and triple phosphate crystals",
+        "Fiber artifact and uric acid crystals",
+        "Broad granular cast and cholesterol crystals"
+      ],
+      "correctIndex": 2,
+      "explanation": "True renal casts conform to smooth tubular walls and never exhibit fringed/frayed ends—a fringed edge strongly identifies a textile fiber artifact. Uric acid crystals are highly pleomorphic (diamonds, barrels, rosettes, and even 6-sided forms mimicking cystine), display multicolored birefringence under polarized light, and dissolve at alkaline pH.",
+      "clinicalPearl": "Fringed end + high refractility = Fiber artifact (NOT a cast!). Pleomorphic yellow-brown crystals with multicolored birefringence that dissolve in alkali = Uric acid!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 983-984 (Book pp. 952-953)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_064",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Urobilinogen Reporting & Obstructive Jaundice",
+      "difficulty": 2,
+      "question": "A jaundiced patient with a gallstone blocking the common bile duct has dark brown, clear urine with moderate (2+) bilirubin and a urobilinogen reading of 0.2 mg/dL ('normal') on the reagent strip. Why is urobilinogen NEVER reported as 'negative' on routine urinalysis reagent strips?",
+      "keywordHints": [
+        "common bile duct",
+        "urobilinogen",
+        "0.2 mg/dL",
+        "NEVER reported as 'negative'"
+      ],
+      "options": [
+        "Healthy urine contains 50 mg/dL urobilinogen, making absence impossible",
+        "Renal tubular cells synthesize baseline urobilinogen even during complete biliary obstruction",
+        "Conjugated bilirubin cross-reacts with Ehrlich's reagent to produce a constant 0.2 mg/dL reading",
+        "Reagent strip color charts start at the lowest normal detectable concentration (0.2 mg/dL) and lack a color block capable of distinguishing zero/absent urobilinogen"
+      ],
+      "correctIndex": 3,
+      "explanation": "Unlike protein, bilirubin, or nitrite strips—which have a distinct 'negative' pad below method sensitivity—urobilinogen reagent pads begin at the normal reference block (0.2 mg/dL) and cannot detect the absence of urobilinogen. Thus, complete bile duct obstruction produces positive urine bilirubin alongside a 'normal' (0.2 mg/dL) strip urobilinogen.",
+      "clinicalPearl": "Urobilinogen is the ONLY dipstick analyte NEVER reported as 'negative' (lowest block = 0.2 mg/dL 'normal')—so complete biliary obstruction reads Bili (+) and Urobilinogen 'normal'!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 952, 984 (Book pp. 921, 953)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_065",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Point-of-Care Urine Pregnancy Testing (hCG)",
+      "difficulty": 2,
+      "question": "A clinic nurse asks whether running external positive and negative controls is still necessary on a qualitative urine hCG pregnancy cassette that already includes a built-in internal control line, and asks which specimen type minimizes false-negative early pregnancy results. What is the correct laboratory guidance?",
+      "keywordHints": [
+        "hCG pregnancy cassette",
+        "internal control line",
+        "external positive and negative controls",
+        "specimen type"
+      ],
+      "options": [
+        "External QC is still required (internal controls verify procedural flow only, not analytical accuracy or specimen quality); use a concentrated first-morning urine specimen",
+        "External QC is unnecessary when an internal control line is present; collect a dilute random afternoon specimen",
+        "Internal controls validate both specimen collection and reagent specificity; use a 2-hour postprandial urine",
+        "External QC is required only once per year; collect a 24-hour urine pool"
+      ],
+      "correctIndex": 0,
+      "explanation": "Urine pregnancy immunoassays use anti-hCG (anti-alpha and/or anti-beta hCG) antibodies. First-morning urine is preferred because it is the most concentrated specimen of the day, preventing dilute false-negative hCG results. Internal kit controls verify only that liquid flowed and procedural steps were followed—external positive and negative QC specimens are still required to verify diagnostic accuracy.",
+      "clinicalPearl": "Urine hCG Rules: First-morning urine (most concentrated, avoids false negatives!) + Internal control verifies procedure ONLY → External positive & negative QC is STILL required!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 985 (Book p. 954)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_066",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Body Fluid Collection & Osmotic RBC Changes",
+      "difficulty": 2,
+      "question": "Which statement accurately pairs a body fluid collection procedure or cellular osmotic behavior with its true physiological basis?",
+      "keywordHints": [
+        "body fluid collection",
+        "cellular osmotic behavior",
+        "physiological basis"
+      ],
+      "options": [
+        "Pilocarpine iontophoresis is used to collect pericardial fluid; acidic urine (pH 4.5) causes RBC crenation",
+        "Pilocarpine iontophoresis is used to collect sweat (for cystic fibrosis testing); hypertonic (high specific gravity) urine causes RBC crenation, whereas hypotonic or alkaline urine causes RBC lysis",
+        "Peritoneocentesis collects pleural fluid; hypotonic urine causes RBC crenation",
+        "Bacteria introduced at the moment of urine collection immediately turn the nitrite pad bright pink"
+      ],
+      "correctIndex": 1,
+      "explanation": "Pilocarpine iontophoresis stimulates sweat glands for sweat chloride collection (cystic fibrosis diagnosis). RBC crenation is driven by hyperosmolality/hypersthenuria (water leaves the cell), not low pH; conversely, hypotonic (hyposthenuric) or strongly alkaline urine causes RBC swelling and lysis into ghost cells.",
+      "clinicalPearl": "Crenated RBCs = Hypertonic/High SG (water exits cell), NOT acid pH! Lysed/Ghost RBCs = Hypotonic or Alkaline urine! Pilocarpine iontophoresis = Sweat collection (NOT serous fluid)!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 980, 985 (Book pp. 949, 954)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_067",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "eGFR Clinical Interpretation & CKD Staging",
+      "difficulty": 2,
+      "question": "A 64-year-old man undergoes routine chemistry screening (serum creatinine only; no 24-hour urine collected). His automated CKD-EPI estimated GFR (eGFR) is reported as 44 mL/min/1.73 m². How should this result be interpreted?",
+      "keywordHints": [
+        "CKD-EPI",
+        "44 mL/min/1.73 m²",
+        "no 24-hour urine"
+      ],
+      "options": [
+        "Invalid because eGFR cannot be calculated without a 24-hour urine volume and measured BSA",
+        "Normal for an older adult male requiring no clinical follow-up",
+        "Significantly decreased (<60 mL/min/1.73 m²), placing the patient in Stage 3 chronic kidney damage (35–59 mL/min/1.73 m²) and warranting follow-up",
+        "Diagnostic of acute nephrotic syndrome with massive lipiduria"
+      ],
+      "correctIndex": 2,
+      "explanation": "The NKF-recommended CKD-EPI equation requires only serum creatinine (or cystatin C) plus age, sex, and ethnicity—no 24-hour urine or BSA measurement is needed. Values below 60 mL/min/1.73 m² are abnormal and require clinical follow-up (35–59 mL/min/1.73 m² corresponds to Stage 3 kidney damage).",
+      "clinicalPearl": "eGFR (CKD-EPI) needs NO 24-hour urine—just serum creatinine (or cystatin C) + age/sex/ethnicity! Values <60 mL/min/1.73 m² are abnormal (Stage 3 CKD = 35–59)!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 982 (Book p. 951)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "ua_w1_068",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Clinical Urinalysis — Uric Acid Nephrolithiasis & Crystal Solubility",
+      "difficulty": 2,
+      "question": "A patient with flank pain submits a freshly voided acidic urine (pH 5.0) containing numerous yellow-brown uric acid crystals and 25–45 RBC/hpf, whereas another patient who normally excretes heavy triple phosphate crystals shows NONE today when his urine pH drops to 5.5. What best explains both findings?",
+      "keywordHints": [
+        "flank pain",
+        "pH 5.0",
+        "uric acid crystals",
+        "25–45 RBC/hpf",
+        "triple phosphate crystals",
+        "pH drops to 5.5"
+      ],
+      "options": [
+        "Both crystal findings reflect normal benign dietary changes with menstrual contamination",
+        "Uric acid crystals always indicate uncomplicated gout without bleeding; triple phosphate requires polarized light to be seen",
+        "Uric acid crystals form exclusively in alkaline urine; triple phosphate dissolves in alkaline urine",
+        "Uric acid crystals + significant hematuria suggest renal calculi (kidney stones) traumatizing the urinary tract; triple phosphate crystals dissolve in acidic urine (pH 5.5)"
+      ],
+      "correctIndex": 3,
+      "explanation": "While gout increases uric acid crystals, uncomplicated gout typically does not cause marked hematuria; abundant uric acid crystals combined with significant RBCs (25–45/hpf) point to aggregating uric acid kidney stones (nephrolithiasis). Conversely, triple phosphate ('coffin-lid') crystals are insoluble in alkaline/neutral urine and dissolve when urine turns acidic.",
+      "clinicalPearl": "Acidic urine + abundant uric acid crystals + significant RBCs → think Kidney Stones (nephrolithiasis)! Triple phosphate crystals form in ALKALINE urine and dissolve in ACIDIC urine!",
+      "sourceRef": "Donald C. Lehman - SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 978, 980 (Book pp. 947, 949)",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "rv_042",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Renal Clearance Calculations",
+      "difficulty": 3,
+      "question": "A 24-hour urine collection is submitted for creatinine clearance with the following parameters: serum creatinine = 1.5 mg/dL, urine creatinine = 120 mg/dL, 24-hour urine volume = 1.44 L, and patient body surface area (BSA) = 2.00 m². What is the patient's BSA-corrected creatinine clearance?",
+      "keywordHints": [
+        "serum creatinine 1.5",
+        "urine creatinine 120",
+        "1.44 L",
+        "BSA 2.00"
+      ],
+      "options": [
+        "48 mL/min",
+        "69 mL/min",
+        "80 mL/min",
+        "92 mL/min"
+      ],
+      "correctIndex": 1,
+      "explanation": "First convert 24-hour volume to mL/min: 1440 mL / 1440 min = 1.0 mL/min. Uncorrected clearance = (U × V) / P = (120 × 1.0) / 1.5 = 80.0 mL/min. Correct for standard adult BSA (1.73 m²): 80.0 × (1.73 / 2.00) = 69.2 mL/min (≈69 mL/min).",
+      "clinicalPearl": "Always check units (1,440 minutes in 24 hours!) and apply BSA normalization as × (1.73 / patient BSA)—a larger patient (>1.73 m²) has a LOWER corrected clearance than uncorrected.",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (5th Ed.), Ch. 17 Self-Assessment Test (Urinalysis & Body Fluids), p. 1116",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "rv_043",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Renal Physiology & Glucosuria",
+      "difficulty": 2,
+      "question": "A patient with type 2 diabetes mellitus begins a sodium-glucose cotransporter-2 (SGLT2) inhibitor targeting the nephron segment responsible for approximately 65% of filtrate reabsorption. Which nephron segment is targeted, and what expected urinalysis finding and clinical adverse effect are associated with this therapy?",
+      "keywordHints": [
+        "SGLT2 inhibitor",
+        "65% reabsorption",
+        "type 2 diabetes",
+        "adverse effect"
+      ],
+      "options": [
+        "Distal convoluted tubule; decreased urine urobilinogen and hyperkalemia",
+        "Proximal convoluted tubule; increased urinary glucose excretion and elevated risk of yeast urinary tract infections",
+        "Loop of Henle; reduced urinary protein excretion and bilirubinuria",
+        "Bowman capsule; elevated ketone excretion and hematuria"
+      ],
+      "correctIndex": 1,
+      "explanation": "The proximal convoluted tubule (PCT) reabsorbs roughly 65% of glomerular filtrate including virtually all filtered glucose below the renal threshold (~160–180 mg/dL). SGLT2 inhibitors block PCT glucose reabsorption, deliberately increasing urinary glucose excretion (normoglycemic glucosuria) while predisposing patients to genital/urinary yeast (Candida) infections.",
+      "clinicalPearl": "Proximal convoluted tubule = 65% of reabsorption and site of SGLT2 glucose transport. SGLT2 inhibitors cause therapeutic glucosuria (even with normal blood glucose) and increase yeast UTI risk.",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (5th Ed.), Ch. 17 Self-Assessment Test (Urinalysis & Body Fluids), pp. 1115-1117",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "rv_044",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Chemical Urinalysis — Bilirubin & Urobilinogen",
+      "difficulty": 2,
+      "question": "Two urine specimens are analyzed in the urinalysis section. Specimen A produces a persistent dark yellow foam upon gentle mixing; Specimen B comes from a patient experiencing an acute intravascular hemolytic anemia episode. What chemical reagent strip findings are expected for Specimens A and B respectively?",
+      "keywordHints": [
+        "yellow foam",
+        "hemolytic anemia",
+        "bilirubin",
+        "urobilinogen"
+      ],
+      "options": [
+        "Specimen A: positive protein only; Specimen B: positive bilirubin and negative urobilinogen",
+        "Specimen A: positive glucose; Specimen B: positive nitrite and negative blood",
+        "Specimen A: positive bilirubin; Specimen B: negative bilirubin and increased urobilinogen",
+        "Specimen A: positive ketones; Specimen B: positive bilirubin and normal urobilinogen"
+      ],
+      "correctIndex": 2,
+      "explanation": "Stable yellow-brown foam upon agitation is a classic physical indicator of conjugated bilirubinuria (white foam suggests proteinuria). In prehepatic hemolytic anemia, excess unconjugated bilirubin cannot cross the glomerular barrier (so urine bilirubin is NEGATIVE), while increased intestinal conversion markedly elevates urine urobilinogen.",
+      "clinicalPearl": "Yellow foam = conjugated bilirubin (hepatic/posthepatic jaundice). Hemolytic (prehepatic) jaundice = NEGATIVE urine bilirubin + INCREASED urine urobilinogen.",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (5th Ed.), Ch. 17 Self-Assessment Test (Urinalysis & Body Fluids), pp. 1116-1117",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "rv_045",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Microscopic Sediment — Crystals, Lipids & Casts",
+      "difficulty": 2,
+      "question": "Microscopic examination of an acidic urine sediment from a patient with nephrotic syndrome shows lipid-laden renal tubular epithelial cells that display bright 'Maltese cross' anisotropy under polarized light, along with hyaline casts. Which component forms the matrix of all urinary casts, and which normal acidic crystal is most often confused with colorless hexagonal cystine crystals?",
+      "keywordHints": [
+        "Maltese cross",
+        "oval fat bodies",
+        "cast matrix",
+        "cystine crystals"
+      ],
+      "options": [
+        "Albumin; calcium oxalate dihydrate",
+        "Bence Jones protein; triple phosphate crystals",
+        "Haptoglobin; amorphous urates",
+        "Uromodulin (Tamm-Horsfall protein); uric acid crystals"
+      ],
+      "correctIndex": 3,
+      "explanation": "Oval fat bodies (lipid-laden RTE cells) contain cholesterol esters that produce Maltese crosses under polarized light. Uromodulin (Tamm-Horsfall glycoprotein), secreted in small amounts by distal tubular/thick ascending loop cells, forms the protein matrix of casts (and is NOT detected by conventional albumin-sensitive reagent strips). Colorless hexagonal cystine plates are most frequently confused with hexagonal forms of uric acid (differentiated by solubility in HCl/ammonia and cyanide-nitroprusside confirmation).",
+      "clinicalPearl": "Oval fat bodies → Maltese cross under polarized light. Uromodulin (Tamm-Horsfall) = normal tubular protein forming cast matrices (missed by dipstick). Hexagonal cystine is most often confused with uric acid.",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (5th Ed.), Ch. 17 Self-Assessment Test (Urinalysis & Body Fluids), pp. 1116-1117",
+      "imageAsset": null,
+      "updatedAt": "2026-12-28T00:00:00Z"
+    },
+    {
+      "id": "rv_046",
+      "category": "Urinalysis & Body Fluids",
+      "subtopic": "Serous & Synovial Body Fluids",
+      "difficulty": 1,
+      "question": "A fluid specimen labeled 'ascites' is delivered alongside a viscous knee aspirate for cell counts and crystal review. From which anatomic cavity is ascites fluid collected, and which biochemical constituent imparts the high viscosity and joint-cushioning property to normal synovial fluid?",
+      "keywordHints": [
+        "ascites",
+        "knee aspirate",
+        "viscosity",
+        "synovial fluid"
+      ],
+      "options": [
+        "Abdominal (peritoneal) cavity; hyaluronic acid",
+        "Pleural cavity; chondroitin sulfate",
+        "Pericardial sac; uromodulin",
+        "Subarachnoid space; fibrinogen"
+      ],
+      "correctIndex": 0,
+      "explanation": "Ascites refers to pathological accumulation of serous fluid within the abdominal (peritoneal) cavity. Normal synovial fluid derives its high viscosity ('string sign' of 4–6 cm) and articular cushioning from hyaluronic acid polymerized by synovial lining cells (decreased viscosity occurs in inflammatory/septic arthritis).",
+      "clinicalPearl": "Ascites = abdominal/peritoneal cavity fluid. Synovial fluid viscosity/lubrication comes from hyaluronic acid (evaluated by string test and Ropes mucin clot test).",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (5th Ed.), Ch. 17 Self-Assessment Test (Urinalysis & Body Fluids), pp. 1116-1117",
       "imageAsset": null,
       "updatedAt": "2026-12-28T00:00:00Z"
     }
@@ -129,6 +1943,310 @@
       "back": "MSU (Gout): Needle-shaped, Strongly NEGATIVE birefringence -> Yellow when Parallel. CPPD (Pseudogout): Rhomboid/rod-shaped, Weakly POSITIVE -> Blue when Parallel.",
       "audioScript": "Remember the synovial crystal trick: Gout MSU needles are Yellow when Parallel, while Pseudogout CPPD rhomboids are Blue when Parallel!",
       "sourceRef": "SUCCESS! (5th Ed.), Ch. 11, pp. 942-945"
+    },
+    {
+      "id": "ua_fc_w1_001",
+      "subtopic": "Urine Composition & Pigments",
+      "front": "Normal Urine Solutes & Pigments (Urochrome vs. Urobilin)",
+      "back": "Organic solutes: Urea ≈ 50% of all dissolved solutes (plus creatinine & uric acid). Inorganic solutes (highest to lowest): Chloride > Sodium > Potassium. Normal yellow color = Urochrome (excreted at constant rate; shade reflects concentration). Standing unpreserved urine oxidizes urobilinogen → urobilin (orange-brown).",
+      "audioScript": "Urea makes up half of urine's dissolved solids, chloride leads the inorganic ions ahead of sodium and potassium, and urochrome gives normal yellow color while urobilin darkens standing urine to orange-brown!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 939, 945 (Book pp. 908, 914)"
+    },
+    {
+      "id": "ua_fc_w1_002",
+      "subtopic": "Renal Anatomy & Nephron Segments",
+      "front": "Cortex vs. Medulla & Nephron Segment Functions",
+      "back": "Cortex: renal corpuscles (glomerulus + Bowman's capsule), PCT, DCT. Medulla: loops of Henle, collecting ducts. GFR ≈ 115–125 mL/min (tubules reabsorb all but ~1 mL/min). PCT: ~65% reabsorption; glucose threshold = 160–180 mg/dL. Loop of Henle: descending reabsorbs H2O, ascending reabsorbs Na+/Cl− (~85% done before DCT). DCT/CD: fine-tuned by ADH & aldosterone.",
+      "audioScript": "Remember the nephron map: glomerulus filters 115 to 125 mils per minute, the PCT reabsorbs 65 percent plus glucose up to 160 to 180 milligrams per deciliter, and the loop of Henle reabsorbs water going down and salt going up!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 940-941 (Book pp. 909-910)"
+    },
+    {
+      "id": "ua_fc_w1_003",
+      "subtopic": "Renal Endocrinology",
+      "front": "Five Key Hormones Acting on or Produced by the Kidney",
+      "back": "1) Renin (JGA) → Angiotensin I → Angiotensin II (lungs: vasoconstriction + stimulates aldosterone). 2) Aldosterone (adrenal cortex): reabsorbs Na+ (and H2O), secretes K+ & H+ in DCT/CD. 3) ADH/Vasopressin (posterior pituitary): H2O reabsorption in DCT/CD. 4) PTH: ↑Ca2+ reabsorption, ↑PO4 excretion. 5) Erythropoietin (renal peritubular fibroblasts): stimulates RBCs in hypoxia.",
+      "audioScript": "Keep the five renal hormones straight: renin triggers angiotensin II and aldosterone to retain sodium and dump potassium, ADH reabsorbs water, PTH saves calcium while excreting phosphate, and renal fibroblasts make erythropoietin!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 941-942 (Book pp. 910-911)"
+    },
+    {
+      "id": "ua_fc_w1_004",
+      "subtopic": "Renal Pathology — Glomerular & Nephrotic",
+      "front": "Acute Glomerulonephritis vs. Nephrotic Syndrome vs. Chronic GN",
+      "back": "Acute GN (post-Group A Strep): hematuria, proteinuria, WBCs, RBC/granular/hyaline casts. Nephrotic syndrome: proteinuria >3.5 g/24 h, lipiduria, oval fat bodies, RTE cells, epithelial/fatty/waxy casts. Membranous GN: IgG immune complexes thickening GBM. Chronic GN (e.g., from Berger IgA nephropathy): hematuria, proteinuria, glucosuria, BROAD casts.",
+      "audioScript": "Spot glomerular diseases fast: RBC casts mean acute glomerulonephritis, massive proteinuria over 3.5 grams with oval fat bodies and fatty casts means nephrotic syndrome, and broad waxy casts signal chronic renal failure!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 942 (Book p. 911)"
+    },
+    {
+      "id": "ua_fc_w1_005",
+      "subtopic": "Renal Pathology — Tubulointerstitial",
+      "front": "Acute Interstitial Nephritis vs. Acute & Chronic Pyelonephritis",
+      "back": "Acute Interstitial Nephritis (allergic drug reaction): hematuria, proteinuria, WBCs (especially EOSINOPHILS), WBC casts, NO bacteria. Acute Pyelonephritis (ascending UTI): hematuria, proteinuria, WBCs, BACTERIA, WBC & bacterial casts. Chronic Pyelonephritis: adds granular, waxy, and broad casts (risk of renal failure).",
+      "audioScript": "Compare WBC casts carefully: WBC casts plus eosinophils without bacteria equals drug-induced acute interstitial nephritis, whereas WBC casts plus bacteria equals acute pyelonephritis!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 942-943 (Book pp. 911-912)"
+    },
+    {
+      "id": "ua_fc_w1_006",
+      "subtopic": "Renal Function Tests",
+      "front": "Concentration, Secretion (PAH) & Creatinine Clearance Formulas",
+      "back": "Osmolality = solute particle NUMBER only; Specific Gravity = NUMBER + DENSITY. PAH test = tubular secretion & renal blood flow. Urea is unsuitable for clearance (reabsorbed, diet/flow-dependent). Creatinine Clearance: C = (U × V / P) × (1.73 / SA), where V = 24-hr vol / 1440 min. Normal: Males 105 ± 20; Females 95 ± 20 mL/min/1.73 m².",
+      "audioScript": "Osmolality counts particles while specific gravity weighs them too; PAH measures tubular secretion and renal blood flow; and creatinine clearance uses U times V over P adjusted for 1.73 square meters!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 943 (Book p. 912)"
+    },
+    {
+      "id": "ua_fc_w1_007",
+      "subtopic": "Estimated GFR (eGFR)",
+      "front": "MDRD vs. CKD-EPI vs. Schwartz Pediatric eGFR Equations",
+      "back": "MDRD (gender, age, ethnicity): reports exact numerical value ONLY if <60 mL/min/1.73 m². CKD-EPI (2009, NKF recommended): reports values >90 mL/min/1.73 m² accurately. Schwartz (children): [0.55 × length (cm)] / plasma creatinine. (Serum cystatin C can also be used in eGFR formulas.)",
+      "audioScript": "NKF recommends CKD-EPI for adults because it reports above 90, MDRD only gives exact values below 60, and the Schwartz formula estimates GFR in children using 0.55 times length in centimeters over plasma creatinine!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 943-944 (Book pp. 912-913)"
+    },
+    {
+      "id": "ua_fc_w1_008",
+      "subtopic": "Urine Volume Terminology",
+      "front": "Normal Output, Oliguria, Anuria, Nocturia & Polyuria",
+      "back": "Normal adult output: 600–2000 mL/24 h (typical 1200–1500 mL/24 h). Oliguria: decreased output (dehydration: vomiting, diarrhea, burns). Anuria: no output (renal failure). Nocturia: increased night output (pregnancy, stones, BPH, late fluids). Polyuria: >2 L/day (diabetes mellitus, diabetes insipidus, diuretics, caffeine, alcohol suppressing ADH).",
+      "audioScript": "Normal daily urine is 1200 to 1500 milliliters; oliguria signals dehydration, anuria signals renal failure, nocturia occurs in BPH or pregnancy, and polyuria over 2 liters suggests diabetes or ADH suppression!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 944 (Book p. 913)"
+    },
+    {
+      "id": "ua_fc_w1_009",
+      "subtopic": "Specimen Handling & Unpreserved Changes",
+      "front": "2-Hour Rule, Unpreserved Urine Drift & Collection Types",
+      "back": "Test within 2 h or preserve (label container, NOT just lid; warm refrigerated samples to RT to dissolve amorphous urates/phosphates). Unpreserved urine: ↑ pH, bacteria, nitrites, turbidity; ↓ glucose, ketones, bilirubin, urobilinogen; lysed cells/casts. First morning = pregnancy/orthostatic proteinuria; 24-hr = discard 0-hr void, keep all through 24-hr void; Suprapubic = sterile culture/cytology.",
+      "audioScript": "Analyze urine within 2 hours or refrigerate and rewarm before testing! Left out too long, pH, bacteria, nitrites, and turbidity climb while glucose, ketones, bilirubin, urobilinogen, and formed elements drop!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 944-945 (Book pp. 913-914)"
+    },
+    {
+      "id": "ua_fc_w1_010",
+      "subtopic": "Physical Examination — Colors & Odors",
+      "front": "High-Yield Abnormal Urine Colors, Foam & Odors",
+      "back": "Amber + YELLOW foam = Conjugated bilirubin (unconjugated NEVER enters urine!). WHITE foam = Protein. Thick orange = Pyridium (masks pads). Pink precipitate (cold) = Uroerythrin on amorphous urates. Red/pink = RBCs, Hgb, myoglobin, porphyrins. Green/blue = Pseudomonas, amitriptyline. Brown/black = Melanin, homogentisic acid, denatured Hgb. Odors: Fruity = ketones; Ammonia = bacterial urea breakdown; Mousy = PKU; Maple syrup = MSUD.",
+      "audioScript": "Yellow foam means conjugated bilirubin, white foam means protein, thick orange is Pyridium masking strip pads, green points to Pseudomonas, and a fruity odor signals ketones while mousy means PKU!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 946-947 (Book pp. 915-916)"
+    },
+    {
+      "id": "ua_fc_w1_011",
+      "subtopic": "Specific Gravity",
+      "front": "Specific Gravity Terms, Refractometer vs. Reagent Strip Rules",
+      "back": "Plasma ultrafiltrate = 1.010 → Fixed 1.010 = Isosthenuria (tubular failure); <1.010 = Hyposthenuria; >1.010 = Hypersthenuria (normal random 1.003–1.035; X-ray dye >1.035). Refractometer: refractive index, small volume, NO temp correction, detects glucose/protein/dye. Reagent strip: polyelectrolyte + bromthymol blue (blue 1.000 → yellow 1.030); detects IONS ONLY (misses glucose/cells; add +0.005 if pH >6.5).",
+      "audioScript": "Fixed specific gravity at 1.010 is isosthenuria matching plasma filtrate! Remember the dipstick measures ions only—missing glucose and contrast dye—and needs plus 0.005 added whenever pH exceeds 6.5!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 947, 953 (Book pp. 916, 922)"
+    },
+    {
+      "id": "ua_fc_w1_012",
+      "subtopic": "Chemical Dipstick — pH, Protein & Creatinine",
+      "front": "Urine pH, Protein (Tetrabromphenol Blue), SSA & Microalbumin",
+      "back": "pH (4.5–8.0; 1st AM 5.0–6.0): methyl red + bromthymol blue (orange 5 → blue 9). Protein (<10 mg/dL or <100 mg/24 h): tetrabromphenol blue ('protein error of indicators', albumin-selective; false + at pH >9 or prolonged dip). SSA precipitates ALL proteins (catches Bence Jones light chains in multiple myeloma!). Microalbuminuria = 30–299 mg albumin/g creatinine. Creatinine pad (<10 mg/dL too dilute) = copper pseudoperoxidase.",
+      "audioScript": "Protein dipsticks use tetrabromphenol blue and mainly see albumin—so a negative strip with a positive SSA screams Bence Jones protein! Microalbuminuria is 30 to 299 milligrams per gram creatinine.",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 948-950 (Book pp. 917-919)"
+    },
+    {
+      "id": "ua_fc_w1_013",
+      "subtopic": "Chemical Dipstick — Glucose, Ketones & Blood",
+      "front": "Glucose/Clinitest, Ketones (Nitroprusside) & Hemoglobin vs. Myoglobin",
+      "back": "Glucose strip (glucose oxidase/peroxidase): glucose-specific (false + bleach; false − ascorbic acid); Clinitest (copper reduction) catches GALACTOSE in newborn galactosemia. Ketones (nitroprusside + glycine): detects acetoacetic acid & acetone, NOT beta-hydroxybutyrate. Blood (tetramethylbenzidine pseudoperoxidase): speckled = intact RBCs, uniform = free Hgb/myoglobin. Ammonium sulfate precipitates Hgb (supernatant −) leaving myoglobin soluble (supernatant +)!",
+      "audioScript": "Negative glucose strip plus positive Clinitest in a baby means galactosemia; nitroprusside misses beta-hydroxybutyrate; and ammonium sulfate precipitates hemoglobin while leaving myoglobin positive in the supernatant!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 950-951 (Book pp. 919-920)"
+    },
+    {
+      "id": "ua_fc_w1_014",
+      "subtopic": "Chemical Dipstick — Bilirubin, Urobilinogen, Nitrite & LE",
+      "front": "Bilirubin/Urobilinogen Matrix & Nitrite/Leukocyte Esterase Traps",
+      "back": "Bilirubin (diazo; confirm = Ictotest; light → biliverdin false −) & Urobilinogen (Ehrlich's; NEVER reported 'negative'/cannot detect absence): Hemolysis = Bili − / Urobili ↑; Obstruction = Bili + / Urobili normal; Hepatitis = Bili + / Urobili ↑. Nitrite (pink diazo): false − from Gram+ non-reducers, <4 h dwell, low dietary nitrate, ascorbic acid, or N2 over-reduction. LE (purple, 2 min wait): detects intact & lysed neutrophils, MISSES lymphocytes!",
+      "audioScript": "Remember urobilinogen is never reported negative on a strip! Hemolysis gives negative bilirubin with high urobilinogen, obstruction gives positive bilirubin with normal urobilinogen, and leukocyte esterase misses lymphocytes!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 952-953 (Book pp. 921-922)"
+    },
+    {
+      "id": "ua_fc_w1_015",
+      "subtopic": "Urine Microscopy — Cells & Casts",
+      "front": "Urine Cells (RBC, WBC, Epithelials) & Complete Cast Classification",
+      "back": "Normal: 0–2 RBC/hpf, 0–5 WBC/hpf, 0–2 hyaline casts/lpf. Dilute acetic acid lyses RBCs (spares yeast/WBCs). Hypotonic alkaline urine → ghost RBCs & glitter WBCs. Epithelials: Squamous (clue cells = Gardnerella), Transitional (↑ post-catheter), RTE (eccentric nucleus, >5/hpf = tubular injury; bubble cells = ATN; oval fat bodies = nephrotic). Casts (uromodulin in DCT/CD): Hyaline (stress/exercise), RBC (glomerulonephritis), WBC/Bacterial (pyelonephritis), RTE (tubular toxicity), Fatty (Maltese cross/Sudan III = nephrotic), Waxy & Broad (chronic renal failure).",
+      "audioScript": "Acetic acid lyses RBCs leaving yeast intact; glitter cells are swollen neutrophils; RTE cells with eccentric nuclei signal tubular injury; and casts progress from cellular to granular to waxy and broad in renal failure!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 954-957 (Book pp. 923-926)"
+    },
+    {
+      "id": "ua_fc_w1_016",
+      "subtopic": "Urine Crystals",
+      "front": "Acidic (Normal & Pathologic) vs. Alkaline Urine Crystals",
+      "back": "ALL clinically significant crystals form in ACIDIC/neutral urine! Acidic Normal: Amorphous urates (pink w/ uroerythrin; dissolve >60°C or alkali), Uric acid (pleomorphic/rhombic/rosettes — gout/chemo), Ca oxalate (dihydrate = envelope; monohydrate = dumbbell/oval — ethylene glycol!). Acidic ABNORMAL: Cystine (hexagons — cystinuria), Cholesterol (notched rectangles — nephrotic), Tyrosine (fine needles) & Leucine (oily concentric spheres — severe liver disease), Sulfonamide (sheaves), Ampicillin (needles), Radiographic dye (SG >1.050). Alkaline: Amorphous phosphates (white; dissolve in acetic acid, NOT heat), Triple phosphate (coffin lids), Ammonium biurate (thorny apples — old urine).",
+      "audioScript": "Every clinically significant crystal lives in acidic urine: calcium oxalate dumbbells signal antifreeze, hexagons mean cystinuria, notched rectangles mean cholesterol, and tyrosine needles with leucine spheres scream severe liver disease!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 957-960 (Book pp. 926-929)"
+    },
+    {
+      "id": "ua_fc_w1_017",
+      "subtopic": "Inborn Errors of Metabolism",
+      "front": "Special Urine Metabolic Screening Tests (PKU, MSUD, Alkaptonuria, 5-HIAA)",
+      "back": "PKU (phenylalanine hydroxylase): mousy odor, FeCl3 blue-green, Guthrie (B. subtilis + beta-2-thienylalanine), microfluorometric, confirm HPLC. MSUD (branched-chain keto acid decarboxylase — Leu/Ile/Val): maple syrup odor, 2,4-DNPH yellow ppt. Alkaptonuria (homogentisic acid oxidase): darkens w/ alkali, FeCl3 blue, Benedict's yellow. Melanuria: darkens in air, FeCl3 gray/black, nitroprusside red. Tyrosinosis: nitrosonaphthol. Argentaffinoma (5-HIAA): 1-nitroso-2-naphthol purple (avoid bananas, pineapples, tomatoes).",
+      "audioScript": "Match each metabolic screen: PKU uses Guthrie and blue-green ferric chloride, MSUD uses 2,4-DNPH yellow precipitate, alkaptonuria darkens with alkali, and 5-HIAA turns purple after avoiding bananas, pineapples, and tomatoes!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 960-961 (Book pp. 929-930)"
+    },
+    {
+      "id": "ua_fc_w1_018",
+      "subtopic": "Cerebrospinal Fluid (CSF)",
+      "front": "CSF Physiology, Tube Order, Hemorrhage vs. Traumatic Tap & Meningitis",
+      "back": "Made by choroid plexus (20 mL/h; adult 140–170 mL, neonate 10–60 mL). Tubes: #1 Chemistry/Serology (compare w/ #3), #2 Microbiology, #3 Hematology. Subarachnoid hemorrhage = uniform blood in #1–#3 + xanthochromia (yellow: Hgb, bili, protein); Traumatic tap = clears #1→#3 + clear supernatant. Normal WBC: 0–5/µL (lymphs/monos); Glucose = 60–70% of plasma. PMNs = bacterial meningitis; Lymphs = viral/fungal (India ink → Cryptococcus); Plasma cells & CNS Ig = Multiple Sclerosis.",
+      "audioScript": "CSF tubes go 1 Chemistry, 2 Micro, 3 Hematology! Uniform blood plus xanthochromia means subarachnoid hemorrhage, normal CSF glucose is 60 to 70 percent of plasma, PMNs mean bacterial meningitis, and India ink spots Cryptococcus!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 962, 975 (Book pp. 931, 944)"
+    },
+    {
+      "id": "ua_fc_w1_019",
+      "subtopic": "Semen & Synovial Fluid",
+      "front": "Semen Analysis Reference Values & Synovial Fluid Essentials",
+      "back": "Semen: 3-day abstinence (infertility; none postvasectomy), NO plastic/spermicidal condoms, RT within 1 h, liquefies 30–60 min. Normals: 2–5 mL, gray-white translucent, pH 7.2–8.0 (>8.0 infection), count 20–160M/mL (<10M sterile), motility ≥50–60% (grade ≥2), oval head/long tail. Synovial fluid: clear/straw joint lubricant; hyaluronic acid gives viscosity (loss → bacterial hyaluronidase); polarized microscopy checks gout (uric acid) & calcium phosphate crystals.",
+      "audioScript": "Normal semen is 2 to 5 mils, pH 7.2 to 8.0, 20 to 160 million per mil, liquefying in 30 to 60 minutes—never use plastic or condoms! In synovial fluid, lost viscosity points to bacterial hyaluronidase.",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 963 (Book p. 932)"
+    },
+    {
+      "id": "ua_fc_w1_020",
+      "subtopic": "Amniotic & Serous Fluids",
+      "front": "Amniotic Lung Maturity & Transudate vs. Exudate Cutoffs",
+      "back": "Amniotic (amniocentesis): ↑ phospholipids (lecithin/phosphatidylcholine & phosphatidylglycerol) + lamellar bodies >50,000/µL = mature fetal lungs; dark green = meconium. Serous fluids (clear/pale yellow): Peritoneal/ascites (peritoneocentesis), Pleural (thoracentesis), Pericardial (pericardiocentesis). Transudate (noninflammatory): <1,000 cells/µL & <3 g/dL protein. Exudate (inflammatory): >1,000 cells/µL & >3 g/dL protein.",
+      "audioScript": "Lamellar bodies over 50,000 per microliter signal mature fetal lungs! For serous effusions, remember transudates stay under 1,000 cells and 3 grams per deciliter protein, while exudates exceed both!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 964 (Book p. 933)"
+    },
+    {
+      "id": "ua_fc_w1_021",
+      "subtopic": "Fecal Analysis & UA Automation",
+      "front": "Fecal Bleeding/Malabsorption Screening & Automated UA Principles",
+      "back": "Stool: Black/tarry = upper GI bleed/iron; Red = lower GI bleed; Clay = bile obstruction; Ribbon = bowel obstruction; Mucus = colitis. PMNs = invasive bacteria/UC (no PMNs = toxins/viruses/parasites). Sudan III >60 fat droplets/hpf = steatorrhea; undigested muscle fibers = pancreatic insufficiency (CF). FOBT: gum guaiac (least sensitive), anti-Hgb (no diet needed, misses upper GI bleed!), fecal DNA = K-ras. Automated UA: white light/scatter + refractometer; reflectance colorimetry; flow-cell strobe digital imaging.",
+      "audioScript": "Over 60 Sudan III droplets means steatorrhea, undigested muscle fibers point to cystic fibrosis pancreatic insufficiency, anti-hemoglobin FOBT skips diet restrictions but misses upper GI bleeds, and automated strips read reflectance colorimetry!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 965-966 (Book pp. 934-935)"
+    },
+    {
+      "id": "ua_fc_w1_022",
+      "subtopic": "Protein Pad Interferences & Foam Test",
+      "front": "Why Alkaline Urine Gives False (+) Protein & Yellow vs. White Foam",
+      "back": "Protein pad uses tetrabromphenol blue buffered to pH 3.0. Urine pH >8.0 overrides the buffer → FALSE-POSITIVE protein (confirm w/ SSA!). Vitamin C, glucose, and uric acid do NOT affect the protein pad. Foam test: Normal urine does not foam; WHITE foam = increased protein; YELLOW foam = conjugated bilirubin.",
+      "audioScript": "The protein pad is buffered to pH 3, so urine above pH 8 overrides it and triggers a false positive! Remember white foam points to protein while yellow foam points to bilirubin.",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF p. 977 (Book p. 946)"
+    },
+    {
+      "id": "ua_fc_w1_023",
+      "subtopic": "Quality Assurance in Urinalysis",
+      "front": "Preanalytical vs. Analytical vs. Postanalytical QA & Strip Deterioration",
+      "back": "Preanalytical: collection/24-hr guidelines, labeling, preservation. Analytical: temp, microscope maintenance, timing, interferences. Postanalytical: reporting units, critical values, QC sign-off before release. Moisture-damaged strips discolor first on the NITRITE and LEUKOCYTE ESTERASE pads! All reagent pads are END-POINT reactions: ignore late color after read time (2 min max for LE).",
+      "audioScript": "Moisture hits the nitrite and leukocyte esterase pads first! Treat every strip pad as an end-point test and ignore any color that creeps in after the timer ends.",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 978-979 (Book pp. 947-948)"
+    },
+    {
+      "id": "ua_fc_w1_024",
+      "subtopic": "Cystinuria & Uric Acid Differentiation",
+      "front": "Hexagonal Cystine vs. Uric Acid Crystals & COLA Amino Acids",
+      "back": "Cystinuria = autosomal recessive renal/intestinal reabsorption defect for COLA (Cystine, Ornithine, Lysine, Arginine). Cystine crystallizes in acid urine as colorless hexagons → confirm with CYANIDE-NITROPRUSSIDE (purple) and notify clinician immediately! Uric acid can also be 6-sided, shows multicolored birefringence under polarized light, and dissolves in alkaline pH.",
+      "audioScript": "Both cystine and uric acid can look six-sided! Confirm cystine with a purple nitroprusside test, notify the physician immediately, and remember the four COLA amino acids: cystine, ornithine, lysine, and arginine.",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 978, 983-984 (Book pp. 947, 952-953)"
+    },
+    {
+      "id": "ua_fc_w1_025",
+      "subtopic": "Cast Evolution & Artifacts",
+      "front": "Cast Degeneration Sequence & Distinguishing Fiber Artifacts",
+      "back": "Cast progression with slowing urine flow: (1) Hyaline (pure uromodulin — best seen with phase-contrast) → (2) Cellular → (3) Granular (degenerating cells) → (4) Waxy (homogenous, high refractility, serrated/cracked edges — chronic renal failure). Fiber artifacts have FRINGED/frayed ends and high refractility (true casts never have fringed ends).",
+      "audioScript": "Follow cast aging as flow slows: hyaline becomes cellular, then granular, and finally waxy in chronic renal failure! Spot fiber impostors by their frayed, fringed ends.",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 979, 983-984 (Book pp. 948, 952-953)"
+    },
+    {
+      "id": "ua_fc_w1_026",
+      "subtopic": "Ascorbic Acid (Vitamin C) Interferences",
+      "front": "Vitamin C Effects on Reagent Strips vs. Clinitest & Specificity",
+      "back": "Vitamin C (ascorbic acid) inhibits peroxidase/diazo reactions → FALSE NEGATIVES on Glucose, Blood, Creatinine, Bilirubin, Nitrite, and Leukocyte Esterase pads (a SPECIFICITY interference!). Conversely, Vitamin C is a reducing substance → FALSE POSITIVE on copper reduction (Clinitest)! Protein, pH, and SG pads are unaffected by Vitamin C.",
+      "audioScript": "Vitamin C is a classic specificity trap: it causes false negatives on peroxidase pads like glucose, blood, and creatinine, yet causes a false positive on Clinitest because it's a reducing agent!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 979-980 (Book pp. 948-949)"
+    },
+    {
+      "id": "ua_fc_w1_027",
+      "subtopic": "Nitrite & UTI Localization",
+      "front": "Four Mandatory Nitrite Conditions & Upper vs. Lower UTI",
+      "back": "4 Nitrite Prerequisites: (1) Dietary nitrate (green leafy vegetables), (2) ≥100,000 bacteria/mL, (3) Nitrate-reductase-positive bacteria, (4) ≥4 hours bladder incubation (contaminants added at collection have NO immediate nitrite effect!). Lower UTI (cystitis) = WBCs + bacteria + nitrite/LE (+) WITHOUT protein/casts. Upper UTI (pyelonephritis) = PLUS protein + WBC/bacterial casts!",
+      "audioScript": "Nitrite needs four things simultaneously: leafy-green nitrate, 100,000 bacteria per mil, nitrate reductase, and 4 hours in the bladder! Lower UTI lacks protein and casts, while upper UTI adds protein and WBC casts.",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 978, 981-982, 985 (Book pp. 947, 950-951, 954)"
+    },
+    {
+      "id": "ua_fc_w1_028",
+      "subtopic": "Specific Gravity & Diabetes Differentiation",
+      "front": "Dissolved Solutes vs. Formed Elements & DI vs. DM Specific Gravity",
+      "back": "ONLY dissolved solutes raise SG (RBCs, WBCs, bacteria, mucus, crystals NEVER alter SG!). Glucose >2 g/dL raises refractometer SG (needs correction) but does NOT affect ionic strip SG. Diabetes Insipidus (↓ADH) = HIGH volume + LOW SG (hyposthenuria). Uncontrolled Diabetes Mellitus = HIGH volume + HIGH SG (hypersthenuria from glucose).",
+      "audioScript": "Formed elements never change specific gravity—only dissolved solutes do! And contrast the two diabetes polyurias: diabetes insipidus has low specific gravity, while uncontrolled diabetes mellitus has high specific gravity!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 981, 983 (Book pp. 950, 952)"
+    },
+    {
+      "id": "ua_fc_w1_029",
+      "subtopic": "Microscopy Techniques & Cell Osmotics",
+      "front": "Phase-Contrast vs. Polarized Microscopy & RBC/WBC Osmotic Changes",
+      "back": "Phase-contrast microscopy = enhances translucent low-refractile elements (hyaline casts, mucus, cells). Polarized microscopy = identifies birefringent cholesterol lipids (Maltese cross in oval fat bodies/fatty casts) and crystals (uric acid, synovial). Hypertonic/High SG → crenated RBCs (NOT acid pH!). Hypotonic/Alkaline → ghost RBCs & swollen glitter WBCs (lyse rapidly if testing is delayed!).",
+      "audioScript": "Use phase-contrast for translucent hyaline casts and polarized light for Maltese-cross lipids! Remember hypertonic high specific gravity crenates RBCs, whereas hypotonic alkaline urine creates ghost RBCs and glitter WBCs!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 980-982, 985 (Book pp. 949-951, 954)"
+    },
+    {
+      "id": "ua_fc_w1_030",
+      "subtopic": "CSF Glucose & Multiple Sclerosis",
+      "front": "CSF Glucose Saturation in Hyperglycemia & MS Oligoclonal Bands",
+      "back": "Normal fasting CSF glucose = 50–80 mg/dL (60–70% of blood glucose). When plasma glucose reaches ≥300 mg/dL, active transport saturates → CSF glucose drops to ~30% of plasma! Decreased CSF glucose = hypoglycemia, transport defect, or consumption by bacteria/cells. Multiple Sclerosis = intrathecal CNS Ig production → OLIGOCLONAL BANDING on CSF electrophoresis (vs. serum/urine M-spike in myeloma).",
+      "audioScript": "Normal CSF glucose is 60 to 70 percent of plasma, but at 300 plasma glucose transport saturates down to 30 percent! In multiple sclerosis, look for intrathecal oligoclonal bands on CSF electrophoresis.",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 982, 984 (Book pp. 951, 953)"
+    },
+    {
+      "id": "ua_fc_w1_031",
+      "subtopic": "Urine hCG & Body Fluid Collection Pearls",
+      "front": "Urine hCG QC Rules, eGFR Staging & Pilocarpine Iontophoresis",
+      "back": "Urine hCG (anti-α/β hCG): First-morning urine preferred (random may be too dilute → false −); internal control verifies procedural flow ONLY → external (+) and (−) QC is STILL mandatory! CKD-EPI eGFR needs only serum Cr/cystatin C (no 24-hr urine): <60 abnormal (Stage 3 = 35–59). Pilocarpine iontophoresis collects SWEAT (cystic fibrosis), NOT serous fluid!",
+      "audioScript": "For urine hCG, collect first-morning urine and still run external positive and negative controls because internal lines only check flow! And remember pilocarpine iontophoresis collects sweat for cystic fibrosis.",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 982, 985 (Book pp. 951, 954)"
+    },
+    {
+      "id": "ua_fc_w1_032",
+      "subtopic": "Clinical Correlations — Nephrotic vs. GN vs. Stones",
+      "front": "Rapid Clinical UA Pattern Recognition (Nephrotic, GN, DKA, Starvation, Stones)",
+      "back": "Nephrotic edema = albuminuria → ↓ serum albumin → ↓ plasma oncotic pressure → tissue fluid shift (+ oval fat bodies, fatty casts). Acute GN = RBCs + RBC casts. DKA = (+) glucose + (+) serum/urine ketones. Child w/ vomiting/diarrhea = (−) glucose + (+) ketones (fat catabolism). Uric acid crystals + 20–50 RBC/hpf (pH 5.0) = kidney stones (nephrolithiasis). Diabetic w/ burning + yeast/WBCs = Candida UTI.",
+      "audioScript": "Match classic UA patterns: edema plus hypoalbuminemia and oval fat bodies equals nephrotic syndrome, RBC casts equal glomerulonephritis, negative glucose with positive ketones equals starvation or diarrhea, and uric acid crystals with heavy RBCs signal kidney stones!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 978, 980-982, 984 (Book pp. 947, 949-951, 953)"
+    },
+    {
+      "id": "ua_fc_w1_033",
+      "subtopic": "Albumin-to-Creatinine Ratio & Analytical Terms",
+      "front": "UACR Formula & Accuracy, Precision, Sensitivity, Specificity",
+      "back": "UACR (mg/g) = Urine Albumin (mg/dL) ÷ Urine Creatinine (g/dL) [or (Alb / Cr in mg/dL) × 1,000]; abnormal microalbuminuria = 30–299 mg/g. Analytical Terms: Accuracy = matches true patient value; Precision = repeatability of measurements; Sensitivity = lowest analyte concentration distinguishable from zero; Specificity = measures ONLY intended analyte without interference (e.g., Vitamin C!).",
+      "audioScript": "Compute UACR by dividing urine albumin in mg per dL by urine creatinine in grams per dL! And remember: accuracy hits the true value, precision repeats itself, sensitivity detects the lowest signal above zero, and specificity resists interference.",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 948, 979 (Book pp. 917, 948)"
+    },
+    {
+      "id": "ua_fc_w1_034",
+      "subtopic": "Urine Crystal Solubility Cheat Sheet",
+      "front": "Crystal Solubility Tests (Heat 60°C, Acetic Acid, Alkali)",
+      "back": "Amorphous urates (acid, pink w/ uroerythrin): dissolve with ALKALI or HEAT >60°C; INSOLUBLE in acetic acid. Amorphous phosphates (alkaline, white): dissolve in ACETIC ACID; INSOLUBLE at >60°C. Triple phosphate (alkaline, coffin lid): dissolves in ACID pH. Ammonium biurate (alkaline, thorny apple in old urine): dissolves at 60°C & converts to uric acid with acetic acid. Uric acid (acid): dissolves in ALKALI.",
+      "audioScript": "Master crystal solubility: warm to 60 degrees to dissolve amorphous urates and ammonium biurate, add acetic acid to dissolve amorphous phosphates, and alkalinize to dissolve uric acid and amorphous urates!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 958-960, 978, 984 (Book pp. 927-929, 947, 953)"
+    },
+    {
+      "id": "ua_fc_w1_035",
+      "subtopic": "Serous, Synovial & CSF Summary",
+      "front": "Body Fluid Paracentesis Terms & Xanthochromia Causes",
+      "back": "Procedures: Lumbar puncture (L3–L4 or L4–L5) = CSF; Amniocentesis = amniotic; Peritoneocentesis = peritoneal/ascites; Thoracentesis = pleural; Pericardiocentesis = pericardial. CSF Xanthochromia (exclusive to CSF!): pink/orange/yellow supernatant caused by hemoglobin lysis (subarachnoid hemorrhage), bilirubin (systemic jaundice / immature neonatal liver), or elevated protein (>100 mg/dL).",
+      "audioScript": "Remember xanthochromia is reserved exclusively for CSF and signals hemoglobin from subarachnoid hemorrhage, bilirubin, or CSF protein over 100 milligrams per deciliter!",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 962, 964, 980, 983 (Book pp. 931, 933, 949, 952)"
+    },
+    {
+      "id": "ua_fc_w1_036",
+      "subtopic": "Urinalysis Solutes & Normal Excretion Values",
+      "front": "Water-Soluble Urine Excretion Values & Normal Sediment Thresholds",
+      "back": "All dissolved urine solutes must be WATER-SOLUBLE! Normal 24-hr excretion (GFR ~125 mL/min): Urea ~400 mmol/day (major organic), Sodium ~130 mmol/day, Potassium ~70 mmol/day, Glucose <1 mmol/day, Total protein <100–150 mg/24 h. Normal sediment (10–12 mL spun to 0.5–1.0 mL): 0–2 RBC/hpf, 0–5 WBC/hpf, 0–2 hyaline casts/lpf; >5 RTE or abnormal transitional cells/hpf = pathology!",
+      "audioScript": "Every dissolved urine solute must be water-soluble! Normal 24-hour urine excretes about 400 millimoles urea, 130 sodium, 70 potassium, and under 1 millimole glucose, with normal sediment showing 0 to 2 RBCs, 0 to 5 WBCs, and 0 to 2 hyaline casts.",
+      "sourceRef": "SUCCESS! in Clinical Laboratory Science (2019, Pearson), PDF pp. 954, 977-978, 982-984 (Book pp. 923, 946-947, 951-953)"
+    },
+    {
+      "id": "rv_fc_024",
+      "subtopic": "Renal Physiology & Urinalysis Strips",
+      "front": "State the normal renal blood flow (70-kg adult), sequence of urine formation, and which reagent strip pad uses a copper-creatinine peroxidase-like reaction.",
+      "back": "• Normal renal blood flow: ~1,200 mL/min (~25% of cardiac output).\n• Urine formation pathway: Glomerulus → Bowman's space → Proximal convoluted tubule → Loop of Henle → Distal convoluted tubule → Collecting duct.\n• Creatinine reagent strip pad (on microalbumin/creatinine strips): uses copper-creatinine complex with peroxidase-like activity.",
+      "audioScript": "Lock in three renal fundamentals: normal renal blood flow is 1,200 milliliters per minute, filtrate moves from glomerulus and Bowman's space through PCT, loop of Henle, DCT, and collecting duct, and the dipstick creatinine pad uses a copper peroxidase-like principle.",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 17 Self-Assessment Test (Urinalysis & Body Fluids), pp. 1115-1116"
+    },
+    {
+      "id": "rv_fc_025",
+      "subtopic": "Urinalysis Microscopy & Dipstick Principles",
+      "front": "Match: RBCs vs. WBCs reagent strip detection principles, best microscopy for unstained hyaline casts, and the routine formula estimating glomerular filtration.",
+      "back": "• RBCs / Hemoglobin pad: pseudoperoxidase activity of heme.\n• WBCs (neutrophils) pad: leukocyte esterase.\n• Best microscopy for low-refractive-index elements (hyaline casts, mucus, Trichomonas): Phase-contrast microscopy.\n• Glomerular filtration assessment: eGFR (estimated glomerular filtration rate).",
+      "audioScript": "Quick urinalysis pairs: blood pad detects heme pseudoperoxidase, leukocyte pad detects esterase, phase-contrast microscopy brings out low-refraction hyaline casts, and eGFR assesses glomerular filtration.",
+      "sourceRef": "SUCCESS! (5th Ed.), Ch. 17 Self-Assessment Test (Urinalysis & Body Fluids), pp. 1116-1117"
     }
   ]
 }

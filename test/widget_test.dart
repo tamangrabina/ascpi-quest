@@ -2,7 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ascpi_quest/main.dart';
 import 'package:ascpi_quest/models/category_info.dart';
+import 'package:ascpi_quest/models/mascot.dart';
 import 'package:ascpi_quest/models/user_progress.dart';
+import 'package:ascpi_quest/services/mascot_voice_profiles.dart';
 
 void main() {
   test('UserProgress conflict-free merge preserves highest XP and latest category timestamp', () {
@@ -39,13 +41,31 @@ void main() {
     }
   });
 
+  test('All 12 mascots have distinct voice profiles and safe speakerId bounds', () {
+    expect(kMascotVoiceProfiles.length, MascotId.values.length);
+    final uniqueSids = <int>{};
+    for (final m in MascotId.values) {
+      final profile = kMascotVoiceProfiles[m]!;
+      uniqueSids.add(profile.speakerId);
+      // Verify safe runtime mapping against any multi-speaker model size
+      expect(profile.resolveSpeakerId(904), inInclusiveRange(0, 903));
+      expect(profile.resolveSpeakerId(8), inInclusiveRange(0, 7));
+      expect(profile.resolveSpeakerId(1), 0);
+    }
+    expect(uniqueSids.length, MascotId.values.length);
+  });
+
   testWidgets('ASCPi Quest boots cleanly to Onboarding Track Selector',
       (WidgetTester tester) async {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const AscpiQuestApp());
-    // Allow async asset loading + initial animation frames (idle loops repeat continuously)
-    for (int i = 0; i < 6; i++) {
-      await tester.pump(const Duration(milliseconds: 150));
+    // Allow real async loading of all 7 verified JSON banks (1,300+ MCQs & 700+ flashcards)
+    for (int i = 0; i < 20; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+      await tester.pump(const Duration(milliseconds: 100));
+      if (find.text('Welcome to ASCPi Quest!').evaluate().isNotEmpty) {
+        break;
+      }
     }
 
     expect(find.text('Welcome to ASCPi Quest!'), findsOneWidget);

@@ -94,7 +94,21 @@ class _LessonScreenState extends State<LessonScreen>
   void initState() {
     super.initState();
     _category = categoryById(widget.categoryId);
-    _flashcards = widget.appState.content.flashcardsForCategory(widget.categoryId);
+    final allCatCards =
+        widget.appState.content.flashcardsForCategory(widget.categoryId);
+    if (widget.subtopicFilter != null) {
+      final matching = allCatCards
+          .where((c) => c.subtopic == widget.subtopicFilter)
+          .toList();
+      final others = allCatCards
+          .where((c) => c.subtopic != widget.subtopicFilter)
+          .toList()
+        ..shuffle(Random());
+      _flashcards = [...matching, ...others].take(3).toList();
+    } else {
+      final shuffled = List<Flashcard>.from(allCatCards)..shuffle(Random());
+      _flashcards = shuffled.take(3).toList();
+    }
 
     var rawPool = widget.appState.content.questionsForCategory(widget.categoryId);
     if (widget.subtopicFilter != null) {
@@ -126,6 +140,7 @@ class _LessonScreenState extends State<LessonScreen>
       _bannerText =
           'Mwahaha! Answer $_totalTarget clinical questions to shatter my purple memory mist!';
       widget.appState.sound.play(SfxType.bossRumble);
+      widget.appState.voice.speak(MascotId.lordAmnesia, _bannerText);
     } else {
       _totalTarget = min(5, _pool.length);
       _phase = _flashcards.isNotEmpty ? 0 : 1;
@@ -221,6 +236,10 @@ class _LessonScreenState extends State<LessonScreen>
             'Warm Hug Aura! Shanti Maya protected your Heart—take a breath and try again!';
       });
       await widget.appState.sound.play(SfxType.powerHarp);
+      await widget.appState.voice.speak(
+        MascotId.shantiMaya,
+        'Warm Hug Aura! I protected your heart, take a breath and try again!',
+      );
       return;
     }
 
@@ -300,6 +319,7 @@ class _LessonScreenState extends State<LessonScreen>
             'Take a breath, read the clinical rationale below—you will nail this on exam day!';
       }
     });
+    widget.appState.voice.speak(_bannerMascot, _bannerText);
   }
 
   Future<void> _finishLesson() async {
@@ -328,6 +348,7 @@ class _LessonScreenState extends State<LessonScreen>
       _bannerPose = MascotPose.signatureMove;
       _bannerText = 'Clinical Pearl Shield: ${_currentQuestion!.clinicalPearl}';
     });
+    await widget.appState.voice.speak(MascotId.ram, _currentQuestion!.clinicalPearl);
   }
 
   Future<void> _useShantiHeartMend() async {
@@ -342,6 +363,7 @@ class _LessonScreenState extends State<LessonScreen>
       _bannerText =
           'Warm Hug Aura active! If your next pick misses, your Heart is safe and you get a free retry!';
     });
+    await widget.appState.voice.speak(MascotId.shantiMaya, _bannerText);
   }
 
   Future<void> _useMicroWebHint() async {
@@ -356,6 +378,7 @@ class _LessonScreenState extends State<LessonScreen>
       _bannerText =
           'Thwip! Lab-Web Swing tagged the diagnostic clue words right in the question!';
     });
+    await widget.appState.voice.speak(MascotId.microWeb, _bannerText);
   }
 
   Future<void> _usePocketBot5050() async {
@@ -379,6 +402,7 @@ class _LessonScreenState extends State<LessonScreen>
       _bannerText =
           'Pocket Pop! Two wrong options swept right off the bench!';
     });
+    await widget.appState.voice.speak(MascotId.pocketBot, _bannerText);
   }
 
   @override

@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:ascpi_quest/models/category_info.dart';
+import 'package:ascpi_quest/services/mascot_voice_profiles.dart';
 
 enum CrownTier { none, bronze, silver, gold, royal }
 
@@ -188,6 +189,7 @@ class UserProgress {
   final bool hapticsEnabled;
   final bool voiceEnabled;
   final bool voiceModelDownloaded;
+  final Map<String, MascotVoiceOverride> voiceOverrides;
   final DateTime updatedAt;
 
   const UserProgress({
@@ -213,6 +215,7 @@ class UserProgress {
     required this.hapticsEnabled,
     required this.voiceEnabled,
     required this.voiceModelDownloaded,
+    this.voiceOverrides = const {},
     required this.updatedAt,
   });
 
@@ -326,6 +329,7 @@ class UserProgress {
       hapticsEnabled: true,
       voiceEnabled: true,
       voiceModelDownloaded: false,
+      voiceOverrides: const {},
       updatedAt: now,
     );
   }
@@ -376,6 +380,7 @@ class UserProgress {
     bool? hapticsEnabled,
     bool? voiceEnabled,
     bool? voiceModelDownloaded,
+    Map<String, MascotVoiceOverride>? voiceOverrides,
     DateTime? updatedAt,
   }) {
     return UserProgress(
@@ -402,6 +407,7 @@ class UserProgress {
       hapticsEnabled: hapticsEnabled ?? this.hapticsEnabled,
       voiceEnabled: voiceEnabled ?? this.voiceEnabled,
       voiceModelDownloaded: voiceModelDownloaded ?? this.voiceModelDownloaded,
+      voiceOverrides: voiceOverrides ?? this.voiceOverrides,
       updatedAt: updatedAt ?? DateTime.now().toUtc(),
     );
   }
@@ -474,6 +480,8 @@ class UserProgress {
         'hapticsEnabled': hapticsEnabled,
         'voiceEnabled': voiceEnabled,
         'voiceModelDownloaded': voiceModelDownloaded,
+        'voiceOverrides':
+            voiceOverrides.map((k, v) => MapEntry(k, v.toJson())),
         'updatedAt': updatedAt.toUtc().toIso8601String(),
       };
 
@@ -524,6 +532,13 @@ class UserProgress {
       hapticsEnabled: json['hapticsEnabled'] as bool? ?? true,
       voiceEnabled: json['voiceEnabled'] as bool? ?? true,
       voiceModelDownloaded: json['voiceModelDownloaded'] as bool? ?? false,
+      voiceOverrides:
+          (json['voiceOverrides'] as Map<String, dynamic>? ?? const {}).map(
+        (k, v) => MapEntry(
+          k,
+          MascotVoiceOverride.fromJson(v as Map<String, dynamic>),
+        ),
+      ),
       updatedAt: DateTime.tryParse(json['updatedAt'] as String? ?? '') ??
           fallback.updatedAt,
     );

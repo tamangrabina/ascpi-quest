@@ -33,6 +33,7 @@ migrate_working_dir/
 resources/*.pdf
 resources/*.epub
 resources/*.djvu
+temp_chunks/
 
 # Downloaded offline TTS models (cached locally on device)
 assets/audio/voices/*.onnx
