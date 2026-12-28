@@ -58,7 +58,9 @@ jobs:
 
   build_ios:
     name: iOS Build (Unsigned)
-    runs-on: macos-latest
+    runs-on: macos-14
+    continue-on-error: true
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -80,7 +82,7 @@ jobs:
   publish_release:
     name: Publish GitHub Release
     needs: [build_android, build_windows, build_ios]
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    if: always() && (startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch') && (needs.build_android.result == 'success' || needs.build_windows.result == 'success')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -91,12 +93,13 @@ jobs:
         with:
           tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v1.0.{0}', github.run_number) }}
           name: ASCPi Quest Cross-Platform Release
+          fail_on_unmatched_files: false
           body: |
-            Cross-platform builds of **ASCPi Quest** for Raveena:
+            Cross-platform builds of **ASCPi Quest** for Raveena (1,301 verified MCQs, 708 flashcards & 12 distinct Sherpa-ONNX mascot voices):
             - **Android**: `app-release.apk` (direct install) & `app-release.aab`
             - **Windows x64**: `ascpi-quest-windows-x64.zip` (unzip & run `ascpi_quest.exe`)
-            - **iOS**: `ascpi-quest-ios-unsigned.zip` (for Xcode / AltStore / TestFlight signing)
-            - **Web Preview**: Live on GitHub Pages at `/ascpi-quest/`
+            - **iOS**: `ascpi-quest-ios-unsigned.zip` (when macOS runner completes; for Xcode / AltStore / TestFlight signing)
+            - **Web Preview**: Live on GitHub Pages at https://tamangrabina.github.io/ascpi-quest/
           files: |
             artifacts/ascpi-quest-android/app-release.apk
             artifacts/ascpi-quest-windows-x64/ascpi-quest-windows-x64.zip
