@@ -1,5 +1,10 @@
+String detectPlatformArchLabel() => 'Unknown';
+
 Future<String> applyPlatformUpdate({
-  required String? windowsSetupUrl,
+  required String? windowsX64SetupUrl,
+  required String? windowsArm64Url,
+  required String? macosDmgUrl,
+  required String? linuxTarUrl,
   required String? androidApkUrl,
   required String releasePageUrl,
   required String latestTag,

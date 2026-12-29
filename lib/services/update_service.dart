@@ -12,7 +12,10 @@ class ReleaseUpdateInfo {
   final String cleanVersion;
   final String releaseNotes;
   final String releasePageUrl;
-  final String? windowsSetupUrl;
+  final String? windowsX64SetupUrl;
+  final String? windowsArm64Url;
+  final String? macosDmgUrl;
+  final String? linuxTarUrl;
   final String? androidApkUrl;
   final String? iosIpaUrl;
 
@@ -21,14 +24,17 @@ class ReleaseUpdateInfo {
     required this.cleanVersion,
     required this.releaseNotes,
     required this.releasePageUrl,
-    this.windowsSetupUrl,
+    this.windowsX64SetupUrl,
+    this.windowsArm64Url,
+    this.macosDmgUrl,
+    this.linuxTarUrl,
     this.androidApkUrl,
     this.iosIpaUrl,
   });
 }
 
 /// Cross-platform in-app GitHub Releases updater querying Raveena's repo
-/// (`tamangrabina/ascpi-quest/releases/latest`).
+/// (`tamangrabina/ascpi-quest/releases/latest`) and matching the exact OS & CPU architecture.
 class UpdateService extends ChangeNotifier {
   static const String latestReleaseApiUrl =
       'https://api.github.com/repos/$kGitHubOwner/$kGitHubRepo/releases/latest';
@@ -50,6 +56,7 @@ class UpdateService extends ChangeNotifier {
   double get downloadProgress => _downloadProgress;
   String get statusMessage => _statusMessage;
   bool get hasCheckedOnce => _hasCheckedOnce;
+  String get currentPlatformLabel => detectPlatformArchLabel();
 
   bool get isUpdateAvailable {
     final latest = _latestRelease;
@@ -57,11 +64,17 @@ class UpdateService extends ChangeNotifier {
     return compareSemver(latest.cleanVersion, _currentVersion) > 0;
   }
 
-  /// Compares semantic version strings like `1.4.0` vs `1.3.0`.
+  /// Compares semantic version strings like `1.5.0` vs `1.4.0`.
   /// Returns >0 if [a] > [b], 0 if equal, <0 if [a] < [b].
   static int compareSemver(String a, String b) {
     List<int> parse(String raw) {
-      final clean = raw.trim().replaceFirst(RegExp(r'^[vV]'), '').split('+').first.split('-').first;
+      final clean = raw
+          .trim()
+          .replaceFirst(RegExp(r'^[vV]'), '')
+          .split('+')
+          .first
+          .split('-')
+          .first;
       return clean.split('.').map((p) => int.tryParse(p) ?? 0).toList();
     }
 
@@ -109,21 +122,34 @@ class UpdateService extends ChangeNotifier {
         final data = jsonDecode(resp.body) as Map<String, dynamic>;
         final tag = (data['tag_name'] as String? ?? '').trim();
         final cleanVer = tag.replaceFirst(RegExp(r'^[vV]'), '');
-        final htmlUrl =
-            (data['html_url'] as String?) ?? releasesPageFallback;
+        final htmlUrl = (data['html_url'] as String?) ?? releasesPageFallback;
         final notes = (data['body'] as String? ?? '').trim();
 
-        String? winExe;
+        String? winX64Exe;
+        String? winArm64;
+        String? macDmg;
+        String? linuxTar;
         String? apk;
         String? ipa;
+
         final assets = data['assets'] as List<dynamic>? ?? const [];
         for (final raw in assets) {
           final a = raw as Map<String, dynamic>;
           final name = (a['name'] as String? ?? '').toLowerCase();
           final url = a['browser_download_url'] as String?;
           if (url == null) continue;
-          if (name.endsWith('-windows-setup.exe') || name.endsWith('.exe')) {
-            winExe = url;
+          if (name.contains('arm64') &&
+              (name.endsWith('.exe') || name.endsWith('.zip'))) {
+            winArm64 = url;
+          } else if (name.endsWith('-windows-x64-setup.exe') ||
+              name.endsWith('-windows-setup.exe') ||
+              (name.contains('windows') && name.endsWith('.exe'))) {
+            winX64Exe = url;
+          } else if (name.endsWith('.dmg') ||
+              (name.contains('macos') && name.endsWith('.zip'))) {
+            macDmg = url;
+          } else if (name.endsWith('.tar.gz') || name.endsWith('.appimage')) {
+            linuxTar = url;
           } else if (name.endsWith('.apk')) {
             apk = url;
           } else if (name.endsWith('.ipa')) {
@@ -138,7 +164,10 @@ class UpdateService extends ChangeNotifier {
               ? 'Bug fixes, performance polish, and updated ASCPi lessons.'
               : notes,
           releasePageUrl: htmlUrl,
-          windowsSetupUrl: winExe,
+          windowsX64SetupUrl: winX64Exe,
+          windowsArm64Url: winArm64,
+          macosDmgUrl: macDmg,
+          linuxTarUrl: linuxTar,
           androidApkUrl: apk,
           iosIpaUrl: ipa,
         );
@@ -147,12 +176,14 @@ class UpdateService extends ChangeNotifier {
         if (isUpdateAvailable) {
           _statusMessage = kIsWeb
               ? 'New version ${_latestRelease!.tagName} is live — reload to update!'
-              : 'Update available: ${_latestRelease!.tagName} (installed v$_currentVersion)';
+              : 'Update available: ${_latestRelease!.tagName} for $currentPlatformLabel';
         } else {
-          _statusMessage = 'You are up to date (v$_currentVersion).';
+          _statusMessage =
+              'You are up to date (v$_currentVersion · $currentPlatformLabel).';
         }
       } else if (!silent) {
-        _statusMessage = 'Could not check updates right now (HTTP ${resp.statusCode}).';
+        _statusMessage =
+            'Could not check updates right now (HTTP ${resp.statusCode}).';
       }
     } catch (_) {
       if (!silent) {
@@ -173,12 +204,15 @@ class UpdateService extends ChangeNotifier {
     _downloadProgress = 0.0;
     _statusMessage = kIsWeb
         ? 'Refreshing Web app to ${release.tagName}...'
-        : 'Downloading ${release.tagName}...';
+        : 'Downloading ${release.tagName} for $currentPlatformLabel...';
     notifyListeners();
 
     try {
       final msg = await applyPlatformUpdate(
-        windowsSetupUrl: release.windowsSetupUrl,
+        windowsX64SetupUrl: release.windowsX64SetupUrl,
+        windowsArm64Url: release.windowsArm64Url,
+        macosDmgUrl: release.macosDmgUrl,
+        linuxTarUrl: release.linuxTarUrl,
         androidApkUrl: release.androidApkUrl,
         releasePageUrl: release.releasePageUrl,
         latestTag: release.tagName,

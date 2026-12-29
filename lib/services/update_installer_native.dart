@@ -3,6 +3,26 @@ import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+bool _isArm64Cpu() {
+  final env = Platform.environment;
+  final arch = (env['PROCESSOR_ARCHITECTURE'] ??
+          env['PROCESSOR_ARCHITEW6432'] ??
+          Platform.version)
+      .toLowerCase();
+  return arch.contains('arm64') || arch.contains('aarch64');
+}
+
+String detectPlatformArchLabel() {
+  if (Platform.isWindows) {
+    return _isArm64Cpu() ? 'Windows ARM64' : 'Windows x64';
+  }
+  if (Platform.isMacOS) return 'macOS';
+  if (Platform.isLinux) return 'Linux x64';
+  if (Platform.isAndroid) return 'Android';
+  if (Platform.isIOS) return 'iOS';
+  return Platform.operatingSystem;
+}
+
 Future<File> _downloadFile({
   required String url,
   required String targetPath,
@@ -36,35 +56,74 @@ Future<File> _downloadFile({
 }
 
 Future<String> applyPlatformUpdate({
-  required String? windowsSetupUrl,
+  required String? windowsX64SetupUrl,
+  required String? windowsArm64Url,
+  required String? macosDmgUrl,
+  required String? linuxTarUrl,
   required String? androidApkUrl,
   required String releasePageUrl,
   required String latestTag,
   required void Function(double progress) onProgress,
 }) async {
   if (Platform.isWindows) {
-    if (windowsSetupUrl == null) {
+    final isArm64 = _isArm64Cpu();
+    final targetUrl = isArm64
+        ? (windowsArm64Url ?? windowsX64SetupUrl)
+        : windowsX64SetupUrl;
+    if (targetUrl == null) {
       await launchUrl(
         Uri.parse(releasePageUrl),
         mode: LaunchMode.externalApplication,
       );
       return 'Opened GitHub Release page for $latestTag.';
     }
-    final tempDir = Directory.systemTemp;
-    final filePath =
-        '${tempDir.path}${Platform.pathSeparator}ascpi-quest-$latestTag-windows-setup.exe';
-    await _downloadFile(
-      url: windowsSetupUrl,
-      targetPath: filePath,
-      onProgress: onProgress,
-    );
-    // Launch Inno Setup silently to upgrade in place & relaunch cleanly
-    await Process.start(
-      filePath,
-      const ['/SILENT', '/NORESTART'],
-      mode: ProcessStartMode.detached,
-    );
-    exit(0);
+
+    if (targetUrl.toLowerCase().endsWith('.exe')) {
+      final tempDir = Directory.systemTemp;
+      final archTag = isArm64 ? 'arm64' : 'x64';
+      final filePath =
+          '${tempDir.path}${Platform.pathSeparator}ascpi-quest-$latestTag-windows-$archTag-setup.exe';
+      await _downloadFile(
+        url: targetUrl,
+        targetPath: filePath,
+        onProgress: onProgress,
+      );
+      await Process.start(
+        filePath,
+        const ['/SILENT', '/NORESTART'],
+        mode: ProcessStartMode.detached,
+      );
+      exit(0);
+    }
+
+    await launchUrl(Uri.parse(targetUrl), mode: LaunchMode.externalApplication);
+    onProgress(1.0);
+    return 'Downloading Windows ARM64 package for $latestTag...';
+  }
+
+  if (Platform.isMacOS) {
+    final url = macosDmgUrl ?? releasePageUrl;
+    if (macosDmgUrl != null && macosDmgUrl.toLowerCase().endsWith('.dmg')) {
+      final tempDir = await getTemporaryDirectory();
+      final dmgPath = '${tempDir.path}/ascpi-quest-$latestTag-macos.dmg';
+      await _downloadFile(
+        url: macosDmgUrl,
+        targetPath: dmgPath,
+        onProgress: onProgress,
+      );
+      await Process.start('open', [dmgPath], mode: ProcessStartMode.detached);
+      return 'Opened $latestTag macOS disk image — drag ASCPi Quest to Applications!';
+    }
+    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    onProgress(1.0);
+    return 'Opened macOS release download for $latestTag.';
+  }
+
+  if (Platform.isLinux) {
+    final url = linuxTarUrl ?? releasePageUrl;
+    await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    onProgress(1.0);
+    return 'Opened Linux x64 release package for $latestTag.';
   }
 
   if (Platform.isAndroid) {
@@ -79,7 +138,6 @@ Future<String> applyPlatformUpdate({
           onProgress: onProgress,
         );
       } catch (_) {}
-      // Open direct APK download / Android system installer handoff cleanly
       await launchUrl(
         Uri.parse(androidApkUrl),
         mode: LaunchMode.externalApplication,

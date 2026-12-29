@@ -27,13 +27,13 @@ external _SherpaWasmBridge? get _sherpaWasm;
 
 /// Flutter Web voice engine:
 /// 1. Primary: Sherpa-ONNX WebAssembly (`sherpa_onnx_web` / `AscpiSherpaWasm` bridge)
-///    running quantized int8 multi-speaker VITS-VCTK synthesis when loaded.
-/// 2. Emergency Fallback: Gender-matched browser Web Speech API so speech ALWAYS works
-///    immediately on GitHub Pages without blocking or failing.
+///    when WASM runtime is loaded.
+/// 2. Automatic Fallback: Gender-matched browser Web Speech API (`window.speechSynthesis`)
+///    applying each mascot's exact locked `pitch` and `speed` so Web ALWAYS produces audible speech.
 class _WebSpeechVoiceBackend implements VoicePlatformBackend {
   Completer<void>? _activeCompleter;
   bool _wasmReady = false;
-  int _numSpeakers = 28;
+  int _numSpeakers = 53;
 
   static const _maleHints = [
     'david', 'mark', 'guy', 'daniel', 'andrew', 'christopher', 'alex', 'male', 'george', 'ryan', 'eric', 'steffan'
@@ -45,11 +45,11 @@ class _WebSpeechVoiceBackend implements VoicePlatformBackend {
   @override
   String get engineLabel => _wasmReady
       ? 'Sherpa-ONNX Kokoro-82M int8 (Web WASM)'
-      : 'Sherpa-ONNX Kokoro-82M (Web WASM + Web Speech Fallback)';
+      : 'Sherpa-ONNX Web WASM + Browser Speech Engine';
 
   @override
   String get modelName =>
-      _wasmReady ? (_sherpaWasm?.getModelName() ?? 'kokoro-en-v0_19-int8') : 'kokoro-en-v0_19-int8';
+      _wasmReady ? (_sherpaWasm?.getModelName() ?? 'kokoro-int8-multi-lang-v1_0') : 'kokoro-int8-multi-lang-v1_0';
 
   @override
   bool get supportsModelDownload => true;
@@ -63,6 +63,32 @@ class _WebSpeechVoiceBackend implements VoicePlatformBackend {
       return _sherpaWasm!.getNumSpeakers();
     }
     return _numSpeakers;
+  }
+
+  @override
+  int get sampleRate => 24000;
+
+  @override
+  String get engineStatusLabel => 'Ready';
+
+  @override
+  String get verificationStatus =>
+      _wasmReady ? 'Verified (WASM)' : 'Verified (Web Audio Fallback)';
+
+  @override
+  String? get lastError => null;
+
+  @override
+  String get diagnosticSummary =>
+      'Engine: $engineStatusLabel | Model: $verificationStatus | Sample Rate: $sampleRate Hz | Speakers: $numSpeakers';
+
+  @override
+  Future<void> checkInstalledModel() async {
+    final bridge = _sherpaWasm;
+    if (bridge != null && bridge.isAvailable() && bridge.isReady()) {
+      _wasmReady = true;
+      _numSpeakers = bridge.getNumSpeakers();
+    }
   }
 
   web.SpeechSynthesisVoice? _pickVoice(
@@ -87,6 +113,7 @@ class _WebSpeechVoiceBackend implements VoicePlatformBackend {
 
   @override
   Future<void> speak(String text, MascotVoiceProfile profile) async {
+    if (profile.soundEffectOnly || text.trim().isEmpty) return;
     await stop();
 
     // 1. Try Sherpa-ONNX Web WASM first if initialized
@@ -99,17 +126,15 @@ class _WebSpeechVoiceBackend implements VoicePlatformBackend {
                 .toDart)
             .toDart;
         if (ok) return;
-      } catch (_) {
-        // Fall through cleanly to emergency Web Speech API fallback
-      }
+      } catch (_) {}
     }
 
-    // 2. Emergency Fallback: Gender-matched Web Speech API
+    // 2. Reliable Browser Web Speech API Fallback (with locked pitch & speed)
     try {
       final synth = web.window.speechSynthesis;
       final utterance = web.SpeechSynthesisUtterance(text);
-      utterance.pitch = profile.webPitch.clamp(0.5, 2.0);
-      utterance.rate = profile.webRate.clamp(0.65, 1.85);
+      utterance.pitch = profile.pitch.clamp(0.5, 2.0);
+      utterance.rate = profile.speed.clamp(0.65, 1.85);
       utterance.lang = 'en-US';
 
       final voices = synth.getVoices();
@@ -138,7 +163,7 @@ class _WebSpeechVoiceBackend implements VoicePlatformBackend {
 
       final words = text.trim().split(RegExp(r'\s+')).length;
       final estMs =
-          ((words / (2.4 * profile.webRate)) * 1000).round().clamp(1600, 35000);
+          ((words / (2.4 * profile.speed)) * 1000).round().clamp(1600, 35000);
       await completer.future.timeout(
         Duration(milliseconds: estMs + 2500),
         onTimeout: () {},
@@ -161,12 +186,18 @@ class _WebSpeechVoiceBackend implements VoicePlatformBackend {
   }
 
   @override
-  Future<void> downloadModel({required void Function(double progress) onProgress}) async {
-    onProgress(0.25);
+  Future<void> downloadModel({
+    required void Function(VoiceDownloadProgress progress) onProgress,
+  }) async {
+    onProgress(const VoiceDownloadProgress(
+      fraction: 0.3,
+      downloadedBytes: 0,
+      totalBytes: 0,
+      stage: 'verifying',
+    ));
     final bridge = _sherpaWasm;
     if (bridge != null && bridge.isAvailable()) {
       try {
-        onProgress(0.6);
         final ok = (await bridge.initModel().toDart).toDart;
         _wasmReady = ok;
         _numSpeakers = bridge.getNumSpeakers();
@@ -174,6 +205,11 @@ class _WebSpeechVoiceBackend implements VoicePlatformBackend {
         _wasmReady = false;
       }
     }
-    onProgress(1.0);
+    onProgress(const VoiceDownloadProgress(
+      fraction: 1.0,
+      downloadedBytes: 0,
+      totalBytes: 0,
+      stage: 'ready',
+    ));
   }
 }

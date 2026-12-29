@@ -116,53 +116,140 @@ class SettingsScreen extends StatelessWidget {
                         onChanged: appState.toggleVoice,
                       ),
                       const Divider(),
-                      Row(
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
+                          const Text(
+                            'Sherpa-ONNX Kokoro-82M Voice Engine (int8)',
+                            style: TextStyle(fontWeight: FontWeight.w800),
+                          ),
+                          const SizedBox(height: 6),
+                          Container(
+                            width: double.infinity,
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 8,
+                            ),
+                            decoration: BoxDecoration(
+                              color: appState.voice.lastError != null
+                                  ? const Color(0xFFFEF2F2)
+                                  : (appState.voice.isModelReady
+                                      ? const Color(0xFFF0FDF4)
+                                      : const Color(0xFFF8FAFC)),
+                              borderRadius: BorderRadius.circular(12),
+                              border: Border.all(
+                                color: appState.voice.lastError != null
+                                    ? AppColors.heartRed
+                                    : (appState.voice.isModelReady
+                                        ? AppColors.primaryGreen
+                                        : AppColors.borderSoft),
+                              ),
+                            ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text(
-                                  'Sherpa-ONNX Kokoro-82M Voice Pack (int8)',
-                                  style: TextStyle(fontWeight: FontWeight.w800),
-                                ),
                                 Text(
-                                  kIsWeb
-                                      ? 'Kokoro-82M Web WASM bridge ready (permanently locked per mascot + Web Speech fallback).'
-                                      : (appState.voice.isModelReady
-                                          ? 'Kokoro-82M int8 cached locally — 12/12 voices permanently locked.'
-                                          : 'Downloads Kokoro-82M int8 once and locks the best voice per character.'),
-                                  style: const TextStyle(
-                                    fontSize: 12.5,
-                                    color: AppColors.inkMuted,
+                                  appState.voice.diagnosticSummary,
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w800,
+                                    color: appState.voice.lastError != null
+                                        ? AppColors.heartRed
+                                        : (appState.voice.isModelReady
+                                            ? AppColors.primaryGreenDark
+                                            : AppColors.inkDark),
                                   ),
                                 ),
+                                if (appState.voice.isDownloading &&
+                                    appState.voice.downloadStatusText.isNotEmpty) ...[
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    appState.voice.downloadStatusText,
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.skyBlueDark,
+                                    ),
+                                  ),
+                                ],
+                                if (appState.voice.lastError != null) ...[
+                                  const SizedBox(height: 4),
+                                  Text(
+                                    appState.voice.lastError!,
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.heartRed,
+                                    ),
+                                  ),
+                                ],
                               ],
                             ),
                           ),
-                          const SizedBox(width: 10),
-                          QuestButton(
-                            label: appState.voice.isDownloading
-                                ? '${(appState.voice.downloadProgress * 100).round()}%'
-                                : (appState.voice.isModelReady
-                                    ? 'Auto-Tagged (12/12)'
-                                    : 'Download & Auto-Tag'),
-                            icon: Icons.auto_awesome_rounded,
-                            color: appState.voice.isModelReady
-                                ? AppColors.primaryGreen
-                                : AppColors.skyBlue,
-                            onPressed: (!appState.voice.isDownloading)
-                                ? () => appState.downloadVoiceTutorModel()
-                                : null,
+                          if (appState.voice.isDownloading) ...[
+                            const SizedBox(height: 10),
+                            LinearProgressIndicator(
+                              value: appState.voice.downloadProgress > 0
+                                  ? appState.voice.downloadProgress
+                                  : null,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ],
+                          const SizedBox(height: 10),
+                          Wrap(
+                            spacing: 10,
+                            runSpacing: 8,
+                            children: [
+                              QuestButton(
+                                label: appState.voice.isDownloading
+                                    ? '${(appState.voice.downloadProgress * 100).round()}%'
+                                    : (appState.voice.lastError != null
+                                        ? 'Retry Download'
+                                        : (appState.voice.isModelReady
+                                            ? 'Voice Engine Ready'
+                                            : 'Download Voice Engine')),
+                                icon: appState.voice.lastError != null
+                                    ? Icons.refresh_rounded
+                                    : (appState.voice.isModelReady
+                                        ? Icons.verified_rounded
+                                        : Icons.download_rounded),
+                                color: appState.voice.lastError != null
+                                    ? AppColors.heartRed
+                                    : (appState.voice.isModelReady
+                                        ? AppColors.primaryGreen
+                                        : AppColors.skyBlue),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 14,
+                                  vertical: 10,
+                                ),
+                                onPressed: (!appState.voice.isDownloading)
+                                    ? () => appState.downloadVoiceTutorModel()
+                                    : null,
+                              ),
+                              OutlinedButton.icon(
+                                onPressed: appState.voice.isDownloading
+                                    ? null
+                                    : () async {
+                                        if (!appState.voice.isModelReady) {
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                            const SnackBar(
+                                              content: Text(
+                                                'Tap "Download Voice Engine" first to install the offline Kokoro model.',
+                                              ),
+                                            ),
+                                          );
+                                          return;
+                                        }
+                                        await appState.voice.testAudioOutput();
+                                      },
+                                icon: const Icon(Icons.volume_up_rounded),
+                                label: const Text('Test Audio Output'),
+                              ),
+                            ],
                           ),
                         ],
                       ),
-                      if (appState.voice.isDownloading) ...[
-                        const SizedBox(height: 10),
-                        LinearProgressIndicator(
-                          value: appState.voice.downloadProgress,
-                        ),
-                      ],
                       const SizedBox(height: 14),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -248,7 +335,20 @@ class SettingsScreen extends StatelessWidget {
                               ),
                             ),
                             trailing: TextButton.icon(
-                              onPressed: () => appState.voice.previewMascot(m),
+                              onPressed: () {
+                                if (!vp.soundEffectOnly &&
+                                    !appState.voice.isModelReady) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text(
+                                        'Tap "Download Voice Engine" above to install Kokoro-82M offline audio first.',
+                                      ),
+                                    ),
+                                  );
+                                  return;
+                                }
+                                appState.voice.previewMascot(m);
+                              },
                               icon: Icon(
                                 isActive
                                     ? Icons.graphic_eq_rounded

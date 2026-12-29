@@ -1,6 +1,7 @@
 # Versioned Multi-Platform Build & GitHub Release Pipeline for ASCPi Quest
-# Hosted on Raveena's GitHub (tamangrabina/ascpi-quest) — NOT Utsav's GitHub
-name: Build All Platforms (Windows, Android, iOS)
+# Hosted strictly on Raveena's GitHub (tamangrabina/ascpi-quest) — NOT Utsav's GitHub
+# Targets: Windows x64, Windows ARM64, macOS (.dmg), Linux x64 (.tar.gz), Android (.apk), iOS (.ipa)
+name: Build All Platforms (Windows, macOS, Linux, Android, iOS)
 
 on:
   push:
@@ -11,9 +12,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Release version without leading v (e.g., 1.4.0)'
+        description: 'Release version without leading v (e.g., 1.5.0)'
         required: true
-        default: '1.4.0'
+        default: '1.5.0'
         type: string
 
 permissions:
@@ -47,8 +48,8 @@ jobs:
           echo "tag=v$VER" >> "$GITHUB_OUTPUT"
           echo "Resolved release version: v$VER"
 
-  build_windows:
-    name: Windows x64 Inno Setup Installer (.exe)
+  build_windows_x64:
+    name: Windows x64 Installer (.exe)
     needs: resolve_version
     runs-on: windows-latest
     steps:
@@ -60,25 +61,21 @@ jobs:
       - run: flutter pub get
       - run: flutter build windows --release
 
-      - name: Compile Inno Setup Installer (ascpi-quest-v<VERSION>-windows-setup.exe)
+      - name: Compile Inno Setup Installer (ascpi-quest-v<VERSION>-windows-x64-setup.exe)
         shell: pwsh
         run: |
           $iscc = Get-Command iscc -ErrorAction SilentlyContinue
-          if (-not $iscc) {
-            $isccPath = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
-          } else {
-            $isccPath = $iscc.Source
-          }
-          & $isccPath "/DMyAppVersion=${{ needs.resolve_version.outputs.version }}" "windows\installer.iss"
+          $isccPath = if ($iscc) { $iscc.Source } else { "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" }
+          & $isccPath "/DMyAppVersion=${{ needs.resolve_version.outputs.version }}" "/DMyArch=x64" "windows\installer.iss"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Sign Windows Installer & Executable (Authenticode or Family Trust Cert)
+      - name: Sign Windows x64 Installer
         shell: pwsh
         env:
           WINDOWS_CERT_BASE64: ${{ secrets.WINDOWS_CERT_BASE64 }}
           WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
         run: |
-          $setupExe = "build\windows\installer\ascpi-quest-v${{ needs.resolve_version.outputs.version }}-windows-setup.exe"
+          $setupExe = "build\windows\installer\ascpi-quest-v${{ needs.resolve_version.outputs.version }}-windows-x64-setup.exe"
           if ($env:WINDOWS_CERT_BASE64 -and $env:WINDOWS_CERT_PASSWORD) {
             $certPath = "$env:RUNNER_TEMP\codesign.pfx"
             [IO.File]::WriteAllBytes($certPath, [Convert]::FromBase64String($env:WINDOWS_CERT_BASE64))
@@ -95,11 +92,109 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ascpi-quest-windows-setup
-          path: ascpi-quest-v*-windows-setup.exe
+          name: ascpi-quest-windows-x64
+          path: ascpi-quest-v*-windows-x64-setup.exe
+
+  build_windows_arm64:
+    name: Windows ARM64 Build (.exe / .zip)
+    needs: resolve_version
+    runs-on: windows-11-arm
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build windows --release --target-platform=windows-arm64
+
+      - name: Package Windows ARM64 Installer or Zip Bundle
+        shell: pwsh
+        run: |
+          $ver = "${{ needs.resolve_version.outputs.version }}"
+          $iscc = Get-Command iscc -ErrorAction SilentlyContinue
+          $isccPath = if ($iscc) { $iscc.Source } elseif (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") { "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" } else { $null }
+          if ($isccPath) {
+            & $isccPath "/DMyAppVersion=$ver" "/DMyArch=arm64" "windows\installer.iss"
+            $setupExe = "build\windows\installer\ascpi-quest-v$ver-windows-arm64-setup.exe"
+            if (Test-Path $setupExe) {
+              Copy-Item $setupExe "." -Force
+            }
+          }
+          if (-not (Test-Path "ascpi-quest-v$ver-windows-arm64-setup.exe")) {
+            Compress-Archive -Path "build\windows\arm64\runner\Release\*" -DestinationPath "ascpi-quest-v$ver-windows-arm64.zip" -Force
+          }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ascpi-quest-windows-arm64
+          path: |
+            ascpi-quest-v*-windows-arm64-setup.exe
+            ascpi-quest-v*-windows-arm64.zip
+
+  build_macos:
+    name: macOS Universal App (.dmg)
+    needs: resolve_version
+    runs-on: macos-latest
+    continue-on-error: true
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build macos --release
+      - name: Package ascpi-quest-v<VERSION>-macos.dmg
+        run: |
+          VER="${{ needs.resolve_version.outputs.version }}"
+          APP_PATH="build/macos/Build/Products/Release/ascpi_quest.app"
+          mkdir -p dmg_stage
+          cp -R "$APP_PATH" "dmg_stage/ASCPi Quest.app"
+          ln -s /Applications dmg_stage/Applications
+          hdiutil create -volname "ASCPi Quest v${VER}" \
+            -srcfolder dmg_stage \
+            -ov -format UDZO \
+            "ascpi-quest-v${VER}-macos.dmg"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ascpi-quest-macos
+          path: ascpi-quest-v*-macos.dmg
+
+  build_linux:
+    name: Linux x64 Bundle (.tar.gz)
+    needs: resolve_version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux Desktop & Audio Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang cmake ninja-build pkg-config \
+            libgtk-3-dev liblzma-dev libstdc++-12-dev \
+            libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build linux --release
+      - name: Package ascpi-quest-v<VERSION>-linux-x64.tar.gz
+        run: |
+          VER="${{ needs.resolve_version.outputs.version }}"
+          tar -czf "ascpi-quest-v${VER}-linux-x64.tar.gz" -C build/linux/x64/release/bundle .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ascpi-quest-linux-x64
+          path: ascpi-quest-v*-linux-x64.tar.gz
 
   build_android:
-    name: Android Universal APK (Signed)
+    name: Android Universal APK (Phone & Tablet)
     needs: resolve_version
     runs-on: ubuntu-latest
     steps:
@@ -156,7 +251,7 @@ jobs:
           path: ascpi-quest-v*-android.apk
 
   build_ios:
-    name: iOS Unsigned IPA (AltStore / Sideloadly / Xcode)
+    name: iOS Unsigned IPA (iPhone & iPad)
     needs: resolve_version
     runs-on: macos-latest
     continue-on-error: true
@@ -182,18 +277,18 @@ jobs:
 
   publish_release:
     name: Publish Versioned GitHub Release
-    needs: [resolve_version, build_windows, build_android, build_ios]
-    if: always() && (needs.build_windows.result == 'success' || needs.build_android.result == 'success')
+    needs: [resolve_version, build_windows_x64, build_windows_arm64, build_macos, build_linux, build_android, build_ios]
+    if: always() && (needs.build_windows_x64.result == 'success' || needs.build_android.result == 'success' || needs.build_linux.result == 'success')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
 
-      - name: Collect Versioned Installers & SHA-256 Checksums
+      - name: Collect All Platform Installers & SHA-256 Checksums
         run: |
           mkdir -p release_assets
-          find artifacts -type f \( -name "*.exe" -o -name "*.apk" -o -name "*.ipa" \) -exec cp {} release_assets/ \;
+          find artifacts -type f \( -name "*.exe" -o -name "*.zip" -o -name "*.dmg" -o -name "*.tar.gz" -o -name "*.apk" -o -name "*.ipa" \) -exec cp {} release_assets/ \;
           (cd release_assets && sha256sum * > SHA256SUMS.txt)
           ls -lh release_assets/
 
@@ -207,8 +302,12 @@ jobs:
           body: |
             ### ASCPi Quest ${{ needs.resolve_version.outputs.tag }} — Multi-Platform Installers for Raveena
             - **Web Preview (No Install):** https://tamangrabina.github.io/ascpi-quest/
-            - **Windows x64 Installer:** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-windows-setup.exe` *(per-user Inno Setup installer — installs to `%LOCALAPPDATA%\Programs\ASCPiQuest`, updates silently in place via Settings → App Updates, and preserves all saved progress in `%APPDATA%`!)*
-            - **Android (Phone & Tablet):** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-android.apk` *(tap to install or update directly from Settings → App Updates)*
-            - **iOS (iPhone & iPad):** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-ios-unsigned.ipa` *(install free via **AltStore** or **Sideloadly** with Apple ID)*
-            - **Verification:** `SHA256SUMS.txt` included for every installer.
+            - **Windows x64 Installer:** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-windows-x64-setup.exe` *(per-user Inno Setup installer — upgrades silently in place via Settings → App Updates, preserving `%APPDATA%` progress)*
+            - **Windows ARM64:** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-windows-arm64-setup.exe` (or `.zip`)
+            - **macOS (Apple Silicon & Intel):** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-macos.dmg`
+            - **Linux x64:** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-linux-x64.tar.gz`
+            - **Android (Phone & Tablet):** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-android.apk`
+            - **iOS (iPhone & iPad):** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-ios-unsigned.ipa` *(install free via AltStore or Sideloadly)*
+            - **Offline Voice Engine:** Real Sherpa-ONNX Kokoro-82M `int8` (`kokoro-int8-multi-lang-v1_0`) with verified download, extraction, pitch/speed tuning for all 12 mascots, and audible RIFF WAV playback!
+            - **Verification:** `SHA256SUMS.txt` included for every build.
           files: release_assets/*

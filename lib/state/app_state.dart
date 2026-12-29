@@ -604,10 +604,16 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> downloadVoiceTutorModel() async {
-    await voice.downloadVoiceTutor();
-    // Auto-tag and lock optimal distinct speakerId + speed across all 12 mascots
-    // against runtime numSpeakers so Raveena needs zero manual voice setup!
+  Future<bool> downloadVoiceTutorModel() async {
+    final ok = await voice.downloadVoiceTutor();
+    if (!ok) {
+      _progress = _progress.copyWith(voiceModelDownloaded: false);
+      await _persist();
+      notifyListeners();
+      return false;
+    }
+    // Permanently lock verified Kokoro v1.0 speakerId + speed across all 12 mascots
+    // against runtime numSpeakers so Raveena needs zero manual setup!
     final autoTagged = <String, MascotVoiceOverride>{
       for (final m in MascotId.values)
         m.folderName: MascotVoiceOverride(
@@ -625,6 +631,7 @@ class AppState extends ChangeNotifier {
     );
     await _persist();
     notifyListeners();
+    return true;
   }
 
   Future<void> updateMascotVoiceOverride(

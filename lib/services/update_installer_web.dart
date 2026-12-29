@@ -1,8 +1,13 @@
 import 'dart:js_interop';
 import 'package:web/web.dart' as web;
 
+String detectPlatformArchLabel() => 'Web Preview';
+
 Future<String> applyPlatformUpdate({
-  required String? windowsSetupUrl,
+  required String? windowsX64SetupUrl,
+  required String? windowsArm64Url,
+  required String? macosDmgUrl,
+  required String? linuxTarUrl,
   required String? androidApkUrl,
   required String releasePageUrl,
   required String latestTag,
@@ -10,7 +15,6 @@ Future<String> applyPlatformUpdate({
 }) async {
   onProgress(0.4);
   try {
-    // Clear cached Flutter service worker so the latest build loads cleanly
     final sw = web.window.navigator.serviceWorker;
     final regs = (await sw.getRegistrations().toDart).toDart;
     for (final reg in regs) {

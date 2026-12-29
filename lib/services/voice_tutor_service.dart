@@ -14,16 +14,21 @@ class VoiceTutorService extends ChangeNotifier {
   bool voiceEnabled = true;
   bool isDownloading = false;
   double downloadProgress = 0.0;
+  String downloadStatusText = '';
   bool isSpeaking = false;
   MascotId? activeSpeaker;
-  bool _cachedReady = false;
   Map<String, MascotVoiceOverride> _overrides = const {};
 
   String get engineLabel => _backend.engineLabel;
   String get modelName => _backend.modelName;
   bool get supportsModelDownload => _backend.supportsModelDownload;
-  bool get isModelReady => kIsWeb || _cachedReady || _backend.isModelReady;
+  bool get isModelReady => kIsWeb || _backend.isModelReady;
   int get numSpeakers => _backend.numSpeakers;
+  int get sampleRate => _backend.sampleRate;
+  String get engineStatusLabel => _backend.engineStatusLabel;
+  String get verificationStatus => _backend.verificationStatus;
+  String? get lastError => _backend.lastError;
+  String get diagnosticSummary => _backend.diagnosticSummary;
 
   void attachSoundService(SoundService sound) {
     _soundService = sound;
@@ -33,8 +38,14 @@ class VoiceTutorService extends ChangeNotifier {
     required bool downloaded,
     required Map<String, MascotVoiceOverride> overrides,
   }) {
-    _cachedReady = downloaded;
     _overrides = Map.unmodifiable(overrides);
+    // Verify real files on disk instead of blindly trusting a boolean flag!
+    checkInstalledModel();
+  }
+
+  Future<void> checkInstalledModel() async {
+    await _backend.checkInstalledModel();
+    notifyListeners();
   }
 
   MascotVoiceProfile profileFor(MascotId mascotId) {
@@ -45,19 +56,25 @@ class VoiceTutorService extends ChangeNotifier {
     return profileFor(mascotId).resolveSpeakerId(numSpeakers);
   }
 
-  Future<void> downloadVoiceTutor() async {
-    if (isDownloading) return;
+  Future<bool> downloadVoiceTutor() async {
+    if (isDownloading) return false;
     isDownloading = true;
     downloadProgress = 0.0;
+    downloadStatusText = 'Connecting to k2-fsa/sherpa-onnx Releases...';
     notifyListeners();
     try {
       await _backend.downloadModel(
         onProgress: (p) {
-          downloadProgress = p;
+          downloadProgress = p.fraction;
+          downloadStatusText = p.formattedProgress;
           notifyListeners();
         },
       );
-      _cachedReady = true;
+      downloadStatusText = _backend.diagnosticSummary;
+      return _backend.isModelReady;
+    } catch (_) {
+      downloadStatusText = _backend.lastError ?? 'Download failed.';
+      return false;
     } finally {
       isDownloading = false;
       notifyListeners();
@@ -65,7 +82,7 @@ class VoiceTutorService extends ChangeNotifier {
   }
 
   /// Speaks [text] with [mascotId]'s permanently locked Kokoro-82M voice profile.
-  /// For Kale (soundEffectOnly), plays authentic `kale_bark.wav` SFX ONLY without talking.
+  /// For Kale (`soundEffectOnly`), plays authentic `kale_bark.wav` SFX ONLY without talking.
   /// For Gopi, plays `gopi_squawk.wav` followed by a brief reminder.
   Future<void> speak(
     MascotId mascotId,
@@ -90,6 +107,8 @@ class VoiceTutorService extends ChangeNotifier {
     // Kale plays authentic barking SFX only (no talking narrator!)
     if (profile.soundEffectOnly || text.trim().isEmpty) return;
 
+    if (!isModelReady) return;
+
     isSpeaking = true;
     activeSpeaker = mascotId;
     notifyListeners();
@@ -108,6 +127,16 @@ class VoiceTutorService extends ChangeNotifier {
   Future<void> previewMascot(MascotId mascotId) {
     final profile = profileFor(mascotId);
     return speak(mascotId, profile.sampleLine);
+  }
+
+  Future<void> testAudioOutput() async {
+    await _soundService?.play(SfxType.powerSparkle);
+    if (isModelReady) {
+      await speak(
+        MascotId.utsav,
+        'Audio check complete! You are ready to crush your ASCPi study session, Raveena.',
+      );
+    }
   }
 
   Future<void> stop() async {

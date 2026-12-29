@@ -1,14 +1,16 @@
 import 'package:ascpi_quest/models/mascot.dart';
 
-/// Permanently locked, natural Sherpa-ONNX Kokoro-82M (`int8`) voice profile per mascot,
-/// with automatic multi-speaker Piper fallback & gender-matched Web Speech fallback.
+/// Permanently locked, natural Sherpa-ONNX Kokoro-82M (`kokoro-int8-multi-lang-v1_0`)
+/// voice profile per mascot with exact `voices.bin` speaker ID, speaking speed,
+/// subtle pitch/tone tuning, and gender-matched Web Speech fallback.
 class MascotVoiceProfile {
   final MascotId mascotId;
-  final String kokoroVoiceName; // Permanent Kokoro-82M speaker name (e.g., am_adam, af_heart)
-  final String fallbackVoiceName; // Alternate Kokoro / Piper speaker label
-  final int speakerId; // Mapped integer speaker ID inside Kokoro-82M speaker table
+  final String kokoroVoiceName; // Official Kokoro v1.0 voice name (e.g., am_adam, af_heart)
+  final String fallbackVoiceName; // Alternate Kokoro voice label
+  final int speakerId; // Exact integer speaker ID inside kokoro-int8-multi-lang-v1_0 voices.bin
   final double lengthScale; // Inverse speed (1.0 / speed)
   final double speed; // Playback speed (0.75 - 1.75)
+  final double pitch; // Subtle pitch/tone multiplier (0.80 - 1.20)
   final double noiseScale; // Natural intonation variance
   final String preferredGender; // 'male', 'female', or 'none'
   final double webPitch;
@@ -26,6 +28,7 @@ class MascotVoiceProfile {
     required this.speakerId,
     required this.lengthScale,
     required this.speed,
+    required this.pitch,
     required this.noiseScale,
     required this.preferredGender,
     required this.webPitch,
@@ -45,14 +48,16 @@ class MascotVoiceProfile {
 
   String get lockedVoiceSummary => soundEffectOnly
       ? 'Bark SFX Only (kale_bark.wav)'
-      : 'Kokoro $kokoroVoiceName · ${speed.toStringAsFixed(2)}x';
+      : 'Kokoro $kokoroVoiceName · ${speed.toStringAsFixed(2)}x · pitch ${pitch.toStringAsFixed(2)}';
 
   MascotVoiceProfile copyWith({
     int? speakerId,
     double? speed,
+    double? pitch,
     double? noiseScale,
   }) {
-    final nextSpeed = (speed ?? this.speed).clamp(0.7, 1.75);
+    final nextSpeed = (speed ?? this.speed).clamp(0.70, 1.75);
+    final nextPitch = (pitch ?? this.pitch).clamp(0.75, 1.25);
     return MascotVoiceProfile(
       mascotId: mascotId,
       kokoroVoiceName: kokoroVoiceName,
@@ -60,9 +65,10 @@ class MascotVoiceProfile {
       speakerId: speakerId ?? this.speakerId,
       lengthScale: double.parse((1.0 / nextSpeed).toStringAsFixed(3)),
       speed: nextSpeed,
+      pitch: nextPitch,
       noiseScale: noiseScale ?? this.noiseScale,
       preferredGender: preferredGender,
-      webPitch: webPitch,
+      webPitch: nextPitch,
       webRate: nextSpeed,
       personalityTag: personalityTag,
       sampleLine: sampleLine,
@@ -91,8 +97,11 @@ class MascotVoiceOverride {
       );
 }
 
-/// Permanently locked Kokoro-82M (`int8`) voice mapping for all 12 characters.
-/// Every sample line is strictly natural, short, in-character family dialogue.
+/// Permanently locked Kokoro-82M (`kokoro-int8-multi-lang-v1_0`, 53 speakers) voice table.
+/// Speaker IDs match the official `k2-fsa/sherpa-onnx` `voices.bin` indices:
+/// 1=af_aoede, 3=af_heart, 6=af_nicole, 7=af_nova, 9=af_sarah, 10=af_sky,
+/// 11=am_adam, 17=am_onyx, 18=am_puck, 21=bf_emma, 27=bm_lewis.
+/// Every sample line is natural, short, in-character family dialogue (zero meta narration).
 const Map<MascotId, MascotVoiceProfile> kMascotVoiceProfiles = {
   MascotId.utsav: MascotVoiceProfile(
     mascotId: MascotId.utsav,
@@ -101,24 +110,26 @@ const Map<MascotId, MascotVoiceProfile> kMascotVoiceProfiles = {
     speakerId: 11,
     lengthScale: 1.000,
     speed: 1.00,
+    pitch: 1.00,
     noiseScale: 0.62,
     preferredGender: 'male',
-    webPitch: 0.96,
+    webPitch: 1.00,
     webRate: 1.00,
-    personalityTag: 'Warm, natural male voice',
+    personalityTag: 'Natural warm male voice',
     sampleLine: "You nailed that, Raveena! So proud of you—keep going!",
   ),
   MascotId.ram: MascotVoiceProfile(
     mascotId: MascotId.ram,
     kokoroVoiceName: 'am_onyx',
     fallbackVoiceName: 'bm_george',
-    speakerId: 16,
-    lengthScale: 1.064,
-    speed: 0.94,
+    speakerId: 17,
+    lengthScale: 1.075,
+    speed: 0.93,
+    pitch: 0.94,
     noiseScale: 0.50,
     preferredGender: 'male',
-    webPitch: 0.80,
-    webRate: 0.94,
+    webPitch: 0.94,
+    webRate: 0.93,
     personalityTag: 'Calm, steady, deeper male voice',
     sampleLine: 'Steady pace, Raveena. Look closely at the key lab clue.',
   ),
@@ -126,14 +137,15 @@ const Map<MascotId, MascotVoiceProfile> kMascotVoiceProfiles = {
     mascotId: MascotId.shantiMaya,
     kokoroVoiceName: 'af_heart',
     fallbackVoiceName: 'af_bella',
-    speakerId: 0,
+    speakerId: 3,
     lengthScale: 1.053,
     speed: 0.95,
+    pitch: 0.98,
     noiseScale: 0.54,
     preferredGender: 'female',
-    webPitch: 1.04,
+    webPitch: 0.98,
     webRate: 0.95,
-    personalityTag: 'Warm, gentle, reassuring female voice',
+    personalityTag: 'Gentle, warm, reassuring female voice',
     sampleLine: 'Take a breath—try that one again. I knew you had it!',
   ),
   MascotId.sabina: MascotVoiceProfile(
@@ -143,9 +155,10 @@ const Map<MascotId, MascotVoiceProfile> kMascotVoiceProfiles = {
     speakerId: 9,
     lengthScale: 0.952,
     speed: 1.05,
+    pitch: 1.04,
     noiseScale: 0.66,
     preferredGender: 'female',
-    webPitch: 1.16,
+    webPitch: 1.04,
     webRate: 1.05,
     personalityTag: 'Bright, natural young female voice',
     sampleLine: "Three in a row! Let's go, Raveena!",
@@ -157,9 +170,10 @@ const Map<MascotId, MascotVoiceProfile> kMascotVoiceProfiles = {
     speakerId: 6,
     lengthScale: 0.971,
     speed: 1.03,
+    pitch: 1.02,
     noiseScale: 0.64,
     preferredGender: 'female',
-    webPitch: 1.22,
+    webPitch: 1.02,
     webRate: 1.03,
     personalityTag: 'Cheerful, warm young female voice',
     sampleLine: "Five in a row! You're crushing this!",
@@ -169,12 +183,13 @@ const Map<MascotId, MascotVoiceProfile> kMascotVoiceProfiles = {
     kokoroVoiceName: 'af_sky',
     fallbackVoiceName: 'af_river',
     speakerId: 10,
-    lengthScale: 0.935,
-    speed: 1.07,
+    lengthScale: 0.926,
+    speed: 1.08,
+    pitch: 1.06,
     noiseScale: 0.70,
     preferredGender: 'female',
-    webPitch: 1.14,
-    webRate: 1.07,
+    webPitch: 1.06,
+    webRate: 1.08,
     personalityTag: 'Lively, expressive young female voice',
     sampleLine: "Unstoppable! You've got ASCPi locked down!",
   ),
@@ -182,9 +197,10 @@ const Map<MascotId, MascotVoiceProfile> kMascotVoiceProfiles = {
     mascotId: MascotId.kale,
     kokoroVoiceName: 'kale_bark.wav',
     fallbackVoiceName: 'sfx_bark',
-    speakerId: 27,
+    speakerId: 28,
     lengthScale: 1.000,
     speed: 1.00,
+    pitch: 1.00,
     noiseScale: 0.60,
     preferredGender: 'none',
     webPitch: 1.00,
@@ -201,9 +217,10 @@ const Map<MascotId, MascotVoiceProfile> kMascotVoiceProfiles = {
     speakerId: 7,
     lengthScale: 0.893,
     speed: 1.12,
+    pitch: 1.10,
     noiseScale: 0.72,
     preferredGender: 'female',
-    webPitch: 1.38,
+    webPitch: 1.10,
     webRate: 1.12,
     personalityTag: 'Parrot squawk SFX + crisp short reminder',
     sampleLine: 'Blood Banking is due for a quick review!',
@@ -216,53 +233,57 @@ const Map<MascotId, MascotVoiceProfile> kMascotVoiceProfiles = {
     speakerId: 21,
     lengthScale: 1.020,
     speed: 0.98,
+    pitch: 1.01,
     noiseScale: 0.58,
     preferredGender: 'female',
-    webPitch: 1.18,
+    webPitch: 1.01,
     webRate: 0.98,
-    personalityTag: 'Clear, poised female voice',
+    personalityTag: 'Poised, clear female voice',
     sampleLine: 'New mastery crown unlocked—well earned!',
   ),
   MascotId.microWeb: MascotVoiceProfile(
     mascotId: MascotId.microWeb,
     kokoroVoiceName: 'am_puck',
     fallbackVoiceName: 'am_fenrir',
-    speakerId: 17,
+    speakerId: 18,
     lengthScale: 0.926,
     speed: 1.08,
+    pitch: 1.05,
     noiseScale: 0.68,
     preferredGender: 'male',
-    webPitch: 1.06,
+    webPitch: 1.05,
     webRate: 1.08,
-    personalityTag: 'Crisp, energetic young male voice',
+    personalityTag: 'Crisp, energetic young voice',
     sampleLine: 'Key diagnostic clues are highlighted!',
   ),
   MascotId.pocketBot: MascotVoiceProfile(
     mascotId: MascotId.pocketBot,
     kokoroVoiceName: 'af_aoede',
     fallbackVoiceName: 'af_alloy',
-    speakerId: 2,
-    lengthScale: 0.962,
-    speed: 1.04,
+    speakerId: 1,
+    lengthScale: 0.952,
+    speed: 1.05,
+    pitch: 1.08,
     noiseScale: 0.62,
     preferredGender: 'female',
-    webPitch: 1.26,
-    webRate: 1.04,
-    personalityTag: 'Clear, bright helper voice',
+    webPitch: 1.08,
+    webRate: 1.05,
+    personalityTag: 'Bright, playful helper voice',
     sampleLine: 'Two distractors cleared—down to two choices!',
   ),
   MascotId.lordAmnesia: MascotVoiceProfile(
     mascotId: MascotId.lordAmnesia,
     kokoroVoiceName: 'bm_lewis',
     fallbackVoiceName: 'am_onyx',
-    speakerId: 26,
-    lengthScale: 1.163,
-    speed: 0.86,
+    speakerId: 27,
+    lengthScale: 1.176,
+    speed: 0.85,
+    pitch: 0.84,
     noiseScale: 0.54,
     preferredGender: 'male',
-    webPitch: 0.64,
-    webRate: 0.86,
-    personalityTag: 'Deep, dramatic slow villain voice',
+    webPitch: 0.84,
+    webRate: 0.85,
+    personalityTag: 'Deep, slow dramatic villain voice',
     sampleLine: 'Your Chemistry is fading... prove you still remember it!',
   ),
 };
