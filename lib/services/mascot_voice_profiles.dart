@@ -285,12 +285,12 @@ const Map<MascotId, MascotVoiceProfile> kMascotVoiceProfiles = {
   ),
 };
 
+/// Returns the permanently locked `kokoro-en-v0_19` profile for [id].
+/// Speaker IDs & pitch are permanently locked so upgrades from older models
+/// never carry stale speaker IDs forward.
 MascotVoiceProfile effectiveVoiceProfile(
   MascotId id,
   Map<String, MascotVoiceOverride> overrides,
 ) {
-  final base = kMascotVoiceProfiles[id]!;
-  final ov = overrides[id.folderName];
-  if (ov == null) return base;
-  return base.copyWith(speakerId: ov.speakerId, speed: ov.speed);
+  return kMascotVoiceProfiles[id]!;
 }

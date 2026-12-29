@@ -612,22 +612,15 @@ class AppState extends ChangeNotifier {
       notifyListeners();
       return false;
     }
-    // Permanently lock verified Kokoro v1.0 speakerId + speed across all 12 mascots
-    // against runtime numSpeakers so Raveena needs zero manual setup!
-    final autoTagged = <String, MascotVoiceOverride>{
-      for (final m in MascotId.values)
-        m.folderName: MascotVoiceOverride(
-          speakerId: kMascotVoiceProfiles[m]!.resolveSpeakerId(voice.numSpeakers),
-          speed: kMascotVoiceProfiles[m]!.speed,
-        ),
-    };
+    // Clear any stale speaker overrides from older versions so every character
+    // stays permanently locked to its exact verified kokoro-en-v0_19 profile.
     _progress = _progress.copyWith(
       voiceModelDownloaded: true,
-      voiceOverrides: autoTagged,
+      voiceOverrides: const {},
     );
     voice.hydrateState(
       downloaded: true,
-      overrides: autoTagged,
+      overrides: const {},
     );
     await _persist();
     notifyListeners();
