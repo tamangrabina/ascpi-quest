@@ -23,6 +23,7 @@ class VoiceTutorService extends ChangeNotifier {
   String get modelName => _backend.modelName;
   bool get supportsModelDownload => _backend.supportsModelDownload;
   bool get isModelReady => kIsWeb || _backend.isModelReady;
+  bool get isWarmedUp => kIsWeb || _backend.isWarmedUp;
   int get numSpeakers => _backend.numSpeakers;
   int get sampleRate => _backend.sampleRate;
   int get verifiedFileCount => _backend.verifiedFileCount;
@@ -128,6 +129,23 @@ class VoiceTutorService extends ChangeNotifier {
       activeSpeaker = null;
       notifyListeners();
     }
+  }
+
+  void prefetchNextSentences(
+    MascotId mascotId,
+    List<String> nextSentences, {
+    double? speedOverride,
+  }) {
+    if (!voiceEnabled || !isModelReady || nextSentences.isEmpty) return;
+    var profile = profileFor(mascotId);
+    if (speedOverride != null) {
+      profile = profile.copyWith(speed: speedOverride);
+    }
+    _backend.prefetchSentences(nextSentences, profile);
+  }
+
+  void setOnBecomingNoisy(void Function()? callback) {
+    _backend.setOnBecomingNoisy(callback);
   }
 
   Future<void> speakAsMascot(MascotId mascotId, String text) =>

@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:collection';
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
@@ -74,17 +75,17 @@ void _writePcm16WavFile({
   File(filePath).writeAsBytesSync(buffer.buffer.asUint8List(), flush: true);
 }
 
-/// Pure-Dart streaming `.tar.bz2` extraction inside a background `Isolate.run`
-/// (works on Android, iOS, Windows, macOS, and Linux with zero external CLI tools).
+/// Pure-Dart streaming `.tar.bz2` extraction inside a background `Isolate.run`.
 Future<void> _extractTarBz2InIsolate(Map<String, String> args) async {
   final archivePath = args['archivePath']!;
   final outDir = args['outDir']!;
   await extractFileToDisk(archivePath, outDir);
 }
 
-/// Dedicated long-lived background worker `Isolate` (`SendPort`/`ReceivePort`) that calls
-/// `sherpa_onnx.initBindings()` once and keeps `OfflineTts` warm in memory so mobile & desktop
-/// UI stays at a steady 60fps with zero jank.
+/// Dedicated long-lived background worker `Isolate` (`SendPort`/`ReceivePort`):
+/// - Calls `sherpa_onnx.initBindings()` once and keeps `OfflineTts` warm in memory
+/// - Runs a silent 1-word warm-up (`"Hi"`) immediately after loading to pre-allocate
+///   the ONNX runtime graph so the first real spoken clip has ZERO startup lag!
 void _ttsWorkerIsolateMain(SendPort mainSendPort) {
   final workerReceive = ReceivePort();
   mainSendPort.send(workerReceive.sendPort);
@@ -120,15 +121,22 @@ void _ttsWorkerIsolateMain(SendPort mainSendPort) {
           debug: false,
           provider: 'cpu',
         );
-        final cfg = sherpa_onnx.OfflineTtsConfig(
-          model: modelCfg,
-        );
+        final cfg = sherpa_onnx.OfflineTtsConfig(model: modelCfg);
 
         tts = sherpa_onnx.OfflineTts(cfg);
+
+        // Silent 1-word warm-up synthesis to pre-allocate ONNX graph & threadpool
+        bool warmed = false;
+        try {
+          final warmAudio = tts!.generate(text: 'Hi', sid: 0, speed: 1.0);
+          warmed = warmAudio.samples.isNotEmpty;
+        } catch (_) {}
+
         replyPort.send(<String, Object?>{
           'ok': true,
           'sampleRate': tts!.sampleRate,
           'numSpeakers': tts!.numSpeakers,
+          'warmedUp': warmed,
         });
       } catch (e) {
         replyPort.send(<String, Object?>{
@@ -152,11 +160,14 @@ void _ttsWorkerIsolateMain(SendPort mainSendPort) {
         final sid = raw['sid'] as int;
         final speed = (raw['speed'] as double).clamp(0.70, 1.75);
         final pitch = (raw['pitch'] as double).clamp(0.75, 1.25);
+        final applyHeaderPitch = raw['applyHeaderPitch'] as bool? ?? false;
         final outWavPath = raw['outWavPath'] as String;
 
-        // Compensate generation speed by pitch so speaking cadence matches profile.speed
-        // while the RIFF WAV sample rate shifts pitch cleanly with zero artifacts.
-        final genSpeed = (speed / pitch).clamp(0.65, 1.70);
+        // On mobile/macOS, `just_audio` applies `setPitch` directly so we synthesize at exact `speed`.
+        // On Windows/Linux (`audioplayers`), we bake pitch into the WAV sample rate & compensate genSpeed.
+        final genSpeed = applyHeaderPitch
+            ? (speed / pitch).clamp(0.65, 1.70)
+            : speed;
         final audio = tts!.generate(text: text, sid: sid, speed: genSpeed);
         if (audio.samples.isEmpty || audio.sampleRate <= 0) {
           replyPort.send(<String, Object?>{
@@ -166,12 +177,13 @@ void _ttsWorkerIsolateMain(SendPort mainSendPort) {
           return;
         }
 
-        final effectiveRate =
-            (audio.sampleRate * pitch).round().clamp(8000, 48000);
+        final wavRate = applyHeaderPitch
+            ? (audio.sampleRate * pitch).round().clamp(8000, 48000)
+            : audio.sampleRate;
         _writePcm16WavFile(
           filePath: outWavPath,
           samples: audio.samples,
-          sampleRate: effectiveRate,
+          sampleRate: wavRate,
         );
 
         replyPort.send(<String, Object?>{
@@ -200,16 +212,20 @@ void _ttsWorkerIsolateMain(SendPort mainSendPort) {
   });
 }
 
-/// Real Sherpa-ONNX Kokoro-82M (`kokoro-en-v0_19`) multi-speaker offline TTS engine
-/// for Android, iOS, Windows (x64 & ARM64), macOS, and Linux.
-/// Uses `just_audio` + `audio_session` (`.playback` for iOS Silent-switch override & Android focus)
-/// on mobile/macOS, and `audioplayers` on Windows/Linux for 100% native OS audio output.
+/// Zero-delay Sherpa-ONNX Kokoro-82M (`kokoro-en-v0_19`) offline TTS engine:
+/// - Eager warm-up on app startup inside a persistent background Isolate (+ silent "Hi" pre-alloc)
+/// - 2-sentence lookahead WAV ring buffer for gapless continuous playback
+/// - Native `just_audio` (`setPitch`/`setSpeed`) + `audio_session` (`.playback` + `becomingNoisy`)
+///   on Android/iOS/macOS, and `audioplayers` on Windows/Linux.
 class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
   static const String defaultModelId = 'kokoro-en-v0_19';
   static const String modelArchiveUrl =
       'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-en-v0_19.tar.bz2';
 
+  static const int _ringBufferCapacity = 6;
+
   bool _engineReady = false;
+  bool _warmedUp = false;
   int _numSpeakers = 11;
   int _sampleRate = 24000;
   int _verifiedFileCount = 0;
@@ -218,23 +234,28 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
   String? _lastError;
   bool _cancelled = false;
   bool _audioSessionConfigured = false;
-  int _wavCounter = 0;
+  int _wavSlot = 0;
 
   Isolate? _workerIsolate;
   SendPort? _workerSendPort;
+  Future<void> _workerQueue = Future<void>.value();
 
-  // Mobile & macOS player (`just_audio` + `audio_session`)
+  // Lookahead ring buffer: maps synthesis key -> Future<String?> wavPath
+  final LinkedHashMap<String, Future<String?>> _lookaheadCache =
+      LinkedHashMap<String, Future<String?>>();
+
   ja.AudioPlayer? _justAudioPlayer;
-  // Windows & Linux desktop player (`audioplayers`)
   ap.AudioPlayer? _desktopAudioPlayer;
   Completer<void>? _playbackCompleter;
+  StreamSubscription<void>? _noisySub;
+  void Function()? _onBecomingNoisy;
 
   bool get _useJustAudio =>
       Platform.isAndroid || Platform.isIOS || Platform.isMacOS;
 
   @override
   String get engineLabel => _engineReady
-      ? 'Sherpa-ONNX Kokoro ($defaultModelId · Offline)'
+      ? 'Sherpa-ONNX Kokoro ($defaultModelId · Warm Ready)'
       : 'Sherpa-ONNX Kokoro ($_engineStatus)';
 
   @override
@@ -245,6 +266,9 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
 
   @override
   bool get isModelReady => _engineReady;
+
+  @override
+  bool get isWarmedUp => _warmedUp;
 
   @override
   int get numSpeakers => _numSpeakers;
@@ -268,6 +292,11 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
   String get diagnosticSummary =>
       'Status: $_engineStatus | Model: $defaultModelId | Verified: $_verifiedFileCount/4 files | Sample Rate: $_sampleRate Hz | Speakers: $_numSpeakers';
 
+  @override
+  void setOnBecomingNoisy(void Function()? callback) {
+    _onBecomingNoisy = callback;
+  }
+
   Future<Directory> _getModelRootDir() async {
     final base = await getApplicationSupportDirectory();
     final dir = Directory(
@@ -279,11 +308,6 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
     return dir;
   }
 
-  /// Explicitly verifies all 4 required components exist and are non-empty on disk:
-  /// 1. `model.onnx`
-  /// 2. `voices.bin`
-  /// 3. `tokens.txt`
-  /// 4. `espeak-ng-data/` directory (non-empty)
   Future<({ _VerifiedModelPaths? paths, int count, String? missingReason })>
       _verifyExtractedFiles(Directory root) async {
     if (!await root.exists()) {
@@ -294,7 +318,6 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
       );
     }
 
-    // Archive extracts into root/ directly OR root/kokoro-en-v0_19/
     final candidates = <Directory>[root];
     await for (final entity in root.list(followLinks: false)) {
       if (entity is Directory && !entity.path.endsWith('espeak-ng-data')) {
@@ -384,10 +407,15 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
           flags: AndroidAudioFlags.none,
           usage: AndroidAudioUsage.media,
         ),
-        androidAudioFocusGainType: AndroidAudioFocusGainType.gainTransientMayDuck,
+        androidAudioFocusGainType: AndroidAudioFocusGainType.gain,
         androidWillPauseWhenDucked: false,
       ));
       await session.setActive(true);
+      await _noisySub?.cancel();
+      _noisySub = session.becomingNoisyEventStream.listen((_) {
+        stop();
+        _onBecomingNoisy?.call();
+      });
       _audioSessionConfigured = true;
     } catch (_) {}
   }
@@ -402,18 +430,28 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
     return _workerSendPort!;
   }
 
+  /// Serializes commands to the persistent TTS worker Isolate so lookahead synthesis
+  /// and foreground requests never contend.
   Future<Map<String, Object?>> _sendWorkerCommand(
     Map<String, Object?> payload,
-  ) async {
-    final sendPort = await _ensureWorkerIsolate();
-    final replyPort = ReceivePort();
-    sendPort.send(<String, Object?>{
-      ...payload,
-      'replyPort': replyPort.sendPort,
+  ) {
+    final completer = Completer<Map<String, Object?>>();
+    _workerQueue = _workerQueue.then((_) async {
+      try {
+        final sendPort = await _ensureWorkerIsolate();
+        final replyPort = ReceivePort();
+        sendPort.send(<String, Object?>{
+          ...payload,
+          'replyPort': replyPort.sendPort,
+        });
+        final resp = await replyPort.first as Map<String, Object?>;
+        replyPort.close();
+        completer.complete(resp);
+      } catch (e) {
+        completer.complete(<String, Object?>{'ok': false, 'error': e.toString()});
+      }
     });
-    final resp = await replyPort.first as Map<String, Object?>;
-    replyPort.close();
-    return resp;
+    return completer.future;
   }
 
   Future<bool> _initNativeEngine(_VerifiedModelPaths paths) async {
@@ -427,6 +465,7 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
     if (resp['ok'] == true) {
       _sampleRate = (resp['sampleRate'] as int? ?? 24000).clamp(8000, 48000);
       _numSpeakers = (resp['numSpeakers'] as int? ?? 11).clamp(1, 1000);
+      _warmedUp = resp['warmedUp'] == true;
       _verifiedFileCount = 4;
       _engineReady = true;
       _engineStatus = 'Ready';
@@ -435,6 +474,7 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
       return true;
     }
     _engineReady = false;
+    _warmedUp = false;
     _engineStatus = 'Init Failed';
     _lastError = 'Sherpa-ONNX initialization failed: ${resp['error']}';
     return false;
@@ -442,6 +482,7 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
 
   @override
   Future<void> checkInstalledModel() async {
+    if (_engineReady && _warmedUp) return;
     try {
       final root = await _getModelRootDir();
       final check = await _verifyExtractedFiles(root);
@@ -452,7 +493,7 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
         _engineStatus = 'Not Downloaded';
         return;
       }
-      _engineStatus = 'Initializing...';
+      _engineStatus = 'Warming Up...';
       await _initNativeEngine(check.paths!);
     } catch (e) {
       _engineReady = false;
@@ -464,6 +505,7 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
   @override
   Future<void> deleteInstalledModel() async {
     await stop();
+    _lookaheadCache.clear();
     if (_workerSendPort != null) {
       try {
         await _sendWorkerCommand(<String, Object?>{'cmd': 'dispose'})
@@ -482,6 +524,7 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
     } catch (_) {}
 
     _engineReady = false;
+    _warmedUp = false;
     _verifiedFileCount = 0;
     _verificationStatus = '0/4 files';
     _engineStatus = 'Not Downloaded';
@@ -494,7 +537,9 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
   }) async {
     _lastError = null;
     _engineReady = false;
+    _warmedUp = false;
     _verifiedFileCount = 0;
+    _lookaheadCache.clear();
     _engineStatus = 'Downloading';
     _verificationStatus = '0/4 files';
 
@@ -553,7 +598,6 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
         );
       }
 
-      // Clean target directory before extracting fresh files
       if (await modelRoot.exists()) {
         await modelRoot.delete(recursive: true);
       }
@@ -567,8 +611,6 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
         stage: 'extracting',
       ));
 
-      // Pure-Dart streaming extraction inside background Isolate — works identically
-      // on Android, iOS, Windows, macOS, and Linux with zero external CLI tools!
       await Isolate.run<void>(
         () => _extractTarBz2InIsolate({
           'archivePath': tempArchive.path,
@@ -576,7 +618,6 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
         }),
       );
 
-      // Reclaim archive disk space immediately after extraction
       try {
         if (await tempArchive.exists()) {
           await tempArchive.delete();
@@ -623,6 +664,67 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
     }
   }
 
+  String _cacheKey(String text, int sid, double speed, double pitch) =>
+      '$sid|${speed.toStringAsFixed(2)}|${pitch.toStringAsFixed(2)}|${text.trim()}';
+
+  Future<String?> _synthesizeOrGetCached(
+    String text,
+    MascotVoiceProfile profile,
+  ) {
+    final trimmed = text.trim();
+    final safeSid = profile.resolveSpeakerId(_numSpeakers);
+    final key = _cacheKey(trimmed, safeSid, profile.speed, profile.pitch);
+
+    final existing = _lookaheadCache[key];
+    if (existing != null) return existing;
+
+    final future = () async {
+      final tempDir = await getTemporaryDirectory();
+      final slot = _wavSlot;
+      _wavSlot = (_wavSlot + 1) % _ringBufferCapacity;
+      final wavPath =
+          '${tempDir.path}${Platform.pathSeparator}ascpi_ring_$slot.wav';
+
+      final resp = await _sendWorkerCommand(<String, Object?>{
+        'cmd': 'synthesize',
+        'text': trimmed,
+        'sid': safeSid,
+        'speed': profile.speed,
+        'pitch': profile.pitch,
+        'applyHeaderPitch': !_useJustAudio,
+        'outWavPath': wavPath,
+      });
+
+      if (resp['ok'] != true) {
+        _lastError = 'TTS synthesis error: ${resp['error']}';
+        return null;
+      }
+      final file = File(wavPath);
+      if (!await file.exists() || await file.length() <= 44) {
+        return null;
+      }
+      return wavPath;
+    }();
+
+    _lookaheadCache[key] = future;
+    while (_lookaheadCache.length > _ringBufferCapacity) {
+      _lookaheadCache.remove(_lookaheadCache.keys.first);
+    }
+    return future;
+  }
+
+  /// Pre-synthesizes the next 2 sentences into the temp WAV ring buffer while
+  /// the current sentence is playing for gapless continuous narration.
+  @override
+  void prefetchSentences(List<String> texts, MascotVoiceProfile profile) {
+    if (!_engineReady || profile.soundEffectOnly) return;
+    for (final raw in texts.take(2)) {
+      final t = raw.trim();
+      if (t.isEmpty) continue;
+      unawaited(_synthesizeOrGetCached(t, profile));
+    }
+  }
+
   @override
   Future<void> speak(String text, MascotVoiceProfile profile) async {
     if (profile.soundEffectOnly || text.trim().isEmpty) return;
@@ -636,42 +738,20 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
     await stop();
     _cancelled = false;
 
-    final safeSid = profile.resolveSpeakerId(_numSpeakers);
-    final tempDir = await getTemporaryDirectory();
-    _wavCounter = (_wavCounter + 1) % 8;
-    final wavPath =
-        '${tempDir.path}${Platform.pathSeparator}ascpi_tts_$_wavCounter.wav';
-
-    final resp = await _sendWorkerCommand(<String, Object?>{
-      'cmd': 'synthesize',
-      'text': text.trim(),
-      'sid': safeSid,
-      'speed': profile.speed,
-      'pitch': profile.pitch,
-      'outWavPath': wavPath,
-    });
-
-    if (_cancelled) return;
-
-    if (resp['ok'] != true) {
-      _lastError = 'TTS synthesis error: ${resp['error']}';
-      return;
-    }
-
-    final file = File(wavPath);
-    if (!await file.exists() || await file.length() <= 44) {
-      _lastError = 'Synthesized WAV file was empty.';
-      return;
-    }
+    final wavPath = await _synthesizeOrGetCached(text, profile);
+    if (_cancelled || wavPath == null) return;
 
     if (_useJustAudio) {
-      await _playWithJustAudio(wavPath);
+      await _playWithJustAudio(wavPath, profile);
     } else {
       await _playWithDesktopAudioPlayers(wavPath);
     }
   }
 
-  Future<void> _playWithJustAudio(String wavPath) async {
+  Future<void> _playWithJustAudio(
+    String wavPath,
+    MascotVoiceProfile profile,
+  ) async {
     await _configureMobileAudioSession();
     _justAudioPlayer ??= ja.AudioPlayer();
     final player = _justAudioPlayer!;
@@ -689,6 +769,10 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
     try {
       await player.setFilePath(wavPath);
       await player.setVolume(1.0);
+      await player.setSpeed(1.0);
+      try {
+        await player.setPitch(profile.pitch.clamp(0.75, 1.25));
+      } catch (_) {}
       unawaited(player.play());
       await completer.future.timeout(
         const Duration(seconds: 45),

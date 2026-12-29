@@ -90,6 +90,7 @@ class _MascotFaceBadgeState extends State<MascotFaceBadge>
         child: Image.asset(
           asset,
           fit: BoxFit.cover,
+          cacheWidth: 160,
           errorBuilder: (_, _, _) => Center(
             child: Text(
               profile.displayName.substring(0, 1),
@@ -182,7 +183,8 @@ class _MascotStageState extends State<MascotStage>
         widget.pose == MascotPose.victory ||
         widget.pose == MascotPose.cheering;
 
-    return GestureDetector(
+    return RepaintBoundary(
+      child: GestureDetector(
       onTap: () {
         _jumpCtrl.forward(from: 0);
         widget.onTap?.call();
@@ -249,6 +251,7 @@ class _MascotStageState extends State<MascotStage>
               child: Image.asset(
                 asset,
                 height: widget.height * 0.94,
+                cacheHeight: 320,
                 fit: BoxFit.contain,
                 errorBuilder: (_, _, _) => CircleAvatar(
                   radius: widget.height * 0.34,
@@ -266,6 +269,7 @@ class _MascotStageState extends State<MascotStage>
           ],
         ),
       ),
+    ),
     );
   }
 }

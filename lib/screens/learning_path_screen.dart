@@ -644,7 +644,8 @@ class _PressableSkillNodeState extends State<_PressableSkillNode> {
         )
         .toColor();
 
-    return MouseRegion(
+    return RepaintBoundary(
+      child: MouseRegion(
       cursor: SystemMouseCursors.click,
       onEnter: (_) => setState(() => _hovered = true),
       onExit: (_) => setState(() => _hovered = false),
@@ -790,6 +791,7 @@ class _PressableSkillNodeState extends State<_PressableSkillNode> {
           ),
         ),
       ],
+    ),
     ),
     );
   }

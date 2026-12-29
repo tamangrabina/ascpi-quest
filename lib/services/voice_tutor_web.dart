@@ -57,6 +57,15 @@ class _WebSpeechVoiceBackend implements VoicePlatformBackend {
   bool get isModelReady => true;
 
   @override
+  bool get isWarmedUp => true;
+
+  @override
+  void prefetchSentences(List<String> texts, MascotVoiceProfile profile) {}
+
+  @override
+  void setOnBecomingNoisy(void Function()? callback) {}
+
+  @override
   int get numSpeakers {
     if (_wasmReady && _sherpaWasm != null) {
       return _sherpaWasm!.getNumSpeakers();

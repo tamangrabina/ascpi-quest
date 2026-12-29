@@ -16,7 +16,7 @@ class VoiceDownloadProgress {
   String get formattedProgress {
     if (stage == 'extracting') return 'Extracting voice engine...';
     if (stage == 'verifying') {
-      return 'Verifying 4/4 model files & initializing Sherpa-ONNX...';
+      return 'Verifying 4/4 model files & warming up Sherpa-ONNX...';
     }
     if (totalBytes > 0) {
       final dlMb = (downloadedBytes / (1024 * 1024)).toStringAsFixed(1);
@@ -37,6 +37,7 @@ abstract class VoicePlatformBackend {
   String get modelName;
   bool get supportsModelDownload;
   bool get isModelReady;
+  bool get isWarmedUp;
   int get numSpeakers;
   int get sampleRate;
   int get verifiedFileCount;
@@ -49,6 +50,8 @@ abstract class VoicePlatformBackend {
 
   Future<void> checkInstalledModel();
   Future<void> deleteInstalledModel();
+  void prefetchSentences(List<String> texts, MascotVoiceProfile profile);
+  void setOnBecomingNoisy(void Function()? callback);
   Future<void> speak(String text, MascotVoiceProfile profile);
   Future<void> stop();
   Future<void> downloadModel({

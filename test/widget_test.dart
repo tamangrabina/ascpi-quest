@@ -89,20 +89,25 @@ void main() {
     }
 
     expect(uniqueSids.length, MascotId.values.length);
-    expect(kMascotVoiceProfiles[MascotId.utsav]!.kokoroVoiceName, 'am_adam');
-    expect(kMascotVoiceProfiles[MascotId.utsav]!.speakerId, 5);
+    expect(kMascotVoiceProfiles[MascotId.utsav]!.kokoroVoiceName, 'am_michael');
+    expect(kMascotVoiceProfiles[MascotId.utsav]!.speakerId, 6);
+    expect(kMascotVoiceProfiles[MascotId.utsav]!.speed, 1.00);
     expect(kMascotVoiceProfiles[MascotId.utsav]!.pitch, 1.00);
     expect(kMascotVoiceProfiles[MascotId.ram]!.kokoroVoiceName, 'bm_george');
     expect(kMascotVoiceProfiles[MascotId.ram]!.speakerId, 9);
-    expect(kMascotVoiceProfiles[MascotId.ram]!.speed, 0.93);
-    expect(kMascotVoiceProfiles[MascotId.ram]!.pitch, 0.94);
+    expect(kMascotVoiceProfiles[MascotId.ram]!.speed, 0.94);
+    expect(kMascotVoiceProfiles[MascotId.ram]!.pitch, 0.95);
     expect(kMascotVoiceProfiles[MascotId.shantiMaya]!.kokoroVoiceName, 'af_bella');
     expect(kMascotVoiceProfiles[MascotId.shantiMaya]!.speakerId, 1);
     expect(kMascotVoiceProfiles[MascotId.shantiMaya]!.pitch, 0.98);
+    expect(kMascotVoiceProfiles[MascotId.microWeb]!.kokoroVoiceName, 'am_adam');
+    expect(kMascotVoiceProfiles[MascotId.microWeb]!.speakerId, 5);
+    expect(kMascotVoiceProfiles[MascotId.pocketBot]!.kokoroVoiceName, 'bf_isabella');
+    expect(kMascotVoiceProfiles[MascotId.pocketBot]!.speakerId, 8);
     expect(kMascotVoiceProfiles[MascotId.lordAmnesia]!.kokoroVoiceName, 'bm_lewis');
     expect(kMascotVoiceProfiles[MascotId.lordAmnesia]!.speakerId, 10);
-    expect(kMascotVoiceProfiles[MascotId.lordAmnesia]!.speed, 0.85);
-    expect(kMascotVoiceProfiles[MascotId.lordAmnesia]!.pitch, 0.84);
+    expect(kMascotVoiceProfiles[MascotId.lordAmnesia]!.speed, 0.86);
+    expect(kMascotVoiceProfiles[MascotId.lordAmnesia]!.pitch, 0.85);
     expect(kMascotVoiceProfiles[MascotId.kale]!.soundEffectOnly, isTrue);
     expect(kMascotVoiceProfiles[MascotId.kale]!.sampleLine, isEmpty);
     expect(kMascots[MascotId.kale]!.lines, isEmpty);

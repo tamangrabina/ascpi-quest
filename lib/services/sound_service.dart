@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -23,6 +24,13 @@ enum SfxType {
 }
 
 class SoundService {
+  static const List<String> _kaleBarkVariations = [
+    'audio/sfx/kale_bark.wav',
+    'audio/sfx/kale_bark_2.wav',
+    'audio/sfx/kale_bark_3.wav',
+  ];
+
+  final Random _rng = Random();
   AudioPlayer? _player;
   bool sfxEnabled = true;
   bool hapticsEnabled = true;
@@ -48,7 +56,7 @@ class SoundService {
       case SfxType.powerHarp:
         return 'audio/sfx/power_harp.wav';
       case SfxType.powerDogBark:
-        return 'audio/sfx/kale_bark.wav';
+        return _kaleBarkVariations[_rng.nextInt(_kaleBarkVariations.length)];
       case SfxType.powerParrotWhistle:
         return 'audio/sfx/gopi_squawk.wav';
       case SfxType.powerSparkle:

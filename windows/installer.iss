@@ -4,7 +4,7 @@
 ; automatically, and preserves all saved study progress in %APPDATA%.
 
 #ifndef MyAppVersion
-  #define MyAppVersion "1.6.0"
+  #define MyAppVersion "1.7.0"
 #endif
 
 #ifndef MyArch

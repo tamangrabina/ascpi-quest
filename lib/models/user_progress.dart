@@ -173,6 +173,8 @@ class ReaderBookmark {
   final int sentenceIndex;
   final double speed;
   final String voiceMascotId;
+  final List<int> bookmarkedSentences;
+  final Map<String, String> personalNotes;
   final DateTime updatedAt;
 
   const ReaderBookmark({
@@ -182,6 +184,8 @@ class ReaderBookmark {
     required this.sentenceIndex,
     required this.speed,
     required this.voiceMascotId,
+    this.bookmarkedSentences = const [],
+    this.personalNotes = const {},
     required this.updatedAt,
   });
 
@@ -192,6 +196,8 @@ class ReaderBookmark {
         'sentenceIndex': sentenceIndex,
         'speed': speed,
         'voiceMascotId': voiceMascotId,
+        'bookmarkedSentences': bookmarkedSentences,
+        'personalNotes': personalNotes,
         'updatedAt': updatedAt.toUtc().toIso8601String(),
       };
 
@@ -202,6 +208,12 @@ class ReaderBookmark {
         sentenceIndex: (json['sentenceIndex'] as num? ?? 0).toInt(),
         speed: (json['speed'] as num? ?? 1.0).toDouble().clamp(0.75, 1.75),
         voiceMascotId: json['voiceMascotId'] as String? ?? 'ram',
+        bookmarkedSentences:
+            (json['bookmarkedSentences'] as List<dynamic>? ?? const [])
+                .map((e) => (e as num).toInt())
+                .toList(),
+        personalNotes: (json['personalNotes'] as Map<String, dynamic>? ?? const {})
+            .map((k, v) => MapEntry(k, v.toString())),
         updatedAt: DateTime.tryParse(json['updatedAt'] as String? ?? '') ??
             DateTime.now().toUtc(),
       );

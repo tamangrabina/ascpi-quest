@@ -1,8 +1,29 @@
 import 'dart:convert';
 import 'dart:math';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:ascpi_quest/models/category_info.dart';
 import 'package:ascpi_quest/models/question.dart';
+
+/// Top-level isolate worker for off-thread JSON parsing of verified ASCPi banks.
+CategoryBank _parseCategoryBankInIsolate(Map<String, String> payload) {
+  final raw = payload['raw']!;
+  final categoryId = payload['categoryId']!;
+  final categoryName = payload['categoryName']!;
+  final map = jsonDecode(raw) as Map<String, dynamic>;
+  final questions = (map['questions'] as List<dynamic>)
+      .map((e) => Question.fromJson(e as Map<String, dynamic>, categoryId))
+      .toList(growable: false);
+  final flashcards = (map['flashcards'] as List<dynamic>)
+      .map((e) => Flashcard.fromJson(e as Map<String, dynamic>, categoryId))
+      .toList(growable: false);
+  return CategoryBank(
+    categoryId: categoryId,
+    categoryName: categoryName,
+    questions: questions,
+    flashcards: flashcards,
+  );
+}
 
 class ContentRepository {
   final Map<String, CategoryBank> _banks = {};
@@ -16,19 +37,16 @@ class ContentRepository {
     final loadedBanks = await Future.wait(
       kAscpiCategories.map((cat) async {
         final raw = await rootBundle.loadString(cat.assetPath);
-        final map = jsonDecode(raw) as Map<String, dynamic>;
-        final questions = (map['questions'] as List<dynamic>)
-            .map((e) => Question.fromJson(e as Map<String, dynamic>, cat.id))
-            .toList();
-        final flashcards = (map['flashcards'] as List<dynamic>)
-            .map((e) => Flashcard.fromJson(e as Map<String, dynamic>, cat.id))
-            .toList();
-        return CategoryBank(
-          categoryId: cat.id,
-          categoryName: cat.name,
-          questions: questions,
-          flashcards: flashcards,
-        );
+        final payload = {
+          'raw': raw,
+          'categoryId': cat.id,
+          'categoryName': cat.name,
+        };
+        // Parse large JSON banks off the main UI thread via compute() for 60fps boot
+        if (kIsWeb) {
+          return _parseCategoryBankInIsolate(payload);
+        }
+        return compute(_parseCategoryBankInIsolate, payload);
       }),
     );
     for (final bank in loadedBanks) {
@@ -78,7 +96,6 @@ class ContentRepository {
 
   /// Generates a Full ASCPi Mock Exam weighted according to the official
   /// MLS(ASCPi) blueprint (17-22% major four, 5-10% minor three).
-  /// Scales gracefully to the available verified bank size (up to [maxQuestions]).
   List<Question> buildMockExam({
     required StudyTrack track,
     int maxQuestions = 35,
@@ -94,14 +111,12 @@ class ContentRepository {
     final availableTotal = allQuestions().length;
     final targetCount = min(maxQuestions, availableTotal);
 
-    // First allocate proportionally by official targetMockWeight
     for (final cat in kAscpiCategories) {
       final catQs = questionsForCategory(cat.id)..shuffle(rng);
       final quota = max(1, (targetCount * cat.targetMockWeight).round());
       selected.addAll(catQs.take(min(quota, catQs.length)));
     }
 
-    // Fill remaining slots if needed without duplicates
     final usedIds = selected.map((q) => q.id).toSet();
     final leftovers = allQuestions()
         .where((q) => !usedIds.contains(q.id))

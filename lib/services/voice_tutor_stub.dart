@@ -17,6 +17,9 @@ class _StubVoiceBackend implements VoicePlatformBackend {
   bool get isModelReady => true;
 
   @override
+  bool get isWarmedUp => true;
+
+  @override
   int get numSpeakers => 11;
 
   @override
@@ -43,6 +46,12 @@ class _StubVoiceBackend implements VoicePlatformBackend {
 
   @override
   Future<void> deleteInstalledModel() async {}
+
+  @override
+  void prefetchSentences(List<String> texts, MascotVoiceProfile profile) {}
+
+  @override
+  void setOnBecomingNoisy(void Function()? callback) {}
 
   @override
   Future<void> speak(String text, MascotVoiceProfile profile) async {}
