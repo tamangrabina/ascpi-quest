@@ -133,12 +133,12 @@ jobs:
           name: ascpi-quest-windows-arm64
           path: ascpi-quest-v*-windows-arm64.zip
 
-  build_macos:
-    name: macOS App (.dmg)
+  build_apple:
+    name: Apple macOS (.dmg) & iOS (.ipa)
     needs: resolve_version
-    runs-on: macos-15-intel
+    runs-on: macos-15
     continue-on-error: true
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -146,9 +146,10 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter build macos --release
-      - name: Package ascpi-quest-v<VERSION>-macos.dmg
+
+      - name: Build & Package macOS App (.dmg)
         run: |
+          flutter build macos --release
           VER="${{ needs.resolve_version.outputs.version }}"
           APP_PATH="build/macos/Build/Products/Release/ascpi_quest.app"
           mkdir -p dmg_stage
@@ -159,10 +160,19 @@ jobs:
             -ov -format UDZO \
             "ascpi-quest-v${VER}-macos.dmg"
 
+      - name: Build & Package iOS Unsigned IPA (.ipa)
+        run: |
+          flutter build ios --release --no-codesign
+          mkdir -p Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/Runner.app
+          zip -qry "ascpi-quest-v${{ needs.resolve_version.outputs.version }}-ios-unsigned.ipa" Payload
+
       - uses: actions/upload-artifact@v4
         with:
-          name: ascpi-quest-macos
-          path: ascpi-quest-v*-macos.dmg
+          name: ascpi-quest-apple
+          path: |
+            ascpi-quest-v*-macos.dmg
+            ascpi-quest-v*-ios-unsigned.ipa
 
   build_linux:
     name: Linux x64 Bundle (.tar.gz)
@@ -249,35 +259,10 @@ jobs:
           name: ascpi-quest-android
           path: ascpi-quest-v*-android.apk
 
-  build_ios:
-    name: iOS Unsigned IPA (iPhone & iPad)
-    needs: resolve_version
-    runs-on: macos-15-intel
-    continue-on-error: true
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-      - run: flutter pub get
-      - run: flutter build ios --release --no-codesign
-      - name: Package ascpi-quest-v<VERSION>-ios-unsigned.ipa
-        run: |
-          mkdir -p Payload
-          cp -R build/ios/iphoneos/Runner.app Payload/Runner.app
-          zip -qry "ascpi-quest-v${{ needs.resolve_version.outputs.version }}-ios-unsigned.ipa" Payload
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ascpi-quest-ios-unsigned
-          path: ascpi-quest-v*-ios-unsigned.ipa
-
   publish_release:
     name: Publish Versioned GitHub Release
-    needs: [resolve_version, build_windows_x64, build_windows_arm64, build_macos, build_linux, build_android, build_ios]
-    if: always() && (needs.build_windows_x64.result == 'success' || needs.build_android.result == 'success' || needs.build_linux.result == 'success')
+    needs: [resolve_version, build_windows_x64, build_windows_arm64, build_apple, build_linux, build_android]
+    if: always() && !cancelled() && (needs.build_windows_x64.result == 'success' || needs.build_android.result == 'success' || needs.build_linux.result == 'success')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
