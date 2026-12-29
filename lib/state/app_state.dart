@@ -9,6 +9,7 @@ import 'package:ascpi_quest/services/content_repository.dart';
 import 'package:ascpi_quest/services/mascot_voice_profiles.dart';
 import 'package:ascpi_quest/services/sound_service.dart';
 import 'package:ascpi_quest/services/sync_service.dart';
+import 'package:ascpi_quest/services/update_service.dart';
 import 'package:ascpi_quest/services/voice_tutor_service.dart';
 import 'package:ascpi_quest/widgets/fullscreen_mascot_overlay.dart';
 
@@ -37,6 +38,7 @@ class AppState extends ChangeNotifier {
   final SoundService sound = SoundService();
   final VoiceTutorService voice = VoiceTutorService();
   final SyncService sync = SyncService();
+  final UpdateService updater = UpdateService();
   final MascotOverlayController overlay = MascotOverlayController();
 
   UserProgress _progress = UserProgress.initial();
@@ -97,7 +99,7 @@ class AppState extends ChangeNotifier {
       _progress = await sync.triggerSilentSync(_progress);
     }
 
-    // Welcome greeting from Kale or Gopi if any category is overdue
+    // Welcome greeting if any category is overdue
     if (_progress.overdueCategories.isNotEmpty) {
       final overdue = _progress.overdueCategories.first;
       final cat = categoryById(overdue.categoryId);
@@ -105,23 +107,25 @@ class AppState extends ChangeNotifier {
         mascotId: MascotId.gopi,
         expression: MascotExpression.dramatic,
         pose: MascotPose.signatureMove,
-        message:
-            'Squawk! Lord Amnesia is eyeing ${cat.name}! Beat his 5-question Revision Battle!',
-        moveBadge: 'Radar Squawk Alert',
+        message: '${cat.name} is due! Ready for a quick revision battle?',
+        moveBadge: 'Review Due',
       );
     } else if (_progress.onboardingComplete) {
       _stageAnnouncement = const MascotAnnouncement(
         mascotId: MascotId.utsav,
         expression: MascotExpression.proud,
         pose: MascotPose.cheering,
-        message: "You're the best, Raveena! Let's earn some XP and crowns today!",
-        moveBadge: 'Head Coach Cheer',
+        message: "So proud of you, Raveena—let's keep building momentum!",
+        moveBadge: 'Head Coach',
       );
     }
 
     _initialized = true;
     await _persist();
     notifyListeners();
+
+    // Quiet non-blocking background version check on startup
+    updater.checkForUpdates(silent: true);
   }
 
   void _refreshDailyStateAndHearts() {
@@ -204,9 +208,8 @@ class AppState extends ChangeNotifier {
         mascotId: MascotId.utsav,
         expression: MascotExpression.proud,
         pose: MascotPose.victory,
-        message:
-            "Track locked to ${track.title}! You're the best, Raveena—let's ace ASCPi together!",
-        moveBadge: 'Victory Lift & Confetti Cannon',
+        message: "You've got this, Raveena! Let's ace ${track.shortBadge}!",
+        moveBadge: 'Head Coach',
         showConfetti: true,
       ),
       speak: true,
@@ -267,7 +270,9 @@ class AppState extends ChangeNotifier {
           MascotOverlayEvent(
             mascotId: hypedSister,
             action: MascotOverlayAction.sisterStarDance,
-            caption: '${kMascots[hypedSister]!.displayName}: Star Dance! 2x Combo Charge!',
+            caption: _sessionCombo >= 5
+                ? "Five in a row! Let's go!"
+                : "Three in a row! You're crushing this!",
           ),
         );
         if (_sessionCombo >= 5) {
@@ -311,7 +316,7 @@ class AppState extends ChangeNotifier {
           MascotOverlayEvent(
             mascotId: MascotId.labPrincess,
             action: MascotOverlayAction.labPrincessCrownDrop,
-            caption: 'Royal Crown Drop: ${updatedCat.crownTier.label}!',
+            caption: '${updatedCat.crownTier.label} unlocked!',
           ),
         );
         _progress = _progress.copyWith(
@@ -396,7 +401,7 @@ class AppState extends ChangeNotifier {
         const MascotOverlayEvent(
           mascotId: MascotId.utsav,
           action: MascotOverlayAction.utsavSprintCelebrate,
-          caption: 'Lord Amnesia defeated! So proud of you, Raveena!',
+          caption: 'You nailed that revision, Raveena!',
         ),
       );
     } else {
@@ -405,7 +410,7 @@ class AppState extends ChangeNotifier {
         MascotOverlayEvent(
           mascotId: MascotId.kale,
           action: MascotOverlayAction.kaleZoomies,
-          caption: 'Woof! Kale fetched +$kaleBonusXp Bonus XP!',
+          caption: '+$kaleBonusXp Bonus XP!',
         ),
       );
     }
@@ -417,14 +422,12 @@ class AppState extends ChangeNotifier {
         expression: MascotExpression.hyped,
         pose: MascotPose.signatureMove,
         message: isBossBattle
-            ? 'Lord Amnesia retreated in a puff of purple smoke! Amazing revision victory, Raveena!'
-            : 'Kale zoomed in and fetched +$kaleBonusXp bonus XP${kaleCharge ? " plus 1 Power-Up Charge!" : "!"}',
-        moveBadge: isBossBattle
-            ? 'Boss Defeated!'
-            : 'Happy Zoomies & Bonus Treat Fetch',
+            ? 'You nailed that revision, Raveena! So proud of you!'
+            : '+$kaleBonusXp Bonus XP${kaleCharge ? " & +1 Power Charge!" : "!"}',
+        moveBadge: isBossBattle ? 'Revision Complete' : 'Bonus Treat',
         showConfetti: true,
       ),
-      speak: true,
+      speak: isBossBattle,
     );
 
     await _persist();
@@ -450,9 +453,9 @@ class AppState extends ChangeNotifier {
         expression: MascotExpression.proud,
         pose: MascotPose.signatureMove,
         message: chooseHearts
-            ? "Second Wind! +2 Hearts restored! You're the best, Raveena!"
-            : "Second Wind! +1 Streak Freeze gifted so your streak stays safe!",
-        moveBadge: 'Victory Lift · Second Wind',
+            ? '+2 Hearts restored—keep going, Raveena!'
+            : '+1 Streak Freeze added so your streak stays safe!',
+        moveBadge: 'Second Wind',
         showConfetti: true,
       ),
       speak: true,
@@ -473,9 +476,8 @@ class AppState extends ChangeNotifier {
         mascotId: MascotId.labPrincess,
         expression: MascotExpression.proud,
         pose: MascotPose.signatureMove,
-        message:
-            'Royal Wand Wave! Golden Crown Boost doubles all mastery gain for 15 minutes!',
-        moveBadge: 'Golden Crown Boost',
+        message: 'Double mastery active for the next 15 minutes!',
+        moveBadge: '2x Mastery Boost',
         showConfetti: true,
       ),
     );
@@ -563,7 +565,7 @@ class AppState extends ChangeNotifier {
       MascotOverlayEvent(
         mascotId: MascotId.lordAmnesia,
         action: MascotOverlayAction.lordAmnesiaMist,
-        caption: 'Memory Decay Snap on ${categoryById(categoryId).name}!',
+        caption: 'Your ${categoryById(categoryId).name} is fading... prove you remember it!',
       ),
     );
     final catName = categoryById(categoryId).name;
@@ -572,9 +574,8 @@ class AppState extends ChangeNotifier {
         mascotId: MascotId.lordAmnesia,
         expression: MascotExpression.dramatic,
         pose: MascotPose.signatureMove,
-        message:
-            'Mwahaha! $catName went unreviewed for 4 days! Face my Revision Battle to save your crown!',
-        moveBadge: 'Memory Decay Snap!',
+        message: 'Your $catName is fading... prove you still remember it!',
+        moveBadge: 'Revision Challenge',
       ),
       speak: true,
     );

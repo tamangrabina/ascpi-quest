@@ -225,20 +225,32 @@ class _HomeShellState extends State<HomeShell> {
           ],
         );
 
+        final hasUpdate = widget.appState.updater.isUpdateAvailable;
+
+        Widget navIcon(int index, IconData icon) {
+          if (index == 4 && hasUpdate) {
+            return Badge(
+              backgroundColor: AppColors.heartRed,
+              smallSize: 9,
+              child: Icon(icon),
+            );
+          }
+          return Icon(icon);
+        }
+
         if (size == LayoutSize.compact) {
           return Scaffold(
             body: SafeArea(child: mainContent),
             bottomNavigationBar: NavigationBar(
               selectedIndex: _tabIndex,
               onDestinationSelected: (i) => setState(() => _tabIndex = i),
-              destinations: _destinations
-                  .map(
-                    (d) => NavigationDestination(
-                      icon: Icon(d.icon),
-                      label: d.label,
-                    ),
-                  )
-                  .toList(),
+              destinations: List.generate(
+                _destinations.length,
+                (i) => NavigationDestination(
+                  icon: navIcon(i, _destinations[i].icon),
+                  label: _destinations[i].label,
+                ),
+              ),
             ),
           );
         }
@@ -293,14 +305,13 @@ class _HomeShellState extends State<HomeShell> {
                       ],
                     ),
                   ),
-                  destinations: _destinations
-                      .map(
-                        (d) => NavigationRailDestination(
-                          icon: Icon(d.icon),
-                          label: Text(d.label),
-                        ),
-                      )
-                      .toList(),
+                  destinations: List.generate(
+                    _destinations.length,
+                    (i) => NavigationRailDestination(
+                      icon: navIcon(i, _destinations[i].icon),
+                      label: Text(_destinations[i].label),
+                    ),
+                  ),
                 ),
                 const VerticalDivider(width: 1, color: AppColors.borderSoft),
                 Expanded(child: mainContent),

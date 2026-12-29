@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:ascpi_quest/models/category_info.dart';
 import 'package:ascpi_quest/models/mascot.dart';
 import 'package:ascpi_quest/models/question.dart';
@@ -131,7 +132,7 @@ class _LessonScreenState extends State<LessonScreen>
       _bannerMascot = MascotId.gopi;
       _bannerExpr = MascotExpression.hyped;
       _bannerPose = MascotPose.signatureMove;
-      _bannerText = 'Squawk! Rapid 3-question drill—let us sharpen this topic!';
+      _bannerText = '${_category.name} is due—3 quick questions!';
     } else if (widget.mode == LessonMode.bossBattle) {
       _totalTarget = min(5, _pool.length);
       _bossHp = _totalTarget;
@@ -140,7 +141,7 @@ class _LessonScreenState extends State<LessonScreen>
       _bannerExpr = MascotExpression.dramatic;
       _bannerPose = MascotPose.signatureMove;
       _bannerText =
-          'Mwahaha! Answer $_totalTarget clinical questions to shatter my purple memory mist!';
+          'Your ${_category.name} is fading... prove you remember it!';
       widget.appState.sound.play(SfxType.bossRumble);
       widget.appState.voice.speak(MascotId.lordAmnesia, _bannerText);
     } else {
@@ -150,7 +151,7 @@ class _LessonScreenState extends State<LessonScreen>
       _bannerExpr = MascotExpression.happy;
       _bannerPose = MascotPose.encouraging;
       _bannerText =
-          'Study these ${_flashcards.length} quick Flash-Teach cards first, Raveena!';
+          'Review these ${_flashcards.length} quick pearls first, Raveena.';
     }
 
     _shakeCtrl = AnimationController(
@@ -215,8 +216,7 @@ class _LessonScreenState extends State<LessonScreen>
         _bannerMascot = MascotId.ram;
         _bannerExpr = MascotExpression.thinking;
         _bannerPose = MascotPose.thinking;
-        _bannerText =
-            'Level 3 clinical vignette! Read carefully—tap my Clinical Pearl Shield if you want a clue.';
+        _bannerText = 'Steady pace—spot the key clinical clue first.';
       }
     });
 
@@ -228,7 +228,7 @@ class _LessonScreenState extends State<LessonScreen>
         const MascotOverlayEvent(
           mascotId: MascotId.ram,
           action: MascotOverlayAction.edgePeekLeft,
-          caption: 'Take your time—spot the key clinical clue!',
+          caption: 'Steady pace. You know this.',
         ),
       );
     });
@@ -248,13 +248,12 @@ class _LessonScreenState extends State<LessonScreen>
         _bannerMascot = MascotId.shantiMaya;
         _bannerExpr = MascotExpression.happy;
         _bannerPose = MascotPose.signatureMove;
-        _bannerText =
-            'Warm Hug Aura! Shanti Maya protected your Heart—take a breath and try again!';
+        _bannerText = 'Take a breath—try that one again!';
       });
       await widget.appState.sound.play(SfxType.powerHarp);
       await widget.appState.voice.speak(
         MascotId.shantiMaya,
-        'Warm Hug Aura! I protected your heart, take a breath and try again!',
+        'Take a breath—try that one again.',
       );
       return;
     }
@@ -291,15 +290,13 @@ class _LessonScreenState extends State<LessonScreen>
             _bannerMascot = MascotId.lordAmnesia;
             _bannerExpr = MascotExpression.worried;
             _bannerPose = MascotPose.signatureMove;
-            _bannerText =
-                'Nooo!! Your clinical mastery shattered my memory mist! *POOF!* Retreating!!';
+            _bannerText = 'Wait—you actually remembered all of that?!';
             _bannerConfetti = true;
           } else {
             _bannerMascot = result.hypedSister ?? MascotId.utsav;
             _bannerExpr = MascotExpression.hyped;
             _bannerPose = MascotPose.signatureMove;
-            _bannerText =
-                'Direct hit on Lord Amnesia! Only $_bossHp HP left! (+${result.xpEarned} XP)';
+            _bannerText = 'You nailed that! Only $_bossHp left! (+${result.xpEarned} XP)';
             _bannerConfetti = true;
           }
         } else if (result.hypedSister != null) {
@@ -308,22 +305,19 @@ class _LessonScreenState extends State<LessonScreen>
           _bannerMascot = result.hypedSister!;
           _bannerExpr = MascotExpression.hyped;
           _bannerPose = MascotPose.signatureMove;
-          _bannerText =
-              '${sis.lines.first} (+${result.xpEarned} XP · Next Q = 2x Combo Charge!)';
+          _bannerText = '${sis.lines.first} (+${result.xpEarned} XP)';
           _bannerConfetti = true;
         } else if (result.newCrown) {
           _bannerMascot = MascotId.labPrincess;
           _bannerExpr = MascotExpression.proud;
           _bannerPose = MascotPose.signatureMove;
-          _bannerText =
-              'Royal Wand Wave! Unlocked ${result.tier.label} & 15-min 2x Mastery Boost!';
+          _bannerText = '${result.tier.label} unlocked—well earned!';
           _bannerConfetti = true;
         } else {
           _bannerMascot = MascotId.utsav;
           _bannerExpr = MascotExpression.proud;
           _bannerPose = MascotPose.cheering;
-          _bannerText =
-              "Spot on, Raveena! +${result.xpEarned} XP${elapsed <= 15 ? ' (incl. Speed Bonus!)' : ''}";
+          _bannerText = 'You nailed that, Raveena! (+${result.xpEarned} XP)';
           _bannerConfetti = widget.appState.isGoldenFever;
         }
       } else {
@@ -331,8 +325,7 @@ class _LessonScreenState extends State<LessonScreen>
         _bannerMascot = MascotId.shantiMaya;
         _bannerExpr = MascotExpression.worried;
         _bannerPose = MascotPose.encouraging;
-        _bannerText =
-            'Take a breath, read the clinical rationale below—you will nail this on exam day!';
+        _bannerText = 'Take a breath—review the rationale, you will get the next one!';
       }
     });
     widget.appState.voice.speak(_bannerMascot, _bannerText);
@@ -362,13 +355,13 @@ class _LessonScreenState extends State<LessonScreen>
       _bannerMascot = MascotId.ram;
       _bannerExpr = MascotExpression.wink;
       _bannerPose = MascotPose.signatureMove;
-      _bannerText = 'Clinical Pearl Shield: ${_currentQuestion!.clinicalPearl}';
+      _bannerText = _currentQuestion!.clinicalPearl;
     });
     widget.appState.overlay.trigger(
       const MascotOverlayEvent(
         mascotId: MascotId.ram,
         action: MascotOverlayAction.edgePeekLeft,
-        caption: 'Clinical Pearl Shield!',
+        caption: 'Look closely at this pearl.',
       ),
     );
     await widget.appState.voice.speak(MascotId.ram, _currentQuestion!.clinicalPearl);
@@ -383,14 +376,13 @@ class _LessonScreenState extends State<LessonScreen>
       _bannerMascot = MascotId.shantiMaya;
       _bannerExpr = MascotExpression.happy;
       _bannerPose = MascotPose.signatureMove;
-      _bannerText =
-          'Warm Hug Aura active! If your next pick misses, your Heart is safe and you get a free retry!';
+      _bannerText = 'Your heart is safe—take your time on this one, beta.';
     });
     widget.appState.overlay.trigger(
       const MascotOverlayEvent(
         mascotId: MascotId.shantiMaya,
         action: MascotOverlayAction.shantiWarmGlide,
-        caption: 'Warm Hug Aura · Heart Protected!',
+        caption: 'Your heart is safe, beta.',
       ),
     );
     await widget.appState.voice.speak(MascotId.shantiMaya, _bannerText);
@@ -405,14 +397,13 @@ class _LessonScreenState extends State<LessonScreen>
       _bannerMascot = MascotId.microWeb;
       _bannerExpr = MascotExpression.hyped;
       _bannerPose = MascotPose.signatureMove;
-      _bannerText =
-          'Thwip! Lab-Web Swing tagged the diagnostic clue words right in the question!';
+      _bannerText = 'Key diagnostic clues are highlighted!';
     });
     widget.appState.overlay.trigger(
       const MascotOverlayEvent(
         mascotId: MascotId.microWeb,
         action: MascotOverlayAction.microWebSwing,
-        caption: 'Thwip! Keyword Web!',
+        caption: 'Check the highlighted clues!',
       ),
     );
     await widget.appState.voice.speak(MascotId.microWeb, _bannerText);
@@ -436,14 +427,13 @@ class _LessonScreenState extends State<LessonScreen>
       _bannerMascot = MascotId.pocketBot;
       _bannerExpr = MascotExpression.happy;
       _bannerPose = MascotPose.signatureMove;
-      _bannerText =
-          'Pocket Pop! Two wrong options swept right off the bench!';
+      _bannerText = 'Two distractors cleared—down to two choices!';
     });
     widget.appState.overlay.trigger(
       const MascotOverlayEvent(
         mascotId: MascotId.pocketBot,
         action: MascotOverlayAction.pocketBotPop,
-        caption: '50/50 Lab Gadget!',
+        caption: 'Down to two choices!',
       ),
     );
     await widget.appState.voice.speak(MascotId.pocketBot, _bannerText);
@@ -482,15 +472,60 @@ class _LessonScreenState extends State<LessonScreen>
           ),
         ],
       ),
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 780),
-            child: _phase == 0
-                ? _buildFlashTeachPhase()
-                : _phase == 1
-                    ? _buildQuizPhase()
-                    : _buildVictoryOutro(),
+      body: CallbackShortcuts(
+        bindings: {
+          const SingleActivator(LogicalKeyboardKey.digit1): () {
+            if (_phase == 1 && !_answered && !_eliminatedOptions.contains(0)) {
+              _submitAnswer(0);
+            }
+          },
+          const SingleActivator(LogicalKeyboardKey.digit2): () {
+            if (_phase == 1 && !_answered && !_eliminatedOptions.contains(1)) {
+              _submitAnswer(1);
+            }
+          },
+          const SingleActivator(LogicalKeyboardKey.digit3): () {
+            if (_phase == 1 && !_answered && !_eliminatedOptions.contains(2)) {
+              _submitAnswer(2);
+            }
+          },
+          const SingleActivator(LogicalKeyboardKey.digit4): () {
+            if (_phase == 1 && !_answered && !_eliminatedOptions.contains(3)) {
+              _submitAnswer(3);
+            }
+          },
+          const SingleActivator(LogicalKeyboardKey.enter): () {
+            if (_phase == 1 && _answered) {
+              _loadNextAdaptiveQuestion();
+            } else if (_phase == 0) {
+              widget.appState.recordFlashcardStudied();
+              if (_cardIndex + 1 < _flashcards.length) {
+                setState(() {
+                  _cardIndex += 1;
+                  _cardFlipped = false;
+                });
+              } else {
+                setState(() => _phase = 1);
+                _loadNextAdaptiveQuestion();
+              }
+            }
+          },
+          const SingleActivator(LogicalKeyboardKey.escape): () =>
+              widget.appState.overlay.clear(),
+        },
+        child: Focus(
+          autofocus: true,
+          child: SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 740),
+                child: _phase == 0
+                    ? _buildFlashTeachPhase()
+                    : _phase == 1
+                        ? _buildQuizPhase()
+                        : _buildVictoryOutro(),
+              ),
+            ),
           ),
         ),
       ),
@@ -1346,8 +1381,8 @@ class _LessonScreenState extends State<LessonScreen>
           const SizedBox(height: 8),
           Text(
             isBoss
-                ? 'Memory mist cleared and ${_category.name} mastery restored!'
-                : 'Kale did Happy Zoomies and fetched you a post-lesson treat!',
+                ? '${_category.name} mastery restored!'
+                : 'Great work—bonus XP earned!',
             textAlign: TextAlign.center,
             style: const TextStyle(fontSize: 15, color: AppColors.inkMuted),
           ),

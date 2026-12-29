@@ -30,20 +30,24 @@ class SettingsScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Text(
-                    'Settings, Voice Tutor & Sync',
+                    'Settings, Updates & Voices',
                     style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
                   ),
                   Chip(
                     avatar: const Icon(Icons.verified_rounded,
                         size: 16, color: AppColors.primaryGreenDark),
-                    label: const Text(
-                      'ASCPi Quest $kAppBuildLabel',
-                      style: TextStyle(fontWeight: FontWeight.w800),
+                    label: Text(
+                      'ASCPi Quest v${appState.updater.currentVersion}',
+                      style: const TextStyle(fontWeight: FontWeight.w800),
                     ),
                   ),
                 ],
               ),
               const SizedBox(height: 16),
+
+              // 0. App Updates Card (GitHub Releases Auto-Updater — ALL Platforms)
+              _AppUpdatesCard(appState: appState),
+              const SizedBox(height: 14),
 
               // 1. Track Selector
               Card(
@@ -119,15 +123,15 @@ class SettingsScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const Text(
-                                  'Sherpa-ONNX Multi-Speaker Voice Pack (int8)',
+                                  'Sherpa-ONNX Kokoro-82M Voice Pack (int8)',
                                   style: TextStyle(fontWeight: FontWeight.w800),
                                 ),
                                 Text(
                                   kIsWeb
-                                      ? 'Web WASM bridge ready (${appState.voice.numSpeakers} speakers auto-tagged + Web Speech emergency fallback).'
+                                      ? 'Kokoro-82M Web WASM bridge ready (permanently locked per mascot + Web Speech fallback).'
                                       : (appState.voice.isModelReady
-                                          ? 'Auto-Tagged 12/12 distinct voices (${appState.voice.numSpeakers} speakers cached locally).'
-                                          : 'Downloads 1 quantized int8 model and auto-tags all 12 mascots automatically.'),
+                                          ? 'Kokoro-82M int8 cached locally — 12/12 voices permanently locked.'
+                                          : 'Downloads Kokoro-82M int8 once and locks the best voice per character.'),
                                   style: const TextStyle(
                                     fontSize: 12.5,
                                     color: AppColors.inkMuted,
@@ -182,7 +186,7 @@ class SettingsScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       const Text(
-                        'Uses one shared multi-speaker Sherpa-ONNX model (Web Speech fallback on Web). Tap Play to audition or Tune to customize speed & speaker ID.',
+                        'Permanently locked to Kokoro-82M int8 voices (auto-tagged on download; Kale uses authentic bark SFX only). Tap Test Voice to audition.',
                         style: TextStyle(
                           fontSize: 12,
                           color: AppColors.inkMuted,
@@ -235,7 +239,7 @@ class SettingsScreen extends StatelessWidget {
                               ),
                             ),
                             subtitle: Text(
-                              '${vp.personalityTag} · SID #$safeSid · ${vp.speed.toStringAsFixed(2)}x',
+                              '${vp.lockedVoiceSummary} · ${vp.personalityTag}',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: const TextStyle(
@@ -243,17 +247,38 @@ class SettingsScreen extends StatelessWidget {
                                 color: AppColors.inkMuted,
                               ),
                             ),
-                            trailing: IconButton.filledTonal(
-                              tooltip: 'Preview ${mascot.displayName} voice',
+                            trailing: TextButton.icon(
                               onPressed: () => appState.voice.previewMascot(m),
                               icon: Icon(
                                 isActive
                                     ? Icons.graphic_eq_rounded
                                     : Icons.play_arrow_rounded,
                                 color: mascot.primaryColor,
+                                size: 18,
+                              ),
+                              label: Text(
+                                vp.soundEffectOnly ? 'Test Bark' : 'Test Voice',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w800,
+                                  color: mascot.primaryColor,
+                                  fontSize: 12,
+                                ),
                               ),
                             ),
-                            children: [
+                            children: vp.soundEffectOnly
+                                ? const [
+                                    Align(
+                                      alignment: Alignment.centerLeft,
+                                      child: Text(
+                                        'Kale uses playful Black Bhote Kukur barking SFX only (no spoken narration).',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: AppColors.inkMuted,
+                                        ),
+                                      ),
+                                    ),
+                                  ]
+                                : [
                               Row(
                                 children: [
                                   const Text(
@@ -610,6 +635,261 @@ class SettingsScreen extends StatelessWidget {
               }
             },
             child: const Text('Merge Progress'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _AppUpdatesCard extends StatelessWidget {
+  final AppState appState;
+
+  const _AppUpdatesCard({required this.appState});
+
+  @override
+  Widget build(BuildContext context) {
+    final updater = appState.updater;
+    final latest = updater.latestRelease;
+    final hasUpdate = updater.isUpdateAvailable;
+
+    return Card(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(20),
+        side: BorderSide(
+          color: hasUpdate ? AppColors.primaryGreen : AppColors.borderSoft,
+          width: hasUpdate ? 2 : 1.5,
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: (hasUpdate
+                            ? AppColors.primaryGreen
+                            : AppColors.skyBlue)
+                        .withValues(alpha: 0.14),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Icon(
+                    hasUpdate
+                        ? Icons.system_update_alt_rounded
+                        : Icons.verified_outlined,
+                    color: hasUpdate
+                        ? AppColors.primaryGreenDark
+                        : AppColors.skyBlueDark,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          const Text(
+                            'App Updates',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w900,
+                              fontSize: 16,
+                            ),
+                          ),
+                          if (hasUpdate) ...[
+                            const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColors.primaryGreen,
+                                borderRadius: BorderRadius.circular(10),
+                              ),
+                              child: const Text(
+                                'NEW',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 10.5,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                      const Text(
+                        'GitHub Releases · $kGitHubOwner/$kGitHubRepo',
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: AppColors.inkMuted,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 10,
+              runSpacing: 8,
+              children: [
+                _VersionPill(
+                  label: 'Installed',
+                  value: 'v${updater.currentVersion}',
+                  color: const Color(0xFF334155),
+                ),
+                _VersionPill(
+                  label: 'Latest Release',
+                  value: latest != null
+                      ? latest.tagName
+                      : (updater.isChecking ? 'Checking...' : 'Tap Check'),
+                  color: hasUpdate
+                      ? AppColors.primaryGreenDark
+                      : AppColors.skyBlueDark,
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              updater.statusMessage,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w700,
+                color: hasUpdate
+                    ? AppColors.primaryGreenDark
+                    : AppColors.inkMuted,
+              ),
+            ),
+            if (latest != null && latest.releaseNotes.isNotEmpty) ...[
+              const SizedBox(height: 10),
+              Container(
+                width: double.infinity,
+                constraints: const BoxConstraints(maxHeight: 110),
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF8FAFC),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: AppColors.borderSoft),
+                ),
+                child: SingleChildScrollView(
+                  child: Text(
+                    latest.releaseNotes,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      height: 1.4,
+                      color: AppColors.inkDark,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+            if (updater.isUpdating) ...[
+              const SizedBox(height: 10),
+              LinearProgressIndicator(
+                value: updater.downloadProgress > 0
+                    ? updater.downloadProgress
+                    : null,
+                borderRadius: BorderRadius.circular(8),
+              ),
+            ],
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 10,
+              runSpacing: 8,
+              children: [
+                OutlinedButton.icon(
+                  onPressed: updater.isChecking || updater.isUpdating
+                      ? null
+                      : () => updater.checkForUpdates(silent: false),
+                  icon: updater.isChecking
+                      ? const SizedBox(
+                          width: 15,
+                          height: 15,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.refresh_rounded, size: 18),
+                  label: Text(
+                    updater.isChecking ? 'Checking...' : 'Check for Updates',
+                  ),
+                ),
+                if (hasUpdate)
+                  QuestButton(
+                    label: kIsWeb
+                        ? 'New version live — Reload'
+                        : (updater.isUpdating ? 'Updating...' : 'Update Now'),
+                    icon: kIsWeb
+                        ? Icons.restart_alt_rounded
+                        : Icons.download_rounded,
+                    color: AppColors.primaryGreen,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
+                    onPressed: updater.isUpdating
+                        ? null
+                        : () async {
+                            final msg = await updater.performUpdate();
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text(msg)),
+                              );
+                            }
+                          },
+                  ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _VersionPill extends StatelessWidget {
+  final String label;
+  final String value;
+  final Color color;
+
+  const _VersionPill({
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 6),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: color.withValues(alpha: 0.25)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            '$label: ',
+            style: const TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: AppColors.inkMuted,
+            ),
+          ),
+          Text(
+            value,
+            style: TextStyle(
+              fontSize: 12.5,
+              fontWeight: FontWeight.w900,
+              color: color,
+            ),
           ),
         ],
       ),

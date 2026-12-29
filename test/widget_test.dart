@@ -8,6 +8,7 @@ import 'package:ascpi_quest/models/mascot.dart';
 import 'package:ascpi_quest/models/user_progress.dart';
 import 'package:ascpi_quest/services/mascot_voice_profiles.dart';
 import 'package:ascpi_quest/services/pdf_text_extractor.dart';
+import 'package:ascpi_quest/services/update_service.dart';
 
 void main() {
   test('UserProgress conflict-free merge preserves highest XP and latest category timestamp', () {
@@ -30,6 +31,13 @@ void main() {
     expect(merged.bossesDefeated, 2);
   });
 
+  test('UpdateService.compareSemver handles v-prefixes, patch bumps, and equality', () {
+    expect(UpdateService.compareSemver('1.4.0', '1.3.0'), greaterThan(0));
+    expect(UpdateService.compareSemver('v1.4.0', '1.4.0'), 0);
+    expect(UpdateService.compareSemver('1.3.9', 'v1.4.0'), lessThan(0));
+    expect(UpdateService.compareSemver('2.0.0', '1.9.9'), greaterThan(0));
+  });
+
   test('All 7 ASCPi categories are registered with official weights', () {
     expect(kAscpiCategories.length, 7);
     final majorFour = kAscpiCategories.take(4).toList();
@@ -44,18 +52,46 @@ void main() {
     }
   });
 
-  test('All 12 mascots have distinct voice profiles and safe speakerId bounds', () {
+  test('All 12 mascots have locked Kokoro voices, Kale is bark-SFX-only, and zero meta narration', () {
     expect(kMascotVoiceProfiles.length, MascotId.values.length);
     final uniqueSids = <int>{};
+    const bannedMetaPhrases = [
+      'flying',
+      'zooming',
+      'walking in',
+      'popping up',
+      'triggering',
+      'victory lift',
+      'star dance',
+      'this is zooming',
+    ];
+
     for (final m in MascotId.values) {
       final profile = kMascotVoiceProfiles[m]!;
       uniqueSids.add(profile.speakerId);
-      // Verify safe runtime mapping against any multi-speaker model size
-      expect(profile.resolveSpeakerId(904), inInclusiveRange(0, 903));
+      expect(profile.kokoroVoiceName, isNotEmpty);
+      expect(profile.resolveSpeakerId(54), inInclusiveRange(0, 53));
       expect(profile.resolveSpeakerId(8), inInclusiveRange(0, 7));
       expect(profile.resolveSpeakerId(1), 0);
+
+      final sampleLower = profile.sampleLine.toLowerCase();
+      for (final banned in bannedMetaPhrases) {
+        expect(sampleLower, isNot(contains(banned)));
+      }
+
+      final mascot = kMascots[m]!;
+      for (final line in mascot.lines) {
+        final lower = line.toLowerCase();
+        for (final banned in bannedMetaPhrases) {
+          expect(lower, isNot(contains(banned)));
+        }
+      }
     }
+
     expect(uniqueSids.length, MascotId.values.length);
+    expect(kMascotVoiceProfiles[MascotId.kale]!.soundEffectOnly, isTrue);
+    expect(kMascotVoiceProfiles[MascotId.kale]!.sampleLine, isEmpty);
+    expect(kMascots[MascotId.kale]!.lines, isEmpty);
   });
 
   test('PdfTextExtractor strips headers/page markers and splits clean sentences', () {

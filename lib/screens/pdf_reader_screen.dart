@@ -1,5 +1,6 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 import 'package:ascpi_quest/models/category_info.dart';
 import 'package:ascpi_quest/models/mascot.dart';
@@ -246,7 +247,25 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
     final currentSentence = total > 0 ? _doc.sentences[_currentIndex] : null;
     final voiceProfile = widget.appState.voice.profileFor(_selectedVoice);
 
-    return Column(
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.space): () {
+          if (_isPlaying) {
+            _stopPlayback();
+          } else {
+            _startPlayback();
+          }
+        },
+        const SingleActivator(LogicalKeyboardKey.arrowLeft): () {
+          if (_currentIndex > 0) _jumpToSentence(_currentIndex - 1);
+        },
+        const SingleActivator(LogicalKeyboardKey.arrowRight): () {
+          if (_currentIndex + 1 < total) _jumpToSentence(_currentIndex + 1);
+        },
+      },
+      child: Focus(
+        autofocus: true,
+        child: Column(
       children: [
         // Top Document Picker & Import Bar
         Container(
@@ -615,7 +634,7 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    'Voice: ${voiceProfile.personalityTag} · Position auto-saved & synced across devices',
+                    'Voice: ${voiceProfile.lockedVoiceSummary} · Space = Play/Pause · Position synced',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: const TextStyle(
@@ -629,6 +648,8 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
           ),
         ),
       ],
+        ),
+      ),
     );
   }
 }

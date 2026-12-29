@@ -11,13 +11,17 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Release version without leading v (e.g., 1.3.0)'
+        description: 'Release version without leading v (e.g., 1.4.0)'
         required: true
-        default: '1.3.0'
+        default: '1.4.0'
         type: string
 
 permissions:
   contents: write
+
+concurrency:
+  group: build-all-platforms-release
+  cancel-in-progress: true
 
 jobs:
   resolve_version:
@@ -44,7 +48,7 @@ jobs:
           echo "Resolved release version: v$VER"
 
   build_windows:
-    name: Windows x64 Release
+    name: Windows x64 Inno Setup Installer (.exe)
     needs: resolve_version
     runs-on: windows-latest
     steps:
@@ -56,37 +60,43 @@ jobs:
       - run: flutter pub get
       - run: flutter build windows --release
 
-      - name: Sign Windows Executable (Authenticode or Family Trust Cert)
+      - name: Compile Inno Setup Installer (ascpi-quest-v<VERSION>-windows-setup.exe)
+        shell: pwsh
+        run: |
+          $iscc = Get-Command iscc -ErrorAction SilentlyContinue
+          if (-not $iscc) {
+            $isccPath = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          } else {
+            $isccPath = $iscc.Source
+          }
+          & $isccPath "/DMyAppVersion=${{ needs.resolve_version.outputs.version }}" "windows\installer.iss"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Sign Windows Installer & Executable (Authenticode or Family Trust Cert)
         shell: pwsh
         env:
           WINDOWS_CERT_BASE64: ${{ secrets.WINDOWS_CERT_BASE64 }}
           WINDOWS_CERT_PASSWORD: ${{ secrets.WINDOWS_CERT_PASSWORD }}
         run: |
-          $exe = "build\windows\x64\runner\Release\ascpi_quest.exe"
+          $setupExe = "build\windows\installer\ascpi-quest-v${{ needs.resolve_version.outputs.version }}-windows-setup.exe"
           if ($env:WINDOWS_CERT_BASE64 -and $env:WINDOWS_CERT_PASSWORD) {
             $certPath = "$env:RUNNER_TEMP\codesign.pfx"
             [IO.File]::WriteAllBytes($certPath, [Convert]::FromBase64String($env:WINDOWS_CERT_BASE64))
             $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1
             if ($signtool) {
-              & $signtool.FullName sign /fd SHA256 /f $certPath /p $env:WINDOWS_CERT_PASSWORD /tr http://timestamp.digicert.com /td SHA256 $exe
+              & $signtool.FullName sign /fd SHA256 /f $certPath /p $env:WINDOWS_CERT_PASSWORD /tr http://timestamp.digicert.com /td SHA256 $setupExe
             }
             Remove-Item -Force $certPath -ErrorAction SilentlyContinue
           } else {
             $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject "CN=ASCPi Quest (Raveena Family Build)" -CertStoreLocation Cert:\CurrentUser\My
-            Set-AuthenticodeSignature -FilePath $exe -Certificate $cert -HashAlgorithm SHA256 | Out-Null
-            Export-Certificate -Cert $cert -FilePath "build\windows\x64\runner\Release\ASCPiQuest-FamilyTrust.cer" | Out-Null
+            Set-AuthenticodeSignature -FilePath $setupExe -Certificate $cert -HashAlgorithm SHA256 | Out-Null
           }
-
-      - name: Package ascpi-quest-v<VERSION>-windows-x64.zip
-        shell: pwsh
-        run: |
-          $out = "ascpi-quest-v${{ needs.resolve_version.outputs.version }}-windows-x64.zip"
-          Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath $out -Force
+          Copy-Item $setupExe "." -Force
 
       - uses: actions/upload-artifact@v4
         with:
-          name: ascpi-quest-windows-x64
-          path: ascpi-quest-v*-windows-x64.zip
+          name: ascpi-quest-windows-setup
+          path: ascpi-quest-v*-windows-setup.exe
 
   build_android:
     name: Android Universal APK (Signed)
@@ -180,10 +190,10 @@ jobs:
         with:
           path: artifacts
 
-      - name: Collect Versioned Assets & SHA-256 Checksums
+      - name: Collect Versioned Installers & SHA-256 Checksums
         run: |
           mkdir -p release_assets
-          find artifacts -type f \( -name "*.zip" -o -name "*.apk" -o -name "*.ipa" \) -exec cp {} release_assets/ \;
+          find artifacts -type f \( -name "*.exe" -o -name "*.apk" -o -name "*.ipa" \) -exec cp {} release_assets/ \;
           (cd release_assets && sha256sum * > SHA256SUMS.txt)
           ls -lh release_assets/
 
@@ -195,10 +205,10 @@ jobs:
           make_latest: true
           fail_on_unmatched_files: false
           body: |
-            ### ASCPi Quest ${{ needs.resolve_version.outputs.tag }} — Multi-Platform Downloads for Raveena
+            ### ASCPi Quest ${{ needs.resolve_version.outputs.tag }} — Multi-Platform Installers for Raveena
             - **Web Preview (No Install):** https://tamangrabina.github.io/ascpi-quest/
-            - **Windows x64:** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-windows-x64.zip` *(unzip & run `ascpi_quest.exe`; click **More info → Run anyway** on SmartScreen or import `ASCPiQuest-FamilyTrust.cer` once)*
-            - **Android (Phone & Tablet):** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-android.apk` *(tap to install; allow "Install unknown apps" once)*
+            - **Windows x64 Installer:** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-windows-setup.exe` *(per-user Inno Setup installer — installs to `%LOCALAPPDATA%\Programs\ASCPiQuest`, updates silently in place via Settings → App Updates, and preserves all saved progress in `%APPDATA%`!)*
+            - **Android (Phone & Tablet):** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-android.apk` *(tap to install or update directly from Settings → App Updates)*
             - **iOS (iPhone & iPad):** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-ios-unsigned.ipa` *(install free via **AltStore** or **Sideloadly** with Apple ID)*
-            - **Verification:** `SHA256SUMS.txt` included for every build artifact.
+            - **Verification:** `SHA256SUMS.txt` included for every installer.
           files: release_assets/*

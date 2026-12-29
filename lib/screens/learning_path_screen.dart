@@ -120,10 +120,10 @@ class _LearningPathScreenState extends State<LearningPathScreen>
   Future<void> _openMilestoneChest(BuildContext context, CategoryInfo cat) async {
     await widget.appState.sound.play(SfxType.chestUnlock);
     widget.appState.overlay.trigger(
-      MascotOverlayEvent(
+      const MascotOverlayEvent(
         mascotId: MascotId.labPrincess,
         action: MascotOverlayAction.labPrincessCrownDrop,
-        caption: 'Milestone Chest! 2x Mastery Boost!',
+        caption: 'Double mastery active for 15 minutes!',
       ),
     );
     await widget.appState.activateGoldenCrownBoost();
@@ -198,7 +198,7 @@ class _LearningPathScreenState extends State<LearningPathScreen>
                         MascotOverlayEvent(
                           mascotId: MascotId.gopi,
                           action: MascotOverlayAction.gopiTopSwoop,
-                          caption: 'Squawk! Radar drill on ${weakest.name}!',
+                          caption: '${weakest.name} is due!',
                         ),
                       );
                       _openLesson(
@@ -621,6 +621,7 @@ class _PressableSkillNode extends StatefulWidget {
 
 class _PressableSkillNodeState extends State<_PressableSkillNode> {
   bool _pressed = false;
+  bool _hovered = false;
 
   @override
   Widget build(BuildContext context) {
@@ -643,7 +644,11 @@ class _PressableSkillNodeState extends State<_PressableSkillNode> {
         )
         .toColor();
 
-    return Column(
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
         // Floating START bubble for active pulsing node or Crown tag
@@ -710,16 +715,18 @@ class _PressableSkillNodeState extends State<_PressableSkillNode> {
           child: AnimatedBuilder(
             animation: widget.pulseAnimation,
             builder: (_, child) {
-              final glow = isActive ? (6.0 + widget.pulseAnimation.value * 8.0) : 0.0;
+              final glow = isActive
+                  ? (6.0 + widget.pulseAnimation.value * 8.0)
+                  : (_hovered ? 10.0 : 0.0);
               return Container(
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  boxShadow: isActive
+                  boxShadow: (isActive || _hovered)
                       ? [
                           BoxShadow(
-                            color: baseColor.withValues(alpha: 0.45),
+                            color: baseColor.withValues(alpha: 0.42),
                             blurRadius: glow,
-                            spreadRadius: 2,
+                            spreadRadius: _hovered ? 3 : 2,
                           ),
                         ]
                       : null,
@@ -728,10 +735,14 @@ class _PressableSkillNodeState extends State<_PressableSkillNode> {
               );
             },
             child: AnimatedContainer(
-              duration: const Duration(milliseconds: 80),
+              duration: const Duration(milliseconds: 90),
               width: s.kind == _SkillNodeKind.boss ? 82 : 76,
               height: s.kind == _SkillNodeKind.boss ? 76 : 70,
-              transform: Matrix4.translationValues(0, _pressed ? 4 : 0, 0),
+              transform: Matrix4.translationValues(
+                0,
+                _pressed ? 4 : (_hovered ? -2 : 0),
+                0,
+              ),
               decoration: BoxDecoration(
                 color: baseColor,
                 shape: BoxShape.circle,
@@ -779,6 +790,7 @@ class _PressableSkillNodeState extends State<_PressableSkillNode> {
           ),
         ),
       ],
+    ),
     );
   }
 }

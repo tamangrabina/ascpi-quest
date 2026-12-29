@@ -64,15 +64,16 @@ class VoiceTutorService extends ChangeNotifier {
     }
   }
 
-  /// Primary voice entrypoint: speaks [text] using [mascotId]'s distinct multi-speaker
-  /// voice profile (playing Kale's bark SFX or Gopi's parrot squawk SFX when appropriate).
+  /// Speaks [text] with [mascotId]'s permanently locked Kokoro-82M voice profile.
+  /// For Kale (soundEffectOnly), plays authentic `kale_bark.wav` SFX ONLY without talking.
+  /// For Gopi, plays `gopi_squawk.wav` followed by a brief reminder.
   Future<void> speak(
     MascotId mascotId,
     String text, {
     double? speedOverride,
     bool skipAnimalSfx = false,
   }) async {
-    if (!voiceEnabled || text.trim().isEmpty) return;
+    if (!voiceEnabled) return;
     var profile = profileFor(mascotId);
     if (speedOverride != null) {
       profile = profile.copyWith(speed: speedOverride);
@@ -85,6 +86,9 @@ class VoiceTutorService extends ChangeNotifier {
         await _soundService?.play(SfxType.powerParrotWhistle);
       }
     }
+
+    // Kale plays authentic barking SFX only (no talking narrator!)
+    if (profile.soundEffectOnly || text.trim().isEmpty) return;
 
     isSpeaking = true;
     activeSpeaker = mascotId;

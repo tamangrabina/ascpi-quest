@@ -33,7 +33,7 @@ external _SherpaWasmBridge? get _sherpaWasm;
 class _WebSpeechVoiceBackend implements VoicePlatformBackend {
   Completer<void>? _activeCompleter;
   bool _wasmReady = false;
-  int _numSpeakers = 109;
+  int _numSpeakers = 28;
 
   static const _maleHints = [
     'david', 'mark', 'guy', 'daniel', 'andrew', 'christopher', 'alex', 'male', 'george', 'ryan', 'eric', 'steffan'
@@ -44,12 +44,12 @@ class _WebSpeechVoiceBackend implements VoicePlatformBackend {
 
   @override
   String get engineLabel => _wasmReady
-      ? 'Sherpa-ONNX Web WASM (vits-vctk int8)'
-      : 'Sherpa-ONNX Web WASM (Web Speech Fallback Active)';
+      ? 'Sherpa-ONNX Kokoro-82M int8 (Web WASM)'
+      : 'Sherpa-ONNX Kokoro-82M (Web WASM + Web Speech Fallback)';
 
   @override
   String get modelName =>
-      _wasmReady ? (_sherpaWasm?.getModelName() ?? 'vits-vctk-int8-wasm') : 'vits-vctk-int8 (WASM + Web Speech Fallback)';
+      _wasmReady ? (_sherpaWasm?.getModelName() ?? 'kokoro-en-v0_19-int8') : 'kokoro-en-v0_19-int8';
 
   @override
   bool get supportsModelDownload => true;

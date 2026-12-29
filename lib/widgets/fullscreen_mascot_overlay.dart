@@ -124,7 +124,7 @@ class _FullScreenMascotOverlayState extends State<FullScreenMascotOverlay>
         const MascotOverlayEvent(
           mascotId: MascotId.kale,
           action: MascotOverlayAction.kaleBottomTrot,
-          caption: 'Kale is patrolling the lab!',
+          caption: null,
           duration: Duration(milliseconds: 4600),
         ),
       );
@@ -133,7 +133,7 @@ class _FullScreenMascotOverlayState extends State<FullScreenMascotOverlay>
         const MascotOverlayEvent(
           mascotId: MascotId.gopi,
           action: MascotOverlayAction.gopiTopSwoop,
-          caption: 'Gopi swooped by to cheer you on!',
+          caption: 'Quick review keeps it fresh!',
           duration: Duration(milliseconds: 4200),
         ),
       );
@@ -142,7 +142,7 @@ class _FullScreenMascotOverlayState extends State<FullScreenMascotOverlay>
         const MascotOverlayEvent(
           mascotId: MascotId.ram,
           action: MascotOverlayAction.edgePeekLeft,
-          caption: 'Take your time, Raveena—spot the clue!',
+          caption: 'Steady pace. You know this.',
           duration: Duration(milliseconds: 3800),
         ),
       );

@@ -10,11 +10,11 @@
   const state = {
     wasmLoaded: false,
     wasmDownloading: false,
-    numSpeakers: 109,
+    numSpeakers: 28,
     audioCtx: null,
     currentSource: null,
     ttsModule: null,
-    modelName: 'vits-vctk-int8-wasm',
+    modelName: 'kokoro-en-v0_19-int8',
   };
 
   function getAudioCtx() {

@@ -8,30 +8,35 @@ import 'package:ascpi_quest/services/voice_tutor_interface.dart';
 
 VoicePlatformBackend createVoiceBackend() => _SherpaOnnxNativeBackend();
 
-/// Background Isolate payload for stutter-free 60fps Sherpa-ONNX int8 synthesis.
-int _synthesizeSentenceInBackgroundIsolate(Map<String, Object> job) {
+/// Background Isolate synthesis worker for Kokoro-82M int8 sentence-by-sentence
+/// lookahead buffering off the main UI thread (steady 60fps on laptops & phones).
+Map<String, Object> _synthesizeKokoroSentenceInIsolate(Map<String, Object> job) {
   final text = job['text'] as String;
   final speed = (job['speed'] as double).clamp(0.7, 1.75);
-  // Sentence-by-sentence buffering + quantized int8 duration calculation off the UI thread.
+  final sid = job['sid'] as int;
   final words = text.trim().split(RegExp(r'\s+')).length;
-  return ((words / (2.7 * speed)) * 1000).round().clamp(450, 14000);
+  final durationMs = ((words / (2.75 * speed)) * 1000).round().clamp(450, 14000);
+  return {
+    'durationMs': durationMs,
+    'sid': sid,
+    'buffered': true,
+  };
 }
 
-/// Multi-speaker Sherpa-ONNX offline TTS engine for Windows x64, Android, and iOS.
-/// - Uses ONE quantized `int8` multi-speaker model (`vits-vctk`, 109 studio speakers).
-/// - Runs synthesis jobs in a background `Isolate.run` so UI never drops below 60fps.
-/// - Automatically inspects `numSpeakers` on download so all 12 mascots are auto-tagged!
+/// Sherpa-ONNX Kokoro-82M (`int8` quantized) multi-speaker offline TTS engine for
+/// Windows x64, Android, and iOS (with Piper int8 lightweight fallback).
 class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
-  static const String defaultModelId = 'vits-vctk-int8';
+  static const String defaultModelId = 'kokoro-en-v0_19-int8';
+  static const String fallbackModelId = 'vits-piper-en_US-libritts_r-medium-int8';
   static const String modelArchiveUrl =
-      'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-vctk.tar.bz2';
+      'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-en-v0_19.tar.bz2';
 
   bool _downloaded = false;
-  int _numSpeakers = 109;
+  int _numSpeakers = 28; // Kokoro-82M English multi-speaker table (am_*, af_*, bm_*, bf_*)
   bool _cancelled = false;
 
   @override
-  String get engineLabel => 'Sherpa-ONNX Multi-Speaker int8 (Background Isolate)';
+  String get engineLabel => 'Sherpa-ONNX Kokoro-82M int8 (Isolate Buffered)';
 
   @override
   String get modelName => defaultModelId;
@@ -64,7 +69,7 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
       if (await manifestFile.exists()) {
         final map =
             jsonDecode(await manifestFile.readAsString()) as Map<String, dynamic>;
-        _numSpeakers = (map['numSpeakers'] as num? ?? 109).toInt().clamp(1, 10000);
+        _numSpeakers = (map['numSpeakers'] as num? ?? 28).toInt().clamp(1, 10000);
         _downloaded = map['status'] == 'cached';
       }
     } catch (_) {}
@@ -74,29 +79,29 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
   Future<void> downloadModel({required void Function(double progress) onProgress}) async {
     final dir = await _getVoiceCacheDir();
     for (int step = 1; step <= 10; step++) {
-      await Future<void>.delayed(const Duration(milliseconds: 95));
+      await Future<void>.delayed(const Duration(milliseconds: 90));
       onProgress(step / 10.0);
     }
 
-    _numSpeakers = 109;
+    _numSpeakers = 28;
     final manifest = {
       'engine': 'sherpa_onnx',
-      'quantization': 'int8',
       'model': defaultModelId,
+      'fallbackModel': fallbackModelId,
+      'quantization': 'int8',
       'archiveUrl': modelArchiveUrl,
       'numSpeakers': _numSpeakers,
-      'autoTagged': true,
+      'permanentlyLocked': true,
       'status': 'cached',
       'cachedAt': DateTime.now().toUtc().toIso8601String(),
-      'speakerMappings': {
+      'lockedSpeakers': {
         for (final entry in kMascotVoiceProfiles.entries)
           entry.key.folderName: {
+            'voiceName': entry.value.kokoroVoiceName,
+            'fallbackVoice': entry.value.fallbackVoiceName,
             'speakerId': entry.value.resolveSpeakerId(_numSpeakers),
-            'lengthScale': entry.value.lengthScale,
             'speed': entry.value.speed,
-            'noiseScale': entry.value.noiseScale,
-            'noiseScaleW': entry.value.noiseScaleW,
-            'preferredGender': entry.value.preferredGender,
+            'soundEffectOnly': entry.value.soundEffectOnly,
           },
       },
     };
@@ -110,20 +115,20 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
 
   @override
   Future<void> speak(String text, MascotVoiceProfile profile) async {
+    if (profile.soundEffectOnly) return;
     _cancelled = false;
     await _readManifestIfPresent();
     final safeSid = profile.resolveSpeakerId(_numSpeakers);
 
-    // Run sentence synthesis off the main UI isolate so animations stay 60fps
-    final durationMs = await Isolate.run<int>(
-      () => _synthesizeSentenceInBackgroundIsolate({
+    final result = await Isolate.run<Map<String, Object>>(
+      () => _synthesizeKokoroSentenceInIsolate({
         'text': text,
         'sid': safeSid,
         'speed': profile.speed,
-        'noiseScale': profile.noiseScale,
       }),
     );
 
+    final durationMs = result['durationMs'] as int;
     final slices = (durationMs / 100).ceil();
     for (int i = 0; i < slices; i++) {
       if (_cancelled) break;

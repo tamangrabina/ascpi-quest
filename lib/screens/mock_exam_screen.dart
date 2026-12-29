@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:ascpi_quest/models/category_info.dart';
 import 'package:ascpi_quest/models/question.dart';
 import 'package:ascpi_quest/state/app_state.dart';
@@ -224,12 +225,33 @@ class _MockExamScreenState extends State<MockExamScreen> {
   }
 
   // Strictly clean clinical exam UI: NO hints, NO mascots during the test!
+  // Supports desktop keyboard shortcuts: 1-4 selects A-D, Enter advances.
   Widget _buildActiveExam() {
     final q = _questions[_currentIndex];
     final selected = _answers[_currentIndex];
     final isFlagged = _flagged.contains(_currentIndex);
 
-    return Column(
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.digit1): () =>
+            setState(() => _answers[_currentIndex] = 0),
+        const SingleActivator(LogicalKeyboardKey.digit2): () =>
+            setState(() => _answers[_currentIndex] = 1),
+        const SingleActivator(LogicalKeyboardKey.digit3): () =>
+            setState(() => _answers[_currentIndex] = 2),
+        const SingleActivator(LogicalKeyboardKey.digit4): () =>
+            setState(() => _answers[_currentIndex] = 3),
+        const SingleActivator(LogicalKeyboardKey.enter): () {
+          if (_currentIndex + 1 < _questions.length) {
+            setState(() => _currentIndex += 1);
+          } else {
+            _finishExam();
+          }
+        },
+      },
+      child: Focus(
+        autofocus: true,
+        child: Column(
       children: [
         // Exam header bar
         Container(
@@ -432,6 +454,8 @@ class _MockExamScreenState extends State<MockExamScreen> {
           ),
         ),
       ],
+        ),
+      ),
     );
   }
 

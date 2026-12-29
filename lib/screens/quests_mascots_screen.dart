@@ -55,12 +55,13 @@ class _QuestsMascotsScreenState extends State<QuestsMascotsScreen> {
         widget.appState.sound.play(SfxType.powerSparkle);
     }
 
-    widget.appState.voice.speak(id, profile.lines.first);
+    final spokenLine = profile.lines.isNotEmpty ? profile.lines.first : '';
+    widget.appState.voice.speak(id, spokenLine);
     widget.appState.overlay.trigger(
       MascotOverlayEvent(
         mascotId: id,
         action: _overlayActionFor(id),
-        caption: '${profile.displayName}: ${profile.signatureMove}!',
+        caption: spokenLine.isEmpty ? null : spokenLine,
       ),
     );
     widget.appState.setAnnouncement(
@@ -69,8 +70,8 @@ class _QuestsMascotsScreenState extends State<QuestsMascotsScreen> {
         expression:
             profile.isVillain ? MascotExpression.dramatic : MascotExpression.hyped,
         pose: MascotPose.signatureMove,
-        message: profile.lines.first,
-        moveBadge: profile.signatureMove,
+        message: spokenLine.isEmpty ? 'Bonus XP ready!' : spokenLine,
+        moveBadge: profile.roleTitle,
         showConfetti: !profile.isVillain,
       ),
     );
