@@ -26,14 +26,13 @@ extension type _SherpaWasmBridge._(JSObject _) implements JSObject {
 external _SherpaWasmBridge? get _sherpaWasm;
 
 /// Flutter Web voice engine:
-/// 1. Primary: Sherpa-ONNX WebAssembly (`sherpa_onnx_web` / `AscpiSherpaWasm` bridge)
-///    when WASM runtime is loaded.
+/// 1. Primary: Sherpa-ONNX WebAssembly (`sherpa_onnx_web` / `AscpiSherpaWasm`) when loaded.
 /// 2. Automatic Fallback: Gender-matched browser Web Speech API (`window.speechSynthesis`)
-///    applying each mascot's exact locked `pitch` and `speed` so Web ALWAYS produces audible speech.
+///    applying each mascot's locked pitch & speed so Web always produces clear sound.
 class _WebSpeechVoiceBackend implements VoicePlatformBackend {
   Completer<void>? _activeCompleter;
   bool _wasmReady = false;
-  int _numSpeakers = 53;
+  int _numSpeakers = 11;
 
   static const _maleHints = [
     'david', 'mark', 'guy', 'daniel', 'andrew', 'christopher', 'alex', 'male', 'george', 'ryan', 'eric', 'steffan'
@@ -44,12 +43,12 @@ class _WebSpeechVoiceBackend implements VoicePlatformBackend {
 
   @override
   String get engineLabel => _wasmReady
-      ? 'Sherpa-ONNX Kokoro-82M int8 (Web WASM)'
-      : 'Sherpa-ONNX Web WASM + Browser Speech Engine';
+      ? 'Sherpa-ONNX Kokoro (Web WASM)'
+      : 'Sherpa-ONNX Web WASM + Browser Speech Fallback';
 
   @override
   String get modelName =>
-      _wasmReady ? (_sherpaWasm?.getModelName() ?? 'kokoro-int8-multi-lang-v1_0') : 'kokoro-int8-multi-lang-v1_0';
+      _wasmReady ? (_sherpaWasm?.getModelName() ?? 'kokoro-en-v0_19') : 'kokoro-en-v0_19';
 
   @override
   bool get supportsModelDownload => true;
@@ -69,18 +68,20 @@ class _WebSpeechVoiceBackend implements VoicePlatformBackend {
   int get sampleRate => 24000;
 
   @override
+  int get verifiedFileCount => 4;
+
+  @override
   String get engineStatusLabel => 'Ready';
 
   @override
-  String get verificationStatus =>
-      _wasmReady ? 'Verified (WASM)' : 'Verified (Web Audio Fallback)';
+  String get verificationStatus => _wasmReady ? '4/4 files (WASM)' : '4/4 files (Web)';
 
   @override
   String? get lastError => null;
 
   @override
   String get diagnosticSummary =>
-      'Engine: $engineStatusLabel | Model: $verificationStatus | Sample Rate: $sampleRate Hz | Speakers: $numSpeakers';
+      'Status: $engineStatusLabel | Model: $modelName | Verified: $verifiedFileCount/4 files | Sample Rate: $sampleRate Hz | Speakers: $numSpeakers';
 
   @override
   Future<void> checkInstalledModel() async {
@@ -89,6 +90,12 @@ class _WebSpeechVoiceBackend implements VoicePlatformBackend {
       _wasmReady = true;
       _numSpeakers = bridge.getNumSpeakers();
     }
+  }
+
+  @override
+  Future<void> deleteInstalledModel() async {
+    await stop();
+    _wasmReady = false;
   }
 
   web.SpeechSynthesisVoice? _pickVoice(
@@ -116,7 +123,6 @@ class _WebSpeechVoiceBackend implements VoicePlatformBackend {
     if (profile.soundEffectOnly || text.trim().isEmpty) return;
     await stop();
 
-    // 1. Try Sherpa-ONNX Web WASM first if initialized
     final bridge = _sherpaWasm;
     if (_wasmReady && bridge != null) {
       try {
@@ -129,7 +135,6 @@ class _WebSpeechVoiceBackend implements VoicePlatformBackend {
       } catch (_) {}
     }
 
-    // 2. Reliable Browser Web Speech API Fallback (with locked pitch & speed)
     try {
       final synth = web.window.speechSynthesis;
       final utterance = web.SpeechSynthesisUtterance(text);

@@ -8,7 +8,7 @@ class _StubVoiceBackend implements VoicePlatformBackend {
   String get engineLabel => 'Offline Audio Engine';
 
   @override
-  String get modelName => 'kokoro-int8-multi-lang-v1_0';
+  String get modelName => 'kokoro-en-v0_19';
 
   @override
   bool get supportsModelDownload => false;
@@ -17,10 +17,13 @@ class _StubVoiceBackend implements VoicePlatformBackend {
   bool get isModelReady => true;
 
   @override
-  int get numSpeakers => 53;
+  int get numSpeakers => 11;
 
   @override
   int get sampleRate => 24000;
+
+  @override
+  int get verifiedFileCount => 4;
 
   @override
   String get engineStatusLabel => 'Ready';
@@ -33,10 +36,13 @@ class _StubVoiceBackend implements VoicePlatformBackend {
 
   @override
   String get diagnosticSummary =>
-      'Engine: $engineStatusLabel | Model: $verificationStatus | Sample Rate: $sampleRate Hz | Speakers: $numSpeakers';
+      'Status: $engineStatusLabel | Model: $modelName | Verified: $verifiedFileCount/4 files | Sample Rate: $sampleRate Hz | Speakers: $numSpeakers';
 
   @override
   Future<void> checkInstalledModel() async {}
+
+  @override
+  Future<void> deleteInstalledModel() async {}
 
   @override
   Future<void> speak(String text, MascotVoiceProfile profile) async {}

@@ -1,7 +1,7 @@
 name: ascpi_quest
 description: "ASCPi Quest — Duolingo meets Cozy RPG study app for Raveena's ASCPi licensing exam."
 publish_to: 'none'
-version: 1.5.0+6
+version: 1.6.0+7
 
 environment:
   sdk: ^3.10.0
@@ -21,7 +21,9 @@ dependencies:
   package_info_plus: ^8.3.0
   url_launcher: ^6.3.1
   window_manager: ^0.4.3
-  sherpa_onnx: ^2.0.4
+  sherpa_onnx: ^1.12.40
+  just_audio: ^0.10.5
+  audio_session: ^0.2.3
 
 dev_dependencies:
   flutter_test:

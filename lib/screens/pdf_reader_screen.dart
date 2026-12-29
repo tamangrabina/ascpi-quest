@@ -175,6 +175,18 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
 
   Future<void> _startPlayback() async {
     if (_doc.sentences.isEmpty) return;
+    if (!widget.appState.voice.isModelReady) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(
+              'Download the Offline Voice Engine in Settings first to read aloud!',
+            ),
+          ),
+        );
+      }
+      return;
+    }
     final gen = ++_playbackGeneration;
     setState(() => _isPlaying = true);
     if (_keepScreenAwake) {

@@ -14,16 +14,19 @@ class VoiceDownloadProgress {
   });
 
   String get formattedProgress {
-    if (stage == 'extracting') return 'Extracting Kokoro model files...';
-    if (stage == 'verifying') return 'Verifying model files & initializing Sherpa-ONNX...';
+    if (stage == 'extracting') return 'Extracting voice engine...';
+    if (stage == 'verifying') {
+      return 'Verifying 4/4 model files & initializing Sherpa-ONNX...';
+    }
     if (totalBytes > 0) {
       final dlMb = (downloadedBytes / (1024 * 1024)).toStringAsFixed(1);
       final totMb = (totalBytes / (1024 * 1024)).toStringAsFixed(1);
-      return 'Downloading Kokoro-82M int8: $dlMb MB / $totMb MB';
+      final pct = ((downloadedBytes / totalBytes) * 100).clamp(0, 100).round();
+      return 'Downloading kokoro-en-v0_19: $dlMb MB / $totMb MB ($pct%)';
     }
     if (downloadedBytes > 0) {
       final dlMb = (downloadedBytes / (1024 * 1024)).toStringAsFixed(1);
-      return 'Downloading Kokoro-82M int8: $dlMb MB...';
+      return 'Downloading kokoro-en-v0_19: $dlMb MB...';
     }
     return 'Connecting to k2-fsa/sherpa-onnx Releases...';
   }
@@ -36,14 +39,16 @@ abstract class VoicePlatformBackend {
   bool get isModelReady;
   int get numSpeakers;
   int get sampleRate;
+  int get verifiedFileCount;
   String get engineStatusLabel;
   String get verificationStatus;
   String? get lastError;
 
   String get diagnosticSummary =>
-      'Engine: $engineStatusLabel | Model: $verificationStatus | Sample Rate: $sampleRate Hz | Speakers: $numSpeakers';
+      'Status: $engineStatusLabel | Model: $modelName | Verified: $verifiedFileCount/4 files | Sample Rate: $sampleRate Hz | Speakers: $numSpeakers';
 
   Future<void> checkInstalledModel();
+  Future<void> deleteInstalledModel();
   Future<void> speak(String text, MascotVoiceProfile profile);
   Future<void> stop();
   Future<void> downloadModel({

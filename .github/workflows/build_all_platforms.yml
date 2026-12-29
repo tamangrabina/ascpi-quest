@@ -1,6 +1,6 @@
 # Versioned Multi-Platform Build & GitHub Release Pipeline for ASCPi Quest
 # Hosted strictly on Raveena's GitHub (tamangrabina/ascpi-quest) — NOT Utsav's GitHub
-# Targets: Windows x64, Windows ARM64, macOS (.dmg), Linux x64 (.tar.gz), Android (.apk), iOS (.ipa)
+# Targets: Windows x64, Windows ARM64, macOS, Linux x64, Android (Phone/Tablet), iOS (iPhone/iPad)
 name: Build All Platforms (Windows, macOS, Linux, Android, iOS)
 
 on:
@@ -12,9 +12,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Release version without leading v (e.g., 1.5.0)'
+        description: 'Release version without leading v (e.g., 1.6.0)'
         required: true
-        default: '1.5.0'
+        default: '1.6.0'
         type: string
 
 permissions:
@@ -59,7 +59,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter build windows --release --target-platform=windows-arm64
+      - run: flutter build windows --release
 
       - name: Compile Inno Setup Installer (ascpi-quest-v<VERSION>-windows-x64-setup.exe)
         shell: pwsh
@@ -96,7 +96,7 @@ jobs:
           path: ascpi-quest-v*-windows-x64-setup.exe
 
   build_windows_arm64:
-    name: Windows ARM64 Build (.exe / .zip)
+    name: Windows ARM64 Bundle (.zip / .exe)
     needs: resolve_version
     runs-on: windows-11-arm
     continue-on-error: true
@@ -109,36 +109,32 @@ jobs:
           architecture: x64
           cache: true
       - run: flutter pub get
-      - run: flutter build windows --release --target-platform=windows-arm64
+      - name: Build Windows Release on ARM64 Runner
+        shell: pwsh
+        run: |
+          # Clear ARM64 JAVA_HOME so optional desktop plugins never mismatch jvm.lib arch
+          Remove-Item Env:JAVA_HOME -ErrorAction SilentlyContinue
+          Remove-Item Env:JAVA_HOME_21_ARM64 -ErrorAction SilentlyContinue
+          flutter build windows --release
 
-      - name: Package Windows ARM64 Installer or Zip Bundle
+      - name: Package Windows ARM64 Artifact (Unique Filename)
         shell: pwsh
         run: |
           $ver = "${{ needs.resolve_version.outputs.version }}"
-          $releaseDir = if (Test-Path "build\windows\arm64\runner\Release") { "build\windows\arm64\runner\Release" } else { "build\windows\x64\runner\Release" }
-          $archDir = if (Test-Path "build\windows\arm64\runner\Release") { "arm64" } else { "x64" }
-          $iscc = Get-Command iscc -ErrorAction SilentlyContinue
-          $isccPath = if ($iscc) { $iscc.Source } elseif (Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe") { "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" } else { $null }
-          if ($isccPath -and $archDir -eq "arm64") {
-            & $isccPath "/DMyAppVersion=$ver" "/DMyArch=arm64" "windows\installer.iss"
-            $setupExe = "build\windows\installer\ascpi-quest-v$ver-windows-arm64-setup.exe"
-            if (Test-Path $setupExe) {
-              Copy-Item $setupExe "." -Force
-            }
+          $releaseDir = if (Test-Path "build\windows\arm64\runner\Release") {
+            "build\windows\arm64\runner\Release"
+          } else {
+            "build\windows\x64\runner\Release"
           }
-          if (-not (Test-Path "ascpi-quest-v$ver-windows-arm64-setup.exe")) {
-            Compress-Archive -Path "$releaseDir\*" -DestinationPath "ascpi-quest-v$ver-windows-arm64.zip" -Force
-          }
+          Compress-Archive -Path "$releaseDir\*" -DestinationPath "ascpi-quest-v$ver-windows-arm64.zip" -Force
 
       - uses: actions/upload-artifact@v4
         with:
           name: ascpi-quest-windows-arm64
-          path: |
-            ascpi-quest-v*-windows-arm64-setup.exe
-            ascpi-quest-v*-windows-arm64.zip
+          path: ascpi-quest-v*-windows-arm64.zip
 
   build_macos:
-    name: macOS Universal App (.dmg)
+    name: macOS App (.dmg)
     needs: resolve_version
     runs-on: macos-15-intel
     continue-on-error: true
@@ -288,7 +284,7 @@ jobs:
         with:
           path: artifacts
 
-      - name: Collect All Platform Installers & SHA-256 Checksums
+      - name: Collect All 6 Platform Installers & SHA-256 Checksums
         run: |
           mkdir -p release_assets
           find artifacts -type f \( -name "*.exe" -o -name "*.zip" -o -name "*.dmg" -o -name "*.tar.gz" -o -name "*.apk" -o -name "*.ipa" \) -exec cp {} release_assets/ \;
@@ -306,11 +302,11 @@ jobs:
             ### ASCPi Quest ${{ needs.resolve_version.outputs.tag }} — Multi-Platform Installers for Raveena
             - **Web Preview (No Install):** https://tamangrabina.github.io/ascpi-quest/
             - **Windows x64 Installer:** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-windows-x64-setup.exe` *(per-user Inno Setup installer — upgrades silently in place via Settings → App Updates, preserving `%APPDATA%` progress)*
-            - **Windows ARM64:** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-windows-arm64-setup.exe` (or `.zip`)
+            - **Windows ARM64:** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-windows-arm64.zip`
             - **macOS (Apple Silicon & Intel):** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-macos.dmg`
             - **Linux x64:** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-linux-x64.tar.gz`
-            - **Android (Phone & Tablet):** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-android.apk`
-            - **iOS (iPhone & iPad):** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-ios-unsigned.ipa` *(install free via AltStore or Sideloadly)*
-            - **Offline Voice Engine:** Real Sherpa-ONNX Kokoro-82M `int8` (`kokoro-int8-multi-lang-v1_0`) with verified download, extraction, pitch/speed tuning for all 12 mascots, and audible RIFF WAV playback!
+            - **Android (Phone & Tablet):** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-android.apk` *(includes `INTERNET` permission + `just_audio` + `audio_session` focus for offline Kokoro TTS)*
+            - **iOS (iPhone & iPad):** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-ios-unsigned.ipa` *(install free via AltStore or Sideloadly; configured with `AVAudioSession.playback` so voice works even with Silent switch on)*
+            - **Offline Voice Engine:** Real Sherpa-ONNX (`kokoro-en-v0_19`) with verified 4/4 file checks (`model.onnx`, `voices.bin`, `tokens.txt`, `espeak-ng-data/`), background `Isolate` synthesis, RIFF WAV encoding, and audible playback across every OS.
             - **Verification:** `SHA256SUMS.txt` included for every build.
           files: release_assets/*

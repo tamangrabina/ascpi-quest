@@ -25,6 +25,7 @@ class VoiceTutorService extends ChangeNotifier {
   bool get isModelReady => kIsWeb || _backend.isModelReady;
   int get numSpeakers => _backend.numSpeakers;
   int get sampleRate => _backend.sampleRate;
+  int get verifiedFileCount => _backend.verifiedFileCount;
   String get engineStatusLabel => _backend.engineStatusLabel;
   String get verificationStatus => _backend.verificationStatus;
   String? get lastError => _backend.lastError;
@@ -39,12 +40,20 @@ class VoiceTutorService extends ChangeNotifier {
     required Map<String, MascotVoiceOverride> overrides,
   }) {
     _overrides = Map.unmodifiable(overrides);
-    // Verify real files on disk instead of blindly trusting a boolean flag!
+    // Always verify actual files on disk (4/4 components) instead of trusting a boolean flag.
     checkInstalledModel();
   }
 
   Future<void> checkInstalledModel() async {
     await _backend.checkInstalledModel();
+    notifyListeners();
+  }
+
+  Future<void> deleteVoiceModel() async {
+    if (isDownloading) return;
+    await _backend.deleteInstalledModel();
+    downloadProgress = 0.0;
+    downloadStatusText = '';
     notifyListeners();
   }
 
@@ -81,7 +90,7 @@ class VoiceTutorService extends ChangeNotifier {
     }
   }
 
-  /// Speaks [text] with [mascotId]'s permanently locked Kokoro-82M voice profile.
+  /// Speaks [text] with [mascotId]'s permanently locked `kokoro-en-v0_19` voice profile.
   /// For Kale (`soundEffectOnly`), plays authentic `kale_bark.wav` SFX ONLY without talking.
   /// For Gopi, plays `gopi_squawk.wav` followed by a brief reminder.
   Future<void> speak(

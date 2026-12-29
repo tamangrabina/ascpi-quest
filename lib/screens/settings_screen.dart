@@ -120,7 +120,7 @@ class SettingsScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           const Text(
-                            'Sherpa-ONNX Kokoro-82M Voice Engine (int8)',
+                            'Sherpa-ONNX Offline Voice Engine (kokoro-en-v0_19)',
                             style: TextStyle(fontWeight: FontWeight.w800),
                           ),
                           const SizedBox(height: 6),
@@ -207,7 +207,7 @@ class SettingsScreen extends StatelessWidget {
                                         ? 'Retry Download'
                                         : (appState.voice.isModelReady
                                             ? 'Voice Engine Ready'
-                                            : 'Download Voice Engine')),
+                                            : 'Download Offline Voice Engine')),
                                 icon: appState.voice.lastError != null
                                     ? Icons.refresh_rounded
                                     : (appState.voice.isModelReady
@@ -226,6 +226,23 @@ class SettingsScreen extends StatelessWidget {
                                     ? () => appState.downloadVoiceTutorModel()
                                     : null,
                               ),
+                              if (!kIsWeb &&
+                                  (appState.voice.isModelReady ||
+                                      appState.voice.verifiedFileCount > 0 ||
+                                      appState.voice.lastError != null))
+                                OutlinedButton.icon(
+                                  onPressed: appState.voice.isDownloading
+                                      ? null
+                                      : () => appState
+                                          .deleteAndRedownloadVoiceModel(
+                                            redownload: true,
+                                          ),
+                                  icon: const Icon(
+                                    Icons.delete_sweep_rounded,
+                                    size: 18,
+                                  ),
+                                  label: const Text('Delete / Re-download'),
+                                ),
                               OutlinedButton.icon(
                                 onPressed: appState.voice.isDownloading
                                     ? null
@@ -235,7 +252,7 @@ class SettingsScreen extends StatelessWidget {
                                               .showSnackBar(
                                             const SnackBar(
                                               content: Text(
-                                                'Tap "Download Voice Engine" first to install the offline Kokoro model.',
+                                                'Tap "Download Offline Voice Engine" first to install kokoro-en-v0_19.',
                                               ),
                                             ),
                                           );
@@ -273,7 +290,7 @@ class SettingsScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       const Text(
-                        'Permanently locked to Kokoro-82M int8 voices (auto-tagged on download; Kale uses authentic bark SFX only). Tap Test Voice to audition.',
+                        'Permanently locked to kokoro-en-v0_19 voices (Kale uses authentic bark SFX only). Tap Test Voice to hear real audio.',
                         style: TextStyle(
                           fontSize: 12,
                           color: AppColors.inkMuted,

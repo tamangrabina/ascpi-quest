@@ -1,4 +1,4 @@
-# ASCPi Quest (v1.5.0)
+# ASCPi Quest (v1.6.0)
 
 A free, open-source, multi-device Flutter study RPG built for **Raveena** to prepare for the **MLS(ASCPi)** licensing exam — built natively for **Windows x64**, **Windows ARM64**, **macOS**, **Linux x64**, **Android (Phone & Tablet)**, **iOS (iPhone & iPad)**, and **Flutter Web Preview**.
 

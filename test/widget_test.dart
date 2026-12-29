@@ -90,13 +90,17 @@ void main() {
 
     expect(uniqueSids.length, MascotId.values.length);
     expect(kMascotVoiceProfiles[MascotId.utsav]!.kokoroVoiceName, 'am_adam');
+    expect(kMascotVoiceProfiles[MascotId.utsav]!.speakerId, 5);
     expect(kMascotVoiceProfiles[MascotId.utsav]!.pitch, 1.00);
-    expect(kMascotVoiceProfiles[MascotId.ram]!.kokoroVoiceName, 'am_onyx');
+    expect(kMascotVoiceProfiles[MascotId.ram]!.kokoroVoiceName, 'bm_george');
+    expect(kMascotVoiceProfiles[MascotId.ram]!.speakerId, 9);
     expect(kMascotVoiceProfiles[MascotId.ram]!.speed, 0.93);
     expect(kMascotVoiceProfiles[MascotId.ram]!.pitch, 0.94);
-    expect(kMascotVoiceProfiles[MascotId.shantiMaya]!.kokoroVoiceName, 'af_heart');
+    expect(kMascotVoiceProfiles[MascotId.shantiMaya]!.kokoroVoiceName, 'af_bella');
+    expect(kMascotVoiceProfiles[MascotId.shantiMaya]!.speakerId, 1);
     expect(kMascotVoiceProfiles[MascotId.shantiMaya]!.pitch, 0.98);
     expect(kMascotVoiceProfiles[MascotId.lordAmnesia]!.kokoroVoiceName, 'bm_lewis');
+    expect(kMascotVoiceProfiles[MascotId.lordAmnesia]!.speakerId, 10);
     expect(kMascotVoiceProfiles[MascotId.lordAmnesia]!.speed, 0.85);
     expect(kMascotVoiceProfiles[MascotId.lordAmnesia]!.pitch, 0.84);
     expect(kMascotVoiceProfiles[MascotId.kale]!.soundEffectOnly, isTrue);

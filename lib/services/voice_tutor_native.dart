@@ -3,8 +3,10 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
 import 'package:archive/archive_io.dart';
-import 'package:audioplayers/audioplayers.dart';
+import 'package:audio_session/audio_session.dart';
+import 'package:audioplayers/audioplayers.dart' as ap;
 import 'package:http/http.dart' as http;
+import 'package:just_audio/just_audio.dart' as ja;
 import 'package:path_provider/path_provider.dart';
 import 'package:sherpa_onnx/sherpa_onnx.dart' as sherpa_onnx;
 import 'package:ascpi_quest/services/mascot_voice_profiles.dart';
@@ -18,7 +20,6 @@ class _VerifiedModelPaths {
   final String voicesPath;
   final String tokensPath;
   final String dataDir;
-  final String lexiconPath;
 
   const _VerifiedModelPaths({
     required this.rootDir,
@@ -26,7 +27,6 @@ class _VerifiedModelPaths {
     required this.voicesPath,
     required this.tokensPath,
     required this.dataDir,
-    required this.lexiconPath,
   });
 }
 
@@ -47,22 +47,19 @@ void _writePcm16WavFile({
     }
   }
 
-  // RIFF header
   writeAscii(0, 'RIFF');
   buffer.setUint32(4, fileSize, Endian.little);
   writeAscii(8, 'WAVE');
 
-  // fmt chunk
   writeAscii(12, 'fmt ');
-  buffer.setUint32(16, 16, Endian.little); // PCM fmt chunk size
-  buffer.setUint16(20, 1, Endian.little); // AudioFormat = 1 (PCM)
+  buffer.setUint32(16, 16, Endian.little);
+  buffer.setUint16(20, 1, Endian.little); // PCM
   buffer.setUint16(22, 1, Endian.little); // Mono
   buffer.setUint32(24, sampleRate, Endian.little);
-  buffer.setUint32(28, sampleRate * 2, Endian.little); // ByteRate
-  buffer.setUint16(32, 2, Endian.little); // BlockAlign
-  buffer.setUint16(34, 16, Endian.little); // BitsPerSample
+  buffer.setUint32(28, sampleRate * 2, Endian.little);
+  buffer.setUint16(32, 2, Endian.little);
+  buffer.setUint16(34, 16, Endian.little);
 
-  // data chunk
   writeAscii(36, 'data');
   buffer.setUint32(40, dataSize, Endian.little);
 
@@ -77,19 +74,22 @@ void _writePcm16WavFile({
   File(filePath).writeAsBytesSync(buffer.buffer.asUint8List(), flush: true);
 }
 
-/// Pure-Dart `.tar.bz2` extraction runner executed inside a background `Isolate.run`.
+/// Pure-Dart streaming `.tar.bz2` extraction inside a background `Isolate.run`
+/// (works on Android, iOS, Windows, macOS, and Linux with zero external CLI tools).
 Future<void> _extractTarBz2InIsolate(Map<String, String> args) async {
   final archivePath = args['archivePath']!;
   final outDir = args['outDir']!;
   await extractFileToDisk(archivePath, outDir);
 }
 
-/// Long-lived background Isolate worker that keeps `sherpa_onnx.OfflineTts` warm in memory
-/// so every sentence synthesizes quickly without blocking the 60fps UI thread.
+/// Dedicated long-lived background worker `Isolate` (`SendPort`/`ReceivePort`) that calls
+/// `sherpa_onnx.initBindings()` once and keeps `OfflineTts` warm in memory so mobile & desktop
+/// UI stays at a steady 60fps with zero jank.
 void _ttsWorkerIsolateMain(SendPort mainSendPort) {
   final workerReceive = ReceivePort();
   mainSendPort.send(workerReceive.sendPort);
 
+  bool bindingsReady = false;
   sherpa_onnx.OfflineTts? tts;
 
   workerReceive.listen((dynamic raw) {
@@ -102,16 +102,16 @@ void _ttsWorkerIsolateMain(SendPort mainSendPort) {
         tts?.free();
         tts = null;
 
-        sherpa_onnx.initBindings();
+        if (!bindingsReady) {
+          sherpa_onnx.initBindings();
+          bindingsReady = true;
+        }
 
         final kokoro = sherpa_onnx.OfflineTtsKokoroModelConfig(
           model: raw['modelPath'] as String,
           voices: raw['voicesPath'] as String,
           tokens: raw['tokensPath'] as String,
-          // ignore: deprecated_member_use
           dataDir: raw['dataDir'] as String,
-          lexicon: raw['lexiconPath'] as String,
-          lang: 'en',
           lengthScale: 1.0,
         );
         final modelCfg = sherpa_onnx.OfflineTtsModelConfig(
@@ -122,7 +122,6 @@ void _ttsWorkerIsolateMain(SendPort mainSendPort) {
         );
         final cfg = sherpa_onnx.OfflineTtsConfig(
           model: modelCfg,
-          maxNumSentences: 1,
         );
 
         tts = sherpa_onnx.OfflineTts(cfg);
@@ -155,8 +154,8 @@ void _ttsWorkerIsolateMain(SendPort mainSendPort) {
         final pitch = (raw['pitch'] as double).clamp(0.75, 1.25);
         final outWavPath = raw['outWavPath'] as String;
 
-        // Compensate generation speed by pitch so net speaking rate stays accurate
-        // while the RIFF WAV sample rate shifts pitch naturally with zero artifacts.
+        // Compensate generation speed by pitch so speaking cadence matches profile.speed
+        // while the RIFF WAV sample rate shifts pitch cleanly with zero artifacts.
         final genSpeed = (speed / pitch).clamp(0.65, 1.70);
         final audio = tts!.generate(text: text, sid: sid, speed: genSpeed);
         if (audio.samples.isEmpty || audio.sampleRate <= 0) {
@@ -201,31 +200,42 @@ void _ttsWorkerIsolateMain(SendPort mainSendPort) {
   });
 }
 
-/// Real Sherpa-ONNX Kokoro-82M (`kokoro-int8-multi-lang-v1_0`) multi-speaker offline TTS engine
-/// for Windows x64, Windows ARM64, macOS, Linux, Android, and iOS.
+/// Real Sherpa-ONNX Kokoro-82M (`kokoro-en-v0_19`) multi-speaker offline TTS engine
+/// for Android, iOS, Windows (x64 & ARM64), macOS, and Linux.
+/// Uses `just_audio` + `audio_session` (`.playback` for iOS Silent-switch override & Android focus)
+/// on mobile/macOS, and `audioplayers` on Windows/Linux for 100% native OS audio output.
 class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
-  static const String defaultModelId = 'kokoro-int8-multi-lang-v1_0';
+  static const String defaultModelId = 'kokoro-en-v0_19';
   static const String modelArchiveUrl =
-      'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2';
+      'https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-en-v0_19.tar.bz2';
 
   bool _engineReady = false;
-  int _numSpeakers = 53;
+  int _numSpeakers = 11;
   int _sampleRate = 24000;
+  int _verifiedFileCount = 0;
   String _engineStatus = 'Not Downloaded';
-  String _verificationStatus = 'Not Installed';
+  String _verificationStatus = '0/4 files';
   String? _lastError;
   bool _cancelled = false;
+  bool _audioSessionConfigured = false;
   int _wavCounter = 0;
 
   Isolate? _workerIsolate;
   SendPort? _workerSendPort;
-  AudioPlayer? _audioPlayer;
+
+  // Mobile & macOS player (`just_audio` + `audio_session`)
+  ja.AudioPlayer? _justAudioPlayer;
+  // Windows & Linux desktop player (`audioplayers`)
+  ap.AudioPlayer? _desktopAudioPlayer;
   Completer<void>? _playbackCompleter;
+
+  bool get _useJustAudio =>
+      Platform.isAndroid || Platform.isIOS || Platform.isMacOS;
 
   @override
   String get engineLabel => _engineReady
-      ? 'Sherpa-ONNX Kokoro-82M int8 (Native Offline)'
-      : 'Sherpa-ONNX Kokoro-82M int8 ($_engineStatus)';
+      ? 'Sherpa-ONNX Kokoro ($defaultModelId · Offline)'
+      : 'Sherpa-ONNX Kokoro ($_engineStatus)';
 
   @override
   String get modelName => defaultModelId;
@@ -243,6 +253,9 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
   int get sampleRate => _sampleRate;
 
   @override
+  int get verifiedFileCount => _verifiedFileCount;
+
+  @override
   String get engineStatusLabel => _engineStatus;
 
   @override
@@ -253,12 +266,12 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
 
   @override
   String get diagnosticSummary =>
-      'Engine: $_engineStatus | Model: $_verificationStatus | Sample Rate: $_sampleRate Hz | Speakers: $_numSpeakers';
+      'Status: $_engineStatus | Model: $defaultModelId | Verified: $_verifiedFileCount/4 files | Sample Rate: $_sampleRate Hz | Speakers: $_numSpeakers';
 
-  Future<Directory> _getKokoroRootDir() async {
+  Future<Directory> _getModelRootDir() async {
     final base = await getApplicationSupportDirectory();
     final dir = Directory(
-      '${base.path}${Platform.pathSeparator}sherpa_models${Platform.pathSeparator}kokoro',
+      '${base.path}${Platform.pathSeparator}sherpa_models${Platform.pathSeparator}$defaultModelId',
     );
     if (!await dir.exists()) {
       await dir.create(recursive: true);
@@ -266,19 +279,22 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
     return dir;
   }
 
-  /// Explicitly checks that ALL 4 required Kokoro model components exist and are non-empty:
-  /// 1. `model.int8.onnx` (or `model.onnx`)
+  /// Explicitly verifies all 4 required components exist and are non-empty on disk:
+  /// 1. `model.onnx`
   /// 2. `voices.bin`
   /// 3. `tokens.txt`
   /// 4. `espeak-ng-data/` directory (non-empty)
-  /// Plus resolves `lexicon-us-en.txt` / `lexicon-gb-en.txt` for sherpa_onnx v2.0 phonemization.
-  Future<({ _VerifiedModelPaths? paths, String? missingReason })>
+  Future<({ _VerifiedModelPaths? paths, int count, String? missingReason })>
       _verifyExtractedFiles(Directory root) async {
     if (!await root.exists()) {
-      return (paths: null, missingReason: 'Missing model directory: sherpa_models/kokoro');
+      return (
+        paths: null,
+        count: 0,
+        missingReason: 'Missing model folder: sherpa_models/$defaultModelId',
+      );
     }
 
-    // Archive extracts into either root/ directly or root/kokoro-int8-multi-lang-v1_0/
+    // Archive extracts into root/ directly OR root/kokoro-en-v0_19/
     final candidates = <Directory>[root];
     await for (final entity in root.list(followLinks: false)) {
       if (entity is Directory && !entity.path.endsWith('espeak-ng-data')) {
@@ -286,74 +302,101 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
       }
     }
 
-    Directory? modelDir;
-    File? modelFile;
+    Directory bestDir = root;
+    int bestCount = -1;
     for (final dir in candidates) {
-      final int8 = File('${dir.path}${Platform.pathSeparator}model.int8.onnx');
-      final fp32 = File('${dir.path}${Platform.pathSeparator}model.onnx');
-      if (await int8.exists() && await int8.length() > 1024 * 1024) {
-        modelDir = dir;
-        modelFile = int8;
-        break;
-      }
-      if (await fp32.exists() && await fp32.length() > 1024 * 1024) {
-        modelDir = dir;
-        modelFile = fp32;
-        break;
+      int c = 0;
+      if (await File('${dir.path}${Platform.pathSeparator}model.onnx').exists()) c++;
+      if (await File('${dir.path}${Platform.pathSeparator}voices.bin').exists()) c++;
+      if (await File('${dir.path}${Platform.pathSeparator}tokens.txt').exists()) c++;
+      if (await Directory('${dir.path}${Platform.pathSeparator}espeak-ng-data').exists()) c++;
+      if (c > bestCount) {
+        bestCount = c;
+        bestDir = dir;
       }
     }
 
-    if (modelDir == null || modelFile == null) {
+    int verified = 0;
+    final missing = <String>[];
+
+    final modelFile = File('${bestDir.path}${Platform.pathSeparator}model.onnx');
+    if (await modelFile.exists() && await modelFile.length() > 1024 * 1024) {
+      verified++;
+    } else {
+      missing.add('model.onnx');
+    }
+
+    final voicesFile = File('${bestDir.path}${Platform.pathSeparator}voices.bin');
+    if (await voicesFile.exists() && await voicesFile.length() > 1024) {
+      verified++;
+    } else {
+      missing.add('voices.bin');
+    }
+
+    final tokensFile = File('${bestDir.path}${Platform.pathSeparator}tokens.txt');
+    if (await tokensFile.exists() && await tokensFile.length() > 64) {
+      verified++;
+    } else {
+      missing.add('tokens.txt');
+    }
+
+    final espeakDir = Directory('${bestDir.path}${Platform.pathSeparator}espeak-ng-data');
+    if (await espeakDir.exists() && !(await espeakDir.list().isEmpty)) {
+      verified++;
+    } else {
+      missing.add('espeak-ng-data/');
+    }
+
+    if (missing.isNotEmpty) {
       return (
         paths: null,
-        missingReason: 'Missing required file: model.int8.onnx (or model.onnx)',
+        count: verified,
+        missingReason: 'Missing required files: ${missing.join(', ')}',
       );
-    }
-
-    final voicesFile = File('${modelDir.path}${Platform.pathSeparator}voices.bin');
-    if (!await voicesFile.exists() || await voicesFile.length() < 1024) {
-      return (paths: null, missingReason: 'Missing required file: voices.bin');
-    }
-
-    final tokensFile = File('${modelDir.path}${Platform.pathSeparator}tokens.txt');
-    if (!await tokensFile.exists() || await tokensFile.length() < 64) {
-      return (paths: null, missingReason: 'Missing required file: tokens.txt');
-    }
-
-    final espeakDir = Directory('${modelDir.path}${Platform.pathSeparator}espeak-ng-data');
-    if (!await espeakDir.exists() || (await espeakDir.list().isEmpty)) {
-      return (
-        paths: null,
-        missingReason: 'Missing required directory: espeak-ng-data/',
-      );
-    }
-
-    // Collect English lexicon files bundled inside kokoro-int8-multi-lang-v1_0
-    final lexicons = <String>[];
-    for (final name in const ['lexicon-us-en.txt', 'lexicon-gb-en.txt']) {
-      final lf = File('${modelDir.path}${Platform.pathSeparator}$name');
-      if (await lf.exists() && await lf.length() > 64) {
-        lexicons.add(lf.path);
-      }
     }
 
     return (
       paths: _VerifiedModelPaths(
-        rootDir: modelDir.path,
+        rootDir: bestDir.path,
         modelPath: modelFile.path,
         voicesPath: voicesFile.path,
         tokensPath: tokensFile.path,
         dataDir: espeakDir.path,
-        lexiconPath: lexicons.join(','),
       ),
+      count: 4,
       missingReason: null,
     );
+  }
+
+  Future<void> _configureMobileAudioSession() async {
+    if (_audioSessionConfigured || !_useJustAudio) return;
+    try {
+      final session = await AudioSession.instance;
+      await session.configure(const AudioSessionConfiguration(
+        avAudioSessionCategory: AVAudioSessionCategory.playback,
+        avAudioSessionCategoryOptions: AVAudioSessionCategoryOptions.duckOthers,
+        avAudioSessionMode: AVAudioSessionMode.spokenAudio,
+        avAudioSessionRouteSharingPolicy:
+            AVAudioSessionRouteSharingPolicy.defaultPolicy,
+        avAudioSessionSetActiveOptions: AVAudioSessionSetActiveOptions.none,
+        androidAudioAttributes: AndroidAudioAttributes(
+          contentType: AndroidAudioContentType.speech,
+          flags: AndroidAudioFlags.none,
+          usage: AndroidAudioUsage.media,
+        ),
+        androidAudioFocusGainType: AndroidAudioFocusGainType.gainTransientMayDuck,
+        androidWillPauseWhenDucked: false,
+      ));
+      await session.setActive(true);
+      _audioSessionConfigured = true;
+    } catch (_) {}
   }
 
   Future<SendPort> _ensureWorkerIsolate() async {
     if (_workerSendPort != null) return _workerSendPort!;
     final readyPort = ReceivePort();
-    _workerIsolate = await Isolate.spawn(_ttsWorkerIsolateMain, readyPort.sendPort);
+    _workerIsolate =
+        await Isolate.spawn(_ttsWorkerIsolateMain, readyPort.sendPort);
     _workerSendPort = await readyPort.first as SendPort;
     readyPort.close();
     return _workerSendPort!;
@@ -380,20 +423,19 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
       'voicesPath': paths.voicesPath,
       'tokensPath': paths.tokensPath,
       'dataDir': paths.dataDir,
-      'lexiconPath': paths.lexiconPath,
     });
     if (resp['ok'] == true) {
       _sampleRate = (resp['sampleRate'] as int? ?? 24000).clamp(8000, 48000);
-      _numSpeakers = (resp['numSpeakers'] as int? ?? 53).clamp(1, 1000);
+      _numSpeakers = (resp['numSpeakers'] as int? ?? 11).clamp(1, 1000);
+      _verifiedFileCount = 4;
       _engineReady = true;
       _engineStatus = 'Ready';
-      _verificationStatus = 'Verified';
+      _verificationStatus = '4/4 files';
       _lastError = null;
       return true;
     }
     _engineReady = false;
     _engineStatus = 'Init Failed';
-    _verificationStatus = 'Engine Error';
     _lastError = 'Sherpa-ONNX initialization failed: ${resp['error']}';
     return false;
   }
@@ -401,15 +443,15 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
   @override
   Future<void> checkInstalledModel() async {
     try {
-      final root = await _getKokoroRootDir();
+      final root = await _getModelRootDir();
       final check = await _verifyExtractedFiles(root);
+      _verifiedFileCount = check.count;
+      _verificationStatus = '${check.count}/4 files';
       if (check.paths == null) {
         _engineReady = false;
         _engineStatus = 'Not Downloaded';
-        _verificationStatus = 'Not Installed';
         return;
       }
-      _verificationStatus = 'Verified';
       _engineStatus = 'Initializing...';
       await _initNativeEngine(check.paths!);
     } catch (e) {
@@ -419,19 +461,31 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
     }
   }
 
-  Future<bool> _trySystemTarExtract(String archivePath, String outDir) async {
-    if (!Platform.isWindows && !Platform.isMacOS && !Platform.isLinux) {
-      return false;
+  @override
+  Future<void> deleteInstalledModel() async {
+    await stop();
+    if (_workerSendPort != null) {
+      try {
+        await _sendWorkerCommand(<String, Object?>{'cmd': 'dispose'})
+            .timeout(const Duration(seconds: 2));
+      } catch (_) {}
     }
+    _workerIsolate?.kill(priority: Isolate.immediate);
+    _workerIsolate = null;
+    _workerSendPort = null;
+
     try {
-      final res = await Process.run(
-        'tar',
-        ['-xjf', archivePath, '-C', outDir],
-      );
-      return res.exitCode == 0;
-    } catch (_) {
-      return false;
-    }
+      final root = await _getModelRootDir();
+      if (await root.exists()) {
+        await root.delete(recursive: true);
+      }
+    } catch (_) {}
+
+    _engineReady = false;
+    _verifiedFileCount = 0;
+    _verificationStatus = '0/4 files';
+    _engineStatus = 'Not Downloaded';
+    _lastError = null;
   }
 
   @override
@@ -440,12 +494,13 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
   }) async {
     _lastError = null;
     _engineReady = false;
+    _verifiedFileCount = 0;
     _engineStatus = 'Downloading';
-    _verificationStatus = 'Pending';
+    _verificationStatus = '0/4 files';
 
-    final kokoroDir = await _getKokoroRootDir();
+    final modelRoot = await _getModelRootDir();
     final tempArchive = File(
-      '${kokoroDir.parent.path}${Platform.pathSeparator}kokoro_model.tar.bz2',
+      '${modelRoot.parent.path}${Platform.pathSeparator}$defaultModelId.tar.bz2',
     );
 
     final client = http.Client();
@@ -461,7 +516,7 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
       final response = await client.send(request);
       if (response.statusCode < 200 || response.statusCode >= 300) {
         throw HttpException(
-          'Failed to download Kokoro archive (HTTP ${response.statusCode})',
+          'Download failed (HTTP ${response.statusCode}) from GitHub Releases.',
         );
       }
 
@@ -474,7 +529,7 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
         sink.add(chunk);
         received += chunk.length;
         final now = DateTime.now();
-        if (now.difference(lastEmit).inMilliseconds >= 120 ||
+        if (now.difference(lastEmit).inMilliseconds >= 140 ||
             (totalBytes > 0 && received >= totalBytes)) {
           lastEmit = now;
           final frac = totalBytes > 0
@@ -491,17 +546,18 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
       await sink.flush();
       await sink.close();
 
-      if (!await tempArchive.exists() || await tempArchive.length() < 10 * 1024 * 1024) {
+      if (!await tempArchive.exists() ||
+          await tempArchive.length() < 10 * 1024 * 1024) {
         throw const FileSystemException(
           'Downloaded archive is incomplete or corrupted (under 10 MB).',
         );
       }
 
-      // Clean target folder before extraction so stale partial files never interfere
-      if (await kokoroDir.exists()) {
-        await kokoroDir.delete(recursive: true);
+      // Clean target directory before extracting fresh files
+      if (await modelRoot.exists()) {
+        await modelRoot.delete(recursive: true);
       }
-      await kokoroDir.create(recursive: true);
+      await modelRoot.create(recursive: true);
 
       _engineStatus = 'Extracting';
       onProgress(VoiceDownloadProgress(
@@ -511,18 +567,16 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
         stage: 'extracting',
       ));
 
-      final extractedByTar =
-          await _trySystemTarExtract(tempArchive.path, kokoroDir.path);
-      if (!extractedByTar) {
-        await Isolate.run<void>(
-          () => _extractTarBz2InIsolate({
-            'archivePath': tempArchive.path,
-            'outDir': kokoroDir.path,
-          }),
-        );
-      }
+      // Pure-Dart streaming extraction inside background Isolate — works identically
+      // on Android, iOS, Windows, macOS, and Linux with zero external CLI tools!
+      await Isolate.run<void>(
+        () => _extractTarBz2InIsolate({
+          'archivePath': tempArchive.path,
+          'outDir': modelRoot.path,
+        }),
+      );
 
-      // Remove compressed archive to reclaim ~126 MB disk space
+      // Reclaim archive disk space immediately after extraction
       try {
         if (await tempArchive.exists()) {
           await tempArchive.delete();
@@ -537,16 +591,17 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
         stage: 'verifying',
       ));
 
-      // Explicitly verify every required component exists and is non-empty on disk
-      final verified = await _verifyExtractedFiles(kokoroDir);
+      final verified = await _verifyExtractedFiles(modelRoot);
+      _verifiedFileCount = verified.count;
+      _verificationStatus = '${verified.count}/4 files';
       if (verified.paths == null) {
-        _verificationStatus = verified.missingReason ?? 'Verification Failed';
         _engineStatus = 'Error';
         _lastError = verified.missingReason;
-        throw StateError(verified.missingReason ?? 'Model files missing after extraction.');
+        throw StateError(
+          verified.missingReason ?? 'Model files missing after extraction.',
+        );
       }
 
-      // Initialize real sherpa_onnx.OfflineTts inside the background worker Isolate
       final ok = await _initNativeEngine(verified.paths!);
       if (!ok) {
         throw StateError(_lastError ?? 'Sherpa-ONNX failed to initialize.');
@@ -566,11 +621,6 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
     } finally {
       client.close();
     }
-  }
-
-  AudioPlayer _getOrCreatePlayer() {
-    _audioPlayer ??= AudioPlayer();
-    return _audioPlayer!;
   }
 
   @override
@@ -614,7 +664,47 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
       return;
     }
 
-    final player = _getOrCreatePlayer();
+    if (_useJustAudio) {
+      await _playWithJustAudio(wavPath);
+    } else {
+      await _playWithDesktopAudioPlayers(wavPath);
+    }
+  }
+
+  Future<void> _playWithJustAudio(String wavPath) async {
+    await _configureMobileAudioSession();
+    _justAudioPlayer ??= ja.AudioPlayer();
+    final player = _justAudioPlayer!;
+    final completer = Completer<void>();
+    _playbackCompleter = completer;
+
+    late final StreamSubscription<ja.PlayerState> sub;
+    sub = player.playerStateStream.listen((state) {
+      if (state.processingState == ja.ProcessingState.completed &&
+          !completer.isCompleted) {
+        completer.complete();
+      }
+    });
+
+    try {
+      await player.setFilePath(wavPath);
+      await player.setVolume(1.0);
+      unawaited(player.play());
+      await completer.future.timeout(
+        const Duration(seconds: 45),
+        onTimeout: () {},
+      );
+    } finally {
+      await sub.cancel();
+      if (_playbackCompleter == completer) {
+        _playbackCompleter = null;
+      }
+    }
+  }
+
+  Future<void> _playWithDesktopAudioPlayers(String wavPath) async {
+    _desktopAudioPlayer ??= ap.AudioPlayer();
+    final player = _desktopAudioPlayer!;
     final completer = Completer<void>();
     _playbackCompleter = completer;
 
@@ -624,8 +714,8 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
     });
 
     try {
-      await player.setReleaseMode(ReleaseMode.stop);
-      await player.play(DeviceFileSource(wavPath));
+      await player.setReleaseMode(ap.ReleaseMode.stop);
+      await player.play(ap.DeviceFileSource(wavPath));
       await completer.future.timeout(
         const Duration(seconds: 45),
         onTimeout: () {},
@@ -642,17 +732,14 @@ class _SherpaOnnxNativeBackend implements VoicePlatformBackend {
   Future<void> stop() async {
     _cancelled = true;
     try {
-      await _audioPlayer?.stop();
+      await _justAudioPlayer?.stop();
+    } catch (_) {}
+    try {
+      await _desktopAudioPlayer?.stop();
     } catch (_) {}
     if (_playbackCompleter != null && !_playbackCompleter!.isCompleted) {
       _playbackCompleter!.complete();
     }
     _playbackCompleter = null;
-  }
-
-  void dispose() {
-    _workerIsolate?.kill(priority: Isolate.immediate);
-    _workerIsolate = null;
-    _workerSendPort = null;
   }
 }

@@ -634,6 +634,16 @@ class AppState extends ChangeNotifier {
     return true;
   }
 
+  Future<void> deleteAndRedownloadVoiceModel({bool redownload = false}) async {
+    await voice.deleteVoiceModel();
+    _progress = _progress.copyWith(voiceModelDownloaded: false);
+    await _persist();
+    notifyListeners();
+    if (redownload) {
+      await downloadVoiceTutorModel();
+    }
+  }
+
   Future<void> updateMascotVoiceOverride(
     MascotId id, {
     int? speakerId,
