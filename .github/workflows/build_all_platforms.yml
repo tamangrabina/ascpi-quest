@@ -59,7 +59,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - run: flutter build windows --release
+      - run: flutter build windows --release --target-platform=windows-arm64
 
       - name: Compile Inno Setup Installer (ascpi-quest-v<VERSION>-windows-x64-setup.exe)
         shell: pwsh
@@ -109,7 +109,7 @@ jobs:
           architecture: x64
           cache: true
       - run: flutter pub get
-      - run: flutter build windows --release
+      - run: flutter build windows --release --target-platform=windows-arm64
 
       - name: Package Windows ARM64 Installer or Zip Bundle
         shell: pwsh
@@ -140,7 +140,7 @@ jobs:
   build_macos:
     name: macOS Universal App (.dmg)
     needs: resolve_version
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     continue-on-error: true
     timeout-minutes: 30
     steps:
@@ -256,7 +256,7 @@ jobs:
   build_ios:
     name: iOS Unsigned IPA (iPhone & iPad)
     needs: resolve_version
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     continue-on-error: true
     timeout-minutes: 30
     steps:
