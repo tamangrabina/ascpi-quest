@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:ascpi_quest/config/app_version.dart';
 import 'package:ascpi_quest/models/category_info.dart';
 import 'package:ascpi_quest/models/mascot.dart';
 import 'package:ascpi_quest/services/sync_service.dart';
@@ -25,9 +26,22 @@ class SettingsScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Text(
-                'Settings, Voice Tutor & Sync',
-                style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  const Text(
+                    'Settings, Voice Tutor & Sync',
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.w900),
+                  ),
+                  Chip(
+                    avatar: const Icon(Icons.verified_rounded,
+                        size: 16, color: AppColors.primaryGreenDark),
+                    label: const Text(
+                      'ASCPi Quest $kAppBuildLabel',
+                      style: TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 16),
 
@@ -105,15 +119,15 @@ class SettingsScreen extends StatelessWidget {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const Text(
-                                  'Sherpa-ONNX Offline Voice Pack',
+                                  'Sherpa-ONNX Multi-Speaker Voice Pack (int8)',
                                   style: TextStyle(fontWeight: FontWeight.w800),
                                 ),
                                 Text(
                                   kIsWeb
-                                      ? 'Web Preview uses browser Web Speech API automatically (zero download).'
+                                      ? 'Web WASM bridge ready (${appState.voice.numSpeakers} speakers auto-tagged + Web Speech emergency fallback).'
                                       : (appState.voice.isModelReady
-                                          ? 'Offline voice model cached locally on device.'
-                                          : 'Download on demand to keep initial app install small.'),
+                                          ? 'Auto-Tagged 12/12 distinct voices (${appState.voice.numSpeakers} speakers cached locally).'
+                                          : 'Downloads 1 quantized int8 model and auto-tags all 12 mascots automatically.'),
                                   style: const TextStyle(
                                     fontSize: 12.5,
                                     color: AppColors.inkMuted,
@@ -127,15 +141,13 @@ class SettingsScreen extends StatelessWidget {
                             label: appState.voice.isDownloading
                                 ? '${(appState.voice.downloadProgress * 100).round()}%'
                                 : (appState.voice.isModelReady
-                                    ? 'Voice Ready'
-                                    : 'Download Voice Tutor'),
-                            icon: Icons.download_rounded,
+                                    ? 'Auto-Tagged (12/12)'
+                                    : 'Download & Auto-Tag'),
+                            icon: Icons.auto_awesome_rounded,
                             color: appState.voice.isModelReady
                                 ? AppColors.primaryGreen
                                 : AppColors.skyBlue,
-                            onPressed: (!kIsWeb &&
-                                    !appState.voice.isDownloading &&
-                                    !appState.voice.isModelReady)
+                            onPressed: (!appState.voice.isDownloading)
                                 ? () => appState.downloadVoiceTutorModel()
                                 : null,
                           ),

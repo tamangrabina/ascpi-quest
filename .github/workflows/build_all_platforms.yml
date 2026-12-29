@@ -1,4 +1,4 @@
-# Full Multi-Platform Build & Release Pipeline for ASCPi Quest
+# Versioned Multi-Platform Build & GitHub Release Pipeline for ASCPi Quest
 # Hosted on Raveena's GitHub (tamangrabina/ascpi-quest) — NOT Utsav's GitHub
 name: Build All Platforms (Windows, Android, iOS)
 
@@ -9,13 +9,43 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Release version without leading v (e.g., 1.3.0)'
+        required: true
+        default: '1.3.0'
+        type: string
 
 permissions:
   contents: write
 
 jobs:
+  resolve_version:
+    name: Resolve Release Version
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.ver.outputs.version }}
+      tag: ${{ steps.ver.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ver
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            RAW="${{ github.event.inputs.version }}"
+            VER="${RAW#v}"
+          elif [[ "${{ github.ref }}" == refs/tags/v* ]]; then
+            RAW="${{ github.ref_name }}"
+            VER="${RAW#v}"
+          else
+            VER=$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d'+' -f1)
+          fi
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
+          echo "tag=v$VER" >> "$GITHUB_OUTPUT"
+          echo "Resolved release version: v$VER"
+
   build_windows:
     name: Windows x64 Release
+    needs: resolve_version
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,7 +56,7 @@ jobs:
       - run: flutter pub get
       - run: flutter build windows --release
 
-      - name: Sign Windows Executable (Authenticode if cert secret configured)
+      - name: Sign Windows Executable (Authenticode or Family Trust Cert)
         shell: pwsh
         env:
           WINDOWS_CERT_BASE64: ${{ secrets.WINDOWS_CERT_BASE64 }}
@@ -39,27 +69,28 @@ jobs:
             $signtool = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\signtool.exe" | Sort-Object FullName -Descending | Select-Object -First 1
             if ($signtool) {
               & $signtool.FullName sign /fd SHA256 /f $certPath /p $env:WINDOWS_CERT_PASSWORD /tr http://timestamp.digicert.com /td SHA256 $exe
-              Write-Output "Authenticode-signed ascpi_quest.exe with organization/personal PFX."
             }
             Remove-Item -Force $certPath -ErrorAction SilentlyContinue
           } else {
-            Write-Output "No WINDOWS_CERT_BASE64 secret configured; generating self-signed family cert for optional local trust."
             $cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject "CN=ASCPi Quest (Raveena Family Build)" -CertStoreLocation Cert:\CurrentUser\My
             Set-AuthenticodeSignature -FilePath $exe -Certificate $cert -HashAlgorithm SHA256 | Out-Null
             Export-Certificate -Cert $cert -FilePath "build\windows\x64\runner\Release\ASCPiQuest-FamilyTrust.cer" | Out-Null
           }
 
-      - name: Package ascpi-quest-windows-x64.zip
+      - name: Package ascpi-quest-v<VERSION>-windows-x64.zip
         shell: pwsh
-        run: Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath ascpi-quest-windows-x64.zip -Force
+        run: |
+          $out = "ascpi-quest-v${{ needs.resolve_version.outputs.version }}-windows-x64.zip"
+          Compress-Archive -Path build\windows\x64\runner\Release\* -DestinationPath $out -Force
 
       - uses: actions/upload-artifact@v4
         with:
           name: ascpi-quest-windows-x64
-          path: ascpi-quest-windows-x64.zip
+          path: ascpi-quest-v*-windows-x64.zip
 
   build_android:
     name: Android Universal APK (Signed)
+    needs: resolve_version
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -84,7 +115,6 @@ jobs:
             ALIAS="${ANDROID_KEY_ALIAS:-ascpiquest}"
             STORE_PW="$ANDROID_STORE_PASSWORD"
             KEY_PW="${ANDROID_KEY_PASSWORD:-$ANDROID_STORE_PASSWORD}"
-            echo "Using persistent Android release keystore from repository secrets."
           else
             ALIAS="ascpiquest"
             STORE_PW="AscpiQuestRelease2026!"
@@ -97,7 +127,6 @@ jobs:
               -storepass "$STORE_PW" \
               -keypass "$KEY_PW" \
               -dname "CN=ASCPi Quest, OU=Study App, O=Raveena, L=Lab, ST=MLS, C=US"
-            echo "Generated self-signed release keystore for universal APK."
           fi
           cat <<EOF > android/key.properties
           storePassword=$STORE_PW
@@ -108,19 +137,20 @@ jobs:
 
       - run: flutter pub get
       - run: flutter build apk --release
-      - name: Rename Universal Signed APK
-        run: cp build/app/outputs/flutter-apk/app-release.apk ascpi-quest-android.apk
+      - name: Package ascpi-quest-v<VERSION>-android.apk
+        run: cp build/app/outputs/flutter-apk/app-release.apk "ascpi-quest-v${{ needs.resolve_version.outputs.version }}-android.apk"
 
       - uses: actions/upload-artifact@v4
         with:
           name: ascpi-quest-android
-          path: ascpi-quest-android.apk
+          path: ascpi-quest-v*-android.apk
 
   build_ios:
     name: iOS Unsigned IPA (AltStore / Sideloadly / Xcode)
+    needs: resolve_version
     runs-on: macos-latest
     continue-on-error: true
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -129,20 +159,20 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter build ios --release --no-codesign
-      - name: Package ascpi-quest-ios-unsigned.ipa
+      - name: Package ascpi-quest-v<VERSION>-ios-unsigned.ipa
         run: |
           mkdir -p Payload
           cp -R build/ios/iphoneos/Runner.app Payload/Runner.app
-          zip -qry ascpi-quest-ios-unsigned.ipa Payload
+          zip -qry "ascpi-quest-v${{ needs.resolve_version.outputs.version }}-ios-unsigned.ipa" Payload
 
       - uses: actions/upload-artifact@v4
         with:
           name: ascpi-quest-ios-unsigned
-          path: ascpi-quest-ios-unsigned.ipa
+          path: ascpi-quest-v*-ios-unsigned.ipa
 
   publish_release:
-    name: Publish GitHub Release & Checksums
-    needs: [build_windows, build_android, build_ios]
+    name: Publish Versioned GitHub Release
+    needs: [resolve_version, build_windows, build_android, build_ios]
     if: always() && (needs.build_windows.result == 'success' || needs.build_android.result == 'success')
     runs-on: ubuntu-latest
     steps:
@@ -150,23 +180,25 @@ jobs:
         with:
           path: artifacts
 
-      - name: Collect Release Assets & SHA-256 Checksums
+      - name: Collect Versioned Assets & SHA-256 Checksums
         run: |
           mkdir -p release_assets
           find artifacts -type f \( -name "*.zip" -o -name "*.apk" -o -name "*.ipa" \) -exec cp {} release_assets/ \;
           (cd release_assets && sha256sum * > SHA256SUMS.txt)
           ls -lh release_assets/
 
-      - name: Publish Release to Raveena's GitHub
+      - name: Publish Versioned GitHub Release on Raveena's Repo
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || 'latest' }}
-          name: ${{ startsWith(github.ref, 'refs/tags/v') && format('ASCPi Quest {0}', github.ref_name) || 'ASCPi Quest — Latest Multi-Platform Build' }}
+          tag_name: ${{ needs.resolve_version.outputs.tag }}
+          name: ASCPi Quest ${{ needs.resolve_version.outputs.tag }}
+          make_latest: true
           fail_on_unmatched_files: false
           body: |
-            ### ASCPi Quest — Multi-Platform Downloads for Raveena
+            ### ASCPi Quest ${{ needs.resolve_version.outputs.tag }} — Multi-Platform Downloads for Raveena
             - **Web Preview (No Install):** https://tamangrabina.github.io/ascpi-quest/
-            - **Windows x64:** Download `ascpi-quest-windows-x64.zip`, unzip, and run `ascpi_quest.exe` *(if SmartScreen appears, click **More info → Run anyway**, or double-click `ASCPiQuest-FamilyTrust.cer` once to install into Trusted Root).*
-            - **Android (Phone & Tablet):** Download `ascpi-quest-android.apk` and tap to install *(enable "Install unknown apps" once; if Play Protect asks, tap **More details → Install anyway**).*
-            - **iOS (iPhone & iPad):** Download `ascpi-quest-ios-unsigned.ipa` and install free with your Apple ID via **AltStore** or **Sideloadly** (no paid Apple Developer account required).
+            - **Windows x64:** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-windows-x64.zip` *(unzip & run `ascpi_quest.exe`; click **More info → Run anyway** on SmartScreen or import `ASCPiQuest-FamilyTrust.cer` once)*
+            - **Android (Phone & Tablet):** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-android.apk` *(tap to install; allow "Install unknown apps" once)*
+            - **iOS (iPhone & iPad):** `ascpi-quest-${{ needs.resolve_version.outputs.tag }}-ios-unsigned.ipa` *(install free via **AltStore** or **Sideloadly** with Apple ID)*
+            - **Verification:** `SHA256SUMS.txt` included for every build artifact.
           files: release_assets/*

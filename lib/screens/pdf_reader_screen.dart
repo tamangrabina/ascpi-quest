@@ -316,7 +316,9 @@ class _PdfReaderScreenState extends State<PdfReaderScreen> {
                           size: 16,
                           color: selected ? Colors.white : cat.color,
                         ),
-                        label: Text(cat.shortCode),
+                        label: Text(
+                          '${cat.name} (${widget.appState.content.questionsForCategory(cat.id).length} Qs)',
+                        ),
                         selected: selected,
                         selectedColor: cat.color,
                         labelStyle: TextStyle(

@@ -68,8 +68,8 @@ ThemeData buildAscpiTheme() {
   );
 }
 
-/// Chunky Duolingo-style tactile 3D button with bottom bezel.
-class QuestButton extends StatelessWidget {
+/// Chunky Duolingo-style tactile 3D button with physical press-down micro-animation.
+class QuestButton extends StatefulWidget {
   final String label;
   final VoidCallback? onPressed;
   final Color color;
@@ -92,47 +92,68 @@ class QuestButton extends StatelessWidget {
   });
 
   @override
+  State<QuestButton> createState() => _QuestButtonState();
+}
+
+class _QuestButtonState extends State<QuestButton> {
+  bool _pressed = false;
+
+  @override
   Widget build(BuildContext context) {
-    final enabled = onPressed != null;
-    final bg = enabled ? color : const Color(0xFFCBD5E1);
+    final enabled = widget.onPressed != null;
+    final bg = enabled ? widget.color : const Color(0xFFCBD5E1);
     final bottom = enabled
-        ? (shadowColor ??
-            HSLColor.fromColor(color)
+        ? (widget.shadowColor ??
+            HSLColor.fromColor(widget.color)
                 .withLightness(
-                  (HSLColor.fromColor(color).lightness - 0.14).clamp(0.0, 1.0),
+                  (HSLColor.fromColor(widget.color).lightness - 0.14)
+                      .clamp(0.0, 1.0),
                 )
                 .toColor())
         : const Color(0xFF94A3B8);
 
-    final content = Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onPressed,
-        borderRadius: BorderRadius.circular(16),
-        child: Container(
-          padding: padding,
+    final depth = (_pressed && enabled) ? 1.0 : 4.0;
+    final yShift = (_pressed && enabled) ? 3.0 : 0.0;
+
+    final content = GestureDetector(
+      onTapDown: enabled ? (_) => setState(() => _pressed = true) : null,
+      onTapUp: enabled
+          ? (_) {
+              setState(() => _pressed = false);
+              widget.onPressed?.call();
+            }
+          : null,
+      onTapCancel: enabled ? () => setState(() => _pressed = false) : null,
+      child: AnimatedScale(
+        scale: (_pressed && enabled) ? 0.985 : 1.0,
+        duration: const Duration(milliseconds: 80),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 80),
+          transform: Matrix4.translationValues(0, yShift, 0),
+          margin: EdgeInsets.only(bottom: 4.0 - depth),
+          padding: widget.padding,
           decoration: BoxDecoration(
             color: bg,
             borderRadius: BorderRadius.circular(16),
             border: Border(
-              bottom: BorderSide(color: bottom, width: 4),
+              bottom: BorderSide(color: bottom, width: depth),
             ),
           ),
           child: Row(
-            mainAxisSize: expanded ? MainAxisSize.max : MainAxisSize.min,
+            mainAxisSize: widget.expanded ? MainAxisSize.max : MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              if (icon != null) ...[
-                Icon(icon, color: textColor, size: 20),
+              if (widget.icon != null) ...[
+                Icon(widget.icon, color: widget.textColor, size: 20),
                 const SizedBox(width: 8),
               ],
               Flexible(
                 child: Text(
-                  label,
+                  widget.label,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    color: textColor,
+                    color: widget.textColor,
                     fontWeight: FontWeight.w800,
                     fontSize: 15,
                     letterSpacing: 0.2,
@@ -145,6 +166,8 @@ class QuestButton extends StatelessWidget {
       ),
     );
 
-    return expanded ? SizedBox(width: double.infinity, child: content) : content;
+    return widget.expanded
+        ? SizedBox(width: double.infinity, child: content)
+        : content;
   }
 }

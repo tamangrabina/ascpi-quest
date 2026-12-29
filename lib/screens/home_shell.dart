@@ -29,10 +29,10 @@ class _HomeShellState extends State<HomeShell> {
   int _tabIndex = 0;
 
   static const _destinations = [
-    (label: 'Learn Path', icon: Icons.route_rounded),
+    (label: 'Learn', icon: Icons.route_rounded),
     (label: 'Reader', icon: Icons.menu_book_rounded),
     (label: 'Mock Exam', icon: Icons.assignment_turned_in_rounded),
-    (label: 'Quests & Squad', icon: Icons.emoji_events_rounded),
+    (label: 'Badges', icon: Icons.emoji_events_rounded),
     (label: 'Settings', icon: Icons.tune_rounded),
   ];
 

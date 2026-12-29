@@ -6,11 +6,34 @@ import 'package:ascpi_quest/services/voice_tutor_interface.dart';
 
 VoicePlatformBackend createVoiceBackend() => _WebSpeechVoiceBackend();
 
-/// Lightweight browser Web Speech API fallback for the no-install Flutter Web preview.
-/// Matches male vs. female browser voices deterministically so every mascot sounds distinct
-/// AND awaits speech completion cleanly so Natural Reader auto-advances in real time!
+@JS('AscpiSherpaWasm')
+extension type _SherpaWasmBridge._(JSObject _) implements JSObject {
+  external bool isAvailable();
+  external bool isReady();
+  external int getNumSpeakers();
+  external String getModelName();
+  external JSPromise<JSBoolean> initModel();
+  external JSPromise<JSBoolean> speak(
+    String text,
+    int speakerId,
+    double speed,
+    double noiseScale,
+  );
+  external void stop();
+}
+
+@JS('AscpiSherpaWasm')
+external _SherpaWasmBridge? get _sherpaWasm;
+
+/// Flutter Web voice engine:
+/// 1. Primary: Sherpa-ONNX WebAssembly (`sherpa_onnx_web` / `AscpiSherpaWasm` bridge)
+///    running quantized int8 multi-speaker VITS-VCTK synthesis when loaded.
+/// 2. Emergency Fallback: Gender-matched browser Web Speech API so speech ALWAYS works
+///    immediately on GitHub Pages without blocking or failing.
 class _WebSpeechVoiceBackend implements VoicePlatformBackend {
   Completer<void>? _activeCompleter;
+  bool _wasmReady = false;
+  int _numSpeakers = 109;
 
   static const _maleHints = [
     'david', 'mark', 'guy', 'daniel', 'andrew', 'christopher', 'alex', 'male', 'george', 'ryan', 'eric', 'steffan'
@@ -20,25 +43,26 @@ class _WebSpeechVoiceBackend implements VoicePlatformBackend {
   ];
 
   @override
-  String get engineLabel => 'Web Speech API (Gender-Matched Preview Fallback)';
+  String get engineLabel => _wasmReady
+      ? 'Sherpa-ONNX Web WASM (vits-vctk int8)'
+      : 'Sherpa-ONNX Web WASM (Web Speech Fallback Active)';
 
   @override
-  String get modelName => 'Browser Multi-Voice SpeechSynthesis';
+  String get modelName =>
+      _wasmReady ? (_sherpaWasm?.getModelName() ?? 'vits-vctk-int8-wasm') : 'vits-vctk-int8 (WASM + Web Speech Fallback)';
 
   @override
-  bool get supportsModelDownload => false;
+  bool get supportsModelDownload => true;
 
   @override
   bool get isModelReady => true;
 
   @override
   int get numSpeakers {
-    try {
-      final voices = web.window.speechSynthesis.getVoices();
-      return voices.length > 0 ? voices.length : 109;
-    } catch (_) {
-      return 109;
+    if (_wasmReady && _sherpaWasm != null) {
+      return _sherpaWasm!.getNumSpeakers();
     }
+    return _numSpeakers;
   }
 
   web.SpeechSynthesisVoice? _pickVoice(
@@ -64,6 +88,23 @@ class _WebSpeechVoiceBackend implements VoicePlatformBackend {
   @override
   Future<void> speak(String text, MascotVoiceProfile profile) async {
     await stop();
+
+    // 1. Try Sherpa-ONNX Web WASM first if initialized
+    final bridge = _sherpaWasm;
+    if (_wasmReady && bridge != null) {
+      try {
+        final safeSid = profile.resolveSpeakerId(numSpeakers);
+        final ok = (await bridge
+                .speak(text, safeSid, profile.speed, profile.noiseScale)
+                .toDart)
+            .toDart;
+        if (ok) return;
+      } catch (_) {
+        // Fall through cleanly to emergency Web Speech API fallback
+      }
+    }
+
+    // 2. Emergency Fallback: Gender-matched Web Speech API
     try {
       final synth = web.window.speechSynthesis;
       final utterance = web.SpeechSynthesisUtterance(text);
@@ -95,20 +136,21 @@ class _WebSpeechVoiceBackend implements VoicePlatformBackend {
       utterance.addEventListener('error', done.toJS);
       synth.speak(utterance);
 
-      // Safety ceiling proportional to sentence length so Reader never hangs
       final words = text.trim().split(RegExp(r'\s+')).length;
-      final estMs = ((words / (2.4 * profile.webRate)) * 1000).round().clamp(1600, 35000);
+      final estMs =
+          ((words / (2.4 * profile.webRate)) * 1000).round().clamp(1600, 35000);
       await completer.future.timeout(
         Duration(milliseconds: estMs + 2500),
         onTimeout: () {},
       );
-    } catch (_) {
-      // Gracefully ignore browser speech blocks
-    }
+    } catch (_) {}
   }
 
   @override
   Future<void> stop() async {
+    try {
+      _sherpaWasm?.stop();
+    } catch (_) {}
     try {
       web.window.speechSynthesis.cancel();
     } catch (_) {}
@@ -120,6 +162,18 @@ class _WebSpeechVoiceBackend implements VoicePlatformBackend {
 
   @override
   Future<void> downloadModel({required void Function(double progress) onProgress}) async {
+    onProgress(0.25);
+    final bridge = _sherpaWasm;
+    if (bridge != null && bridge.isAvailable()) {
+      try {
+        onProgress(0.6);
+        final ok = (await bridge.initModel().toDart).toDart;
+        _wasmReady = ok;
+        _numSpeakers = bridge.getNumSpeakers();
+      } catch (_) {
+        _wasmReady = false;
+      }
+    }
     onProgress(1.0);
   }
 }

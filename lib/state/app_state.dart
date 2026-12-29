@@ -605,7 +605,23 @@ class AppState extends ChangeNotifier {
 
   Future<void> downloadVoiceTutorModel() async {
     await voice.downloadVoiceTutor();
-    _progress = _progress.copyWith(voiceModelDownloaded: true);
+    // Auto-tag and lock optimal distinct speakerId + speed across all 12 mascots
+    // against runtime numSpeakers so Raveena needs zero manual voice setup!
+    final autoTagged = <String, MascotVoiceOverride>{
+      for (final m in MascotId.values)
+        m.folderName: MascotVoiceOverride(
+          speakerId: kMascotVoiceProfiles[m]!.resolveSpeakerId(voice.numSpeakers),
+          speed: kMascotVoiceProfiles[m]!.speed,
+        ),
+    };
+    _progress = _progress.copyWith(
+      voiceModelDownloaded: true,
+      voiceOverrides: autoTagged,
+    );
+    voice.hydrateState(
+      downloaded: true,
+      overrides: autoTagged,
+    );
     await _persist();
     notifyListeners();
   }

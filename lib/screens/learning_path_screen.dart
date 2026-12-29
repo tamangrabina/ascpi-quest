@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:ascpi_quest/models/category_info.dart';
 import 'package:ascpi_quest/models/mascot.dart';
@@ -10,7 +11,39 @@ import 'package:ascpi_quest/theme/app_theme.dart';
 import 'package:ascpi_quest/widgets/fullscreen_mascot_overlay.dart';
 import 'package:ascpi_quest/widgets/mascot_widgets.dart';
 
-class LearningPathScreen extends StatelessWidget {
+enum _SkillNodeKind { lesson, chest, boss }
+
+enum _SkillNodeState { locked, active, completed, crowned }
+
+class _SkillNodeSpec {
+  final String label;
+  final String subtitle;
+  final _SkillNodeKind kind;
+  final _SkillNodeState state;
+  final Color color;
+  final IconData icon;
+  final CrownTier crownTier;
+  final VoidCallback onTap;
+
+  const _SkillNodeSpec({
+    required this.label,
+    required this.subtitle,
+    required this.kind,
+    required this.state,
+    required this.color,
+    required this.icon,
+    this.crownTier = CrownTier.none,
+    required this.onTap,
+  });
+}
+
+/// Complete Duolingo-Style Redesign:
+/// - Daily XP Goal Ring & RPG Status Header
+/// - Vibrant Colored Unit Header Banners with Guidebook/Audio shortcut
+/// - Curved Vertical S-Shaped Winding Skill Tree with 3D pressable circular nodes
+///   (Locked / Active Pulsing with bouncing START bubble / Completed Gold / Crowned),
+///   Milestone Treasure Chests, and Lord Amnesia Boss Battle Nodes!
+class LearningPathScreen extends StatefulWidget {
   final AppState appState;
   final bool showInlineCoach;
 
@@ -20,6 +53,29 @@ class LearningPathScreen extends StatelessWidget {
     this.showInlineCoach = true,
   });
 
+  @override
+  State<LearningPathScreen> createState() => _LearningPathScreenState();
+}
+
+class _LearningPathScreenState extends State<LearningPathScreen>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _pulseCtrl;
+
+  @override
+  void initState() {
+    super.initState();
+    _pulseCtrl = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 1100),
+    )..repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _pulseCtrl.dispose();
+    super.dispose();
+  }
+
   void _openLesson(
     BuildContext context,
     String categoryId, {
@@ -27,7 +83,7 @@ class LearningPathScreen extends StatelessWidget {
     String? titleOverride,
     String? subtopicFilter,
   }) {
-    if (appState.progress.hearts <= 0 && mode == LessonMode.standard) {
+    if (widget.appState.progress.hearts <= 0 && mode == LessonMode.standard) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
@@ -40,7 +96,7 @@ class LearningPathScreen extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => LessonScreen(
-          appState: appState,
+          appState: widget.appState,
           categoryId: categoryId,
           mode: mode,
           titleOverride: titleOverride,
@@ -54,8 +110,28 @@ class LearningPathScreen extends StatelessWidget {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => ListenLearnScreen(
-          appState: appState,
+          appState: widget.appState,
           categoryId: categoryId,
+        ),
+      ),
+    );
+  }
+
+  Future<void> _openMilestoneChest(BuildContext context, CategoryInfo cat) async {
+    await widget.appState.sound.play(SfxType.chestUnlock);
+    widget.appState.overlay.trigger(
+      MascotOverlayEvent(
+        mascotId: MascotId.labPrincess,
+        action: MascotOverlayAction.labPrincessCrownDrop,
+        caption: 'Milestone Chest! 2x Mastery Boost!',
+      ),
+    );
+    await widget.appState.activateGoldenCrownBoost();
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          '${cat.name} Milestone Chest opened! Lab Princess activated 15-min 2x Golden Crown Boost!',
         ),
       ),
     );
@@ -63,29 +139,34 @@ class LearningPathScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = appState.progress;
+    final p = widget.appState.progress;
     final overdue = p.overdueCategories;
     final isFull = p.activeTrack.isFullTrack;
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(18, 16, 18, 28),
+      padding: const EdgeInsets.fromLTRB(16, 14, 16, 40),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 740),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Rank & XP Progress Ring Header
-              _RankHeaderCard(progress: p),
-              const SizedBox(height: 14),
+              // 1. Daily XP Goal Ring & Rank RPG Card
+              _DailyGoalAndRankCard(
+                progress: p,
+                onClaimChest: p.allDailyQuestsDone && !p.dailyChestClaimed
+                    ? () => widget.appState.claimDailyTreasureChest()
+                    : null,
+              ),
+              const SizedBox(height: 12),
 
-              // Compact mobile inline mascot cheer banner (desktop has persistent right panel)
-              if (showInlineCoach) ...[
-                _InlineMascotCoachBanner(appState: appState),
-                const SizedBox(height: 14),
+              // Compact mobile inline mascot cheer banner
+              if (widget.showInlineCoach) ...[
+                _InlineMascotCoachBanner(appState: widget.appState),
+                const SizedBox(height: 12),
               ],
 
-              // Lord Amnesia Revision Battle Alert (if any category unreviewed 3+ days)
+              // Lord Amnesia Overdue Alert Banner
               if (overdue.isNotEmpty) ...[
                 _AmnesiaAlertBanner(
                   overdue: overdue.first,
@@ -95,10 +176,10 @@ class LearningPathScreen extends StatelessWidget {
                     mode: LessonMode.bossBattle,
                   ),
                 ),
-                const SizedBox(height: 14),
+                const SizedBox(height: 12),
               ],
 
-              // Quick Family Power Actions: Gopi Radar Squawk + Utsav Second Wind
+              // Quick Family Powers Row (Gopi Radar + Utsav Second Wind)
               Wrap(
                 spacing: 10,
                 runSpacing: 10,
@@ -107,12 +188,13 @@ class LearningPathScreen extends StatelessWidget {
                     mascotId: MascotId.gopi,
                     title: 'Gopi Radar Squawk',
                     subtitle:
-                        '3-Q rapid drill on ${appState.weakestCategoryForActiveTrack().shortCode}',
+                        '3-Q rapid drill on ${widget.appState.weakestCategoryForActiveTrack().shortCode}',
                     color: const Color(0xFF16A34A),
                     onTap: () {
-                      appState.sound.play(SfxType.powerParrotWhistle);
-                      final weakest = appState.weakestCategoryForActiveTrack();
-                      appState.overlay.trigger(
+                      widget.appState.sound.play(SfxType.powerParrotWhistle);
+                      final weakest =
+                          widget.appState.weakestCategoryForActiveTrack();
+                      widget.appState.overlay.trigger(
                         MascotOverlayEvent(
                           mascotId: MascotId.gopi,
                           action: MascotOverlayAction.gopiTopSwoop,
@@ -132,8 +214,8 @@ class LearningPathScreen extends StatelessWidget {
                     title: 'Utsav Second Wind',
                     subtitle: p.canUseSecondWindToday
                         ? 'Daily gift: +2 Hearts or +1 Freeze'
-                        : 'Used today — refreshes tomorrow!',
-                    color: const Color(0xFF2680EB),
+                        : 'Claimed today — refreshes tomorrow!',
+                    color: const Color(0xFF0D9488),
                     disabled: !p.canUseSecondWindToday,
                     onTap: () => _showSecondWindDialog(context),
                   ),
@@ -141,44 +223,23 @@ class LearningPathScreen extends StatelessWidget {
               ),
               const SizedBox(height: 20),
 
-              // Winding Path Title
-              Row(
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          isFull
-                              ? 'Smart Total MLS(ASCPi) Path'
-                              : '${p.activeTrack.title} Mastery Ladder',
-                          style: const TextStyle(
-                            fontSize: 21,
-                            fontWeight: FontWeight.w900,
-                          ),
-                        ),
-                        Text(
-                          isFull
-                              ? 'Weighted across all 7 official ASCPi content domains'
-                              : 'Deep subtopic ladder + specialized Boss Battle',
-                          style: const TextStyle(
-                            color: AppColors.inkMuted,
-                            fontSize: 13.5,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-
+              // 2. Winding Duolingo-Style S-Curve Skill Tree Units!
               if (isFull)
-                _buildFullTrackPath(context)
+                ...List.generate(kAscpiCategories.length, (uIdx) {
+                  final cat = kAscpiCategories[uIdx];
+                  return _buildUnitSkillTree(
+                    context,
+                    unitIndex: uIdx + 1,
+                    cat: cat,
+                    deepCategorical: false,
+                  );
+                })
               else
-                _buildCategoricalLadder(
+                _buildUnitSkillTree(
                   context,
-                  categoryById(p.activeTrack.focusCategoryId!),
+                  unitIndex: 1,
+                  cat: categoryById(p.activeTrack.focusCategoryId!),
+                  deepCategorical: true,
                 ),
             ],
           ),
@@ -187,205 +248,188 @@ class LearningPathScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildFullTrackPath(BuildContext context) {
-    final offsets = <double>[-36, 36, -24, 34, -30, 26, 0];
-    return Column(
-      children: List.generate(kAscpiCategories.length, (i) {
-        final cat = kAscpiCategories[i];
-        final cp = appState.progress.categories[cat.id] ??
-            CategoryProgress.initial(cat.id);
-        final shift = offsets[i % offsets.length];
-
-        return Column(
-          children: [
-            Transform.translate(
-              offset: Offset(
-                MediaQuery.of(context).size.width > 540 ? shift : shift * 0.35,
-                0,
-              ),
-              child: _PathDomainCard(
-                category: cat,
-                progress: cp,
-                stepNumber: i + 1,
-                onStudy: () => _openLesson(context, cat.id),
-                onListen: () => _openListenLearn(context, cat.id),
-                onBoss: () => _openLesson(
-                  context,
-                  cat.id,
-                  mode: LessonMode.bossBattle,
-                ),
-              ),
-            ),
-            if (i < kAscpiCategories.length - 1)
-              Container(
-                width: 4,
-                height: 22,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFCBD5E1),
-                  borderRadius: BorderRadius.circular(4),
-                ),
-              ),
-          ],
-        );
-      }),
-    );
-  }
-
-  Widget _buildCategoricalLadder(BuildContext context, CategoryInfo cat) {
-    final qs = appState.content.questionsForCategory(cat.id);
-    final subtopics = qs.map((q) => q.subtopic).toSet().toList();
-    final cp = appState.progress.categories[cat.id] ??
+  Widget _buildUnitSkillTree(
+    BuildContext context, {
+    required int unitIndex,
+    required CategoryInfo cat,
+    required bool deepCategorical,
+  }) {
+    final cp = widget.appState.progress.categories[cat.id] ??
         CategoryProgress.initial(cat.id);
+    final qs = widget.appState.content.questionsForCategory(cat.id);
+    final uniqueSubtopics = qs.map((q) => q.subtopic).toSet().toList();
+    final lessonSubtopics = deepCategorical
+        ? uniqueSubtopics.take(6).toList()
+        : uniqueSubtopics.take(3).toList();
 
-    return Column(
-      children: [
-        // Specialty header & Listen & Learn shortcut
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: cat.color.withValues(alpha: 0.11),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: cat.color.withValues(alpha: 0.45)),
-          ),
-          child: Row(
-            children: [
-              CircleAvatar(
-                radius: 26,
-                backgroundColor: cat.color,
-                child: Icon(cat.icon, color: Colors.white, size: 28),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '${cat.name} Mastery: ${cp.masteryScore}% · ${cp.crownTier.label}',
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w900,
-                        fontSize: 15.5,
-                      ),
-                    ),
-                    Text(
-                      cat.tagline,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: AppColors.inkMuted,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              IconButton.filled(
-                tooltip: 'Listen & Learn Hands-Free Mode',
-                style: IconButton.styleFrom(backgroundColor: cat.color),
-                onPressed: () => _openListenLearn(context, cat.id),
-                icon: const Icon(Icons.headphones_rounded, color: Colors.white),
-              ),
-            ],
+    final nodes = <_SkillNodeSpec>[];
+    final lessonsDone = cp.lessonsCompleted;
+    bool activeAssigned = false;
+
+    for (int i = 0; i < lessonSubtopics.length; i++) {
+      final sub = lessonSubtopics[i];
+      final subMastery = cp.subtopicMastery[sub] ?? 0;
+      _SkillNodeState st;
+      if (subMastery >= 80 || cp.crownTier.index >= CrownTier.gold.index) {
+        st = _SkillNodeState.crowned;
+      } else if (i < lessonsDone || subMastery >= 40) {
+        st = _SkillNodeState.completed;
+      } else if (!activeAssigned) {
+        st = _SkillNodeState.active;
+        activeAssigned = true;
+      } else {
+        st = _SkillNodeState.locked;
+      }
+
+      nodes.add(
+        _SkillNodeSpec(
+          label: sub,
+          subtitle: 'Flash-Teach + Adaptive Quiz',
+          kind: _SkillNodeKind.lesson,
+          state: st,
+          color: cat.color,
+          icon: i == 0 ? cat.icon : Icons.auto_stories_rounded,
+          crownTier: cp.crownTier,
+          onTap: () => _openLesson(
+            context,
+            cat.id,
+            titleOverride: '${cat.shortCode} · $sub',
+            subtopicFilter: sub,
           ),
         ),
-        const SizedBox(height: 16),
+      );
 
-        // Subtopic rung nodes
-        ...List.generate(subtopics.length, (i) {
-          final sub = subtopics[i];
-          final subScore = cp.subtopicMastery[sub] ?? 0;
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Card(
-              child: ListTile(
-                contentPadding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-                leading: CircleAvatar(
-                  backgroundColor: cat.color.withValues(alpha: 0.16),
-                  child: Text(
-                    '${i + 1}',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w900,
-                      color: cat.color,
-                    ),
-                  ),
-                ),
-                title: Text(
-                  sub,
-                  style: const TextStyle(fontWeight: FontWeight.w800),
-                ),
-                subtitle: Text('Subtopic Mastery: $subScore%'),
-                trailing: QuestButton(
-                  label: 'Study',
-                  color: cat.color,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-                  onPressed: () => _openLesson(
-                    context,
-                    cat.id,
-                    titleOverride: '${cat.shortCode} · $sub',
-                    subtopicFilter: sub,
-                  ),
+      // Insert a Milestone Treasure Chest halfway through each unit!
+      if (i == (lessonSubtopics.length ~/ 2) - 1 ||
+          (lessonSubtopics.length <= 2 && i == 0)) {
+        nodes.add(
+          _SkillNodeSpec(
+            label: '${cat.shortCode} Milestone Chest',
+            subtitle: 'Tap for 2x Golden Crown Boost!',
+            kind: _SkillNodeKind.chest,
+            state: lessonsDone > i
+                ? _SkillNodeState.completed
+                : _SkillNodeState.active,
+            color: AppColors.feverGold,
+            icon: Icons.card_giftcard_rounded,
+            onTap: () => _openMilestoneChest(context, cat),
+          ),
+        );
+      }
+    }
+
+    // End every unit with a Lord Amnesia Unit Boss Battle node!
+    nodes.add(
+      _SkillNodeSpec(
+        label: '${cat.shortCode} Unit Boss Battle',
+        subtitle: cp.isOverdueForRevision
+            ? 'OVERDUE! Defeat Lord Amnesia (5 HP)'
+            : '5-HP Revision Challenge',
+        kind: _SkillNodeKind.boss,
+        state: cp.isOverdueForRevision
+            ? _SkillNodeState.active
+            : (lessonsDone >= lessonSubtopics.length
+                ? _SkillNodeState.completed
+                : _SkillNodeState.locked),
+        color: AppColors.bossPurple,
+        icon: Icons.shield_rounded,
+        onTap: () => _openLesson(
+          context,
+          cat.id,
+          mode: LessonMode.bossBattle,
+        ),
+      ),
+    );
+
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 26),
+      child: Column(
+        children: [
+          // Duolingo-style Unit Header Banner
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+            decoration: BoxDecoration(
+              color: cat.color,
+              borderRadius: BorderRadius.circular(20),
+              border: Border(
+                bottom: BorderSide(
+                  color: HSLColor.fromColor(cat.color)
+                      .withLightness(
+                        (HSLColor.fromColor(cat.color).lightness - 0.14)
+                            .clamp(0.0, 1.0),
+                      )
+                      .toColor(),
+                  width: 4,
                 ),
               ),
             ),
-          );
-        }),
-
-        // Specialty Boss Battle Finale Node
-        const SizedBox(height: 6),
-        Container(
-          padding: const EdgeInsets.all(18),
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(
-              colors: [Color(0xFF581C87), Color(0xFF9333EA)],
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'UNIT $unitIndex · EXAM WEIGHT ${cat.weightLabel} · ${qs.length} Qs',
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.88),
+                          fontWeight: FontWeight.w900,
+                          fontSize: 11.5,
+                          letterSpacing: 0.8,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        cat.name,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w900,
+                          fontSize: 20,
+                        ),
+                      ),
+                      Text(
+                        'Mastery ${cp.masteryScore}% · ${cp.crownTier.label}',
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.92),
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12.5,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                OutlinedButton.icon(
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    side: BorderSide(
+                      color: Colors.white.withValues(alpha: 0.7),
+                      width: 1.6,
+                    ),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                  ),
+                  onPressed: () => _openListenLearn(context, cat.id),
+                  icon: const Icon(Icons.headphones_rounded, size: 18),
+                  label: const Text(
+                    'Listen',
+                    style: TextStyle(fontWeight: FontWeight.w800),
+                  ),
+                ),
+              ],
             ),
-            borderRadius: BorderRadius.circular(22),
           ),
-          child: Row(
-            children: [
-              const MascotFaceBadge(
-                mascotId: MascotId.lordAmnesia,
-                expression: MascotExpression.dramatic,
-                size: 56,
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '${cat.name} Specialty Boss Battle',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w900,
-                        fontSize: 16,
-                      ),
-                    ),
-                    const Text(
-                      'Defeat Lord Amnesia in 5 high-yield rounds for a huge mastery surge!',
-                      style: TextStyle(
-                        color: Color(0xFFE9D5FF),
-                        fontSize: 12.5,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              QuestButton(
-                label: 'Battle!',
-                color: AppColors.feverGold,
-                textColor: AppColors.inkDark,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                onPressed: () => _openLesson(
-                  context,
-                  cat.id,
-                  mode: LessonMode.bossBattle,
-                ),
-              ),
-            ],
+          const SizedBox(height: 16),
+
+          // Curved S-Shaped Winding Skill Tree Canvas!
+          _WindingSkillTreeSection(
+            nodes: nodes,
+            pulseAnimation: _pulseCtrl,
+            accentColor: cat.color,
+            unitIndex: unitIndex,
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -411,7 +455,7 @@ class LearningPathScreen extends StatelessWidget {
           ],
         ),
         content: const Text(
-          "Pick today's Head Coach boost, Raveena! You can claim this once every day:",
+          "Pick today's Head Coach boost, Raveena! Claim once every day:",
         ),
         actions: [
           TextButton(
@@ -421,7 +465,7 @@ class LearningPathScreen extends StatelessWidget {
           FilledButton.icon(
             style: FilledButton.styleFrom(backgroundColor: AppColors.heartRed),
             onPressed: () {
-              appState.activateUtsavSecondWind(chooseHearts: true);
+              widget.appState.activateUtsavSecondWind(chooseHearts: true);
               Navigator.pop(ctx);
             },
             icon: const Icon(Icons.favorite_rounded),
@@ -430,7 +474,7 @@ class LearningPathScreen extends StatelessWidget {
           FilledButton.icon(
             style: FilledButton.styleFrom(backgroundColor: AppColors.skyBlue),
             onPressed: () {
-              appState.activateUtsavSecondWind(chooseHearts: false);
+              widget.appState.activateUtsavSecondWind(chooseHearts: false);
               Navigator.pop(ctx);
             },
             icon: const Icon(Icons.ac_unit_rounded),
@@ -442,43 +486,361 @@ class LearningPathScreen extends StatelessWidget {
   }
 }
 
-class _RankHeaderCard extends StatelessWidget {
-  final UserProgress progress;
+class _WindingSkillTreeSection extends StatelessWidget {
+  final List<_SkillNodeSpec> nodes;
+  final Animation<double> pulseAnimation;
+  final Color accentColor;
+  final int unitIndex;
 
-  const _RankHeaderCard({required this.progress});
+  const _WindingSkillTreeSection({
+    required this.nodes,
+    required this.pulseAnimation,
+    required this.accentColor,
+    required this.unitIndex,
+  });
+
+  static const double _rowHeight = 122.0;
 
   @override
   Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final w = constraints.maxWidth;
+        final centerX = w / 2;
+        final amp = min(92.0, w * 0.24);
+        final totalH = nodes.length * _rowHeight + 16;
+
+        final centers = <Offset>[];
+        for (int i = 0; i < nodes.length; i++) {
+          final phase = (i + unitIndex) * 0.95;
+          final x = centerX + sin(phase) * amp;
+          final y = i * _rowHeight + 56;
+          centers.add(Offset(x, y));
+        }
+
+        return SizedBox(
+          width: w,
+          height: totalH,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              // Winding curved S-path connector lines behind nodes
+              Positioned.fill(
+                child: CustomPaint(
+                  painter: _SkillTreePathPainter(
+                    centers: centers,
+                    color: accentColor.withValues(alpha: 0.28),
+                  ),
+                ),
+              ),
+
+              // Decorative friendly family mascot standing beside the S-curve!
+              Positioned(
+                left: centers.first.dx > centerX ? 14 : null,
+                right: centers.first.dx <= centerX ? 14 : null,
+                top: _rowHeight * 0.6,
+                child: Opacity(
+                  opacity: 0.95,
+                  child: MascotStage(
+                    mascotId: MascotId.values[(unitIndex - 1) % 8],
+                    pose: MascotPose.encouraging,
+                    height: 112,
+                    showAura: false,
+                  ),
+                ),
+              ),
+
+              // 3D Pressable Skill Tree Nodes
+              for (int i = 0; i < nodes.length; i++)
+                Positioned(
+                  left: centers[i].dx - 88,
+                  top: centers[i].dy - 46,
+                  width: 176,
+                  child: _PressableSkillNode(
+                    spec: nodes[i],
+                    pulseAnimation: pulseAnimation,
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _SkillTreePathPainter extends CustomPainter {
+  final List<Offset> centers;
+  final Color color;
+
+  _SkillTreePathPainter({required this.centers, required this.color});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (centers.length < 2) return;
+    final path = Path()..moveTo(centers.first.dx, centers.first.dy);
+    for (int i = 0; i < centers.length - 1; i++) {
+      final p0 = centers[i];
+      final p1 = centers[i + 1];
+      final midY = (p0.dy + p1.dy) / 2;
+      path.cubicTo(p0.dx, midY, p1.dx, midY, p1.dx, p1.dy);
+    }
+
+    final trackPaint = Paint()
+      ..color = color
+      ..strokeWidth = 10
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    canvas.drawPath(path, trackPaint);
+
+    // Inner bright dashed trail
+    final innerPaint = Paint()
+      ..color = Colors.white.withValues(alpha: 0.72)
+      ..strokeWidth = 3
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    canvas.drawPath(path, innerPaint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _SkillTreePathPainter oldDelegate) => false;
+}
+
+class _PressableSkillNode extends StatefulWidget {
+  final _SkillNodeSpec spec;
+  final Animation<double> pulseAnimation;
+
+  const _PressableSkillNode({
+    required this.spec,
+    required this.pulseAnimation,
+  });
+
+  @override
+  State<_PressableSkillNode> createState() => _PressableSkillNodeState();
+}
+
+class _PressableSkillNodeState extends State<_PressableSkillNode> {
+  bool _pressed = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = widget.spec;
+    final isLocked = s.state == _SkillNodeState.locked;
+    final isActive = s.state == _SkillNodeState.active;
+    final isCrowned = s.state == _SkillNodeState.crowned;
+    final isCompleted = s.state == _SkillNodeState.completed;
+
+    final baseColor = isLocked
+        ? const Color(0xFFCBD5E1)
+        : (isCrowned || isCompleted
+            ? (s.kind == _SkillNodeKind.boss
+                ? AppColors.bossPurple
+                : AppColors.feverGold)
+            : s.color);
+    final rimColor = HSLColor.fromColor(baseColor)
+        .withLightness(
+          (HSLColor.fromColor(baseColor).lightness - 0.16).clamp(0.0, 1.0),
+        )
+        .toColor();
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // Floating START bubble for active pulsing node or Crown tag
+        if (isActive && s.kind == _SkillNodeKind.lesson)
+          AnimatedBuilder(
+            animation: widget.pulseAnimation,
+            builder: (_, child) => Transform.translate(
+              offset: Offset(0, -widget.pulseAnimation.value * 5),
+              child: child,
+            ),
+            child: Container(
+              margin: const EdgeInsets.only(bottom: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: s.color, width: 1.8),
+                boxShadow: [
+                  BoxShadow(
+                    color: s.color.withValues(alpha: 0.2),
+                    blurRadius: 6,
+                    offset: const Offset(0, 2),
+                  ),
+                ],
+              ),
+              child: Text(
+                'START',
+                style: TextStyle(
+                  color: s.color,
+                  fontWeight: FontWeight.w900,
+                  fontSize: 10.5,
+                  letterSpacing: 0.8,
+                ),
+              ),
+            ),
+          )
+        else if (isCrowned)
+          Container(
+            margin: const EdgeInsets.only(bottom: 4),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+            decoration: BoxDecoration(
+              color: const Color(0xFFFEF3C7),
+              borderRadius: BorderRadius.circular(10),
+              border: Border.all(color: AppColors.feverGold),
+            ),
+            child: const Text(
+              '👑 CROWNED',
+              style: TextStyle(
+                fontSize: 10,
+                fontWeight: FontWeight.w900,
+                color: Color(0xFF92400E),
+              ),
+            ),
+          ),
+
+        // 3D Tactile Circular Skill Node
+        GestureDetector(
+          onTapDown: (_) => setState(() => _pressed = true),
+          onTapUp: (_) {
+            setState(() => _pressed = false);
+            s.onTap();
+          },
+          onTapCancel: () => setState(() => _pressed = false),
+          child: AnimatedBuilder(
+            animation: widget.pulseAnimation,
+            builder: (_, child) {
+              final glow = isActive ? (6.0 + widget.pulseAnimation.value * 8.0) : 0.0;
+              return Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  boxShadow: isActive
+                      ? [
+                          BoxShadow(
+                            color: baseColor.withValues(alpha: 0.45),
+                            blurRadius: glow,
+                            spreadRadius: 2,
+                          ),
+                        ]
+                      : null,
+                ),
+                child: child,
+              );
+            },
+            child: AnimatedContainer(
+              duration: const Duration(milliseconds: 80),
+              width: s.kind == _SkillNodeKind.boss ? 82 : 76,
+              height: s.kind == _SkillNodeKind.boss ? 76 : 70,
+              transform: Matrix4.translationValues(0, _pressed ? 4 : 0, 0),
+              decoration: BoxDecoration(
+                color: baseColor,
+                shape: BoxShape.circle,
+                border: Border(
+                  bottom: BorderSide(color: rimColor, width: _pressed ? 2 : 6),
+                ),
+              ),
+              child: Center(
+                child: s.kind == _SkillNodeKind.boss
+                    ? const MascotFaceBadge(
+                        mascotId: MascotId.lordAmnesia,
+                        expression: MascotExpression.dramatic,
+                        size: 52,
+                        showBorder: false,
+                        animatePop: false,
+                      )
+                    : Icon(
+                        isCompleted
+                            ? Icons.star_rounded
+                            : (isLocked ? Icons.lock_open_rounded : s.icon),
+                        color: isLocked ? const Color(0xFF64748B) : Colors.white,
+                        size: 32,
+                      ),
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 5),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          decoration: BoxDecoration(
+            color: Colors.white.withValues(alpha: 0.92),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Text(
+            s.label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w800,
+              color: isLocked ? AppColors.inkMuted : AppColors.inkDark,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _DailyGoalAndRankCard extends StatelessWidget {
+  final UserProgress progress;
+  final VoidCallback? onClaimChest;
+
+  const _DailyGoalAndRankCard({
+    required this.progress,
+    this.onClaimChest,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final completedQuests =
+        progress.dailyQuests.where((q) => q.isCompleted).length;
+    final dailyGoalPct = ((progress.xp % 50) / 50.0).clamp(0.08, 1.0);
+
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [Color(0xFF1CB0F6), Color(0xFF3B82F6)],
+          colors: [Color(0xFF0EA5E9), Color(0xFF2563EB)],
         ),
         borderRadius: BorderRadius.circular(22),
       ),
       child: Row(
         children: [
           SizedBox(
-            width: 58,
-            height: 58,
+            width: 62,
+            height: 62,
             child: Stack(
               fit: StackFit.expand,
               children: [
                 CircularProgressIndicator(
-                  value: progress.levelProgress,
-                  strokeWidth: 6,
+                  value: dailyGoalPct,
+                  strokeWidth: 6.5,
                   backgroundColor: Colors.white.withValues(alpha: 0.25),
                   color: AppColors.feverGold,
                 ),
                 Center(
-                  child: Text(
-                    'Lv${progress.level}',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w900,
-                      fontSize: 14,
-                    ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Lv${progress.level}',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w900,
+                          fontSize: 13.5,
+                        ),
+                      ),
+                      const Text(
+                        'GOAL',
+                        style: TextStyle(
+                          color: Color(0xFFFEF08A),
+                          fontWeight: FontWeight.w900,
+                          fontSize: 8.5,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
@@ -494,12 +856,12 @@ class _RankHeaderCard extends StatelessWidget {
                   style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.w900,
-                    fontSize: 19,
+                    fontSize: 18.5,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${progress.xp} XP · ${100 - (progress.xp % 100)} XP to Level ${progress.level + 1} · ${progress.powerUpCharges} Power Charges',
+                  '${progress.xp} XP · Daily Quests $completedQuests/${progress.dailyQuests.length} · ${progress.powerUpCharges} Power Charges',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.92),
                     fontWeight: FontWeight.w600,
@@ -509,6 +871,15 @@ class _RankHeaderCard extends StatelessWidget {
               ],
             ),
           ),
+          if (onClaimChest != null)
+            QuestButton(
+              label: 'Chest!',
+              icon: Icons.card_giftcard_rounded,
+              color: AppColors.feverGold,
+              textColor: AppColors.inkDark,
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+              onPressed: onClaimChest,
+            ),
         ],
       ),
     );
@@ -567,8 +938,7 @@ class _InlineMascotCoachBanner extends StatelessWidget {
           ),
           IconButton(
             tooltip: 'Hear mascot cheer',
-            onPressed: () =>
-                appState.voice.speakAsMascot(ann.mascotId, ann.message),
+            onPressed: () => appState.voice.speak(ann.mascotId, ann.message),
             icon: Icon(Icons.volume_up_rounded, color: profile.primaryColor),
           ),
         ],
@@ -707,184 +1077,6 @@ class _QuickPowerTile extends StatelessWidget {
             ],
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _PathDomainCard extends StatelessWidget {
-  final CategoryInfo category;
-  final CategoryProgress progress;
-  final int stepNumber;
-  final VoidCallback onStudy;
-  final VoidCallback onListen;
-  final VoidCallback onBoss;
-
-  const _PathDomainCard({
-    required this.category,
-    required this.progress,
-    required this.stepNumber,
-    required this.onStudy,
-    required this.onListen,
-    required this.onBoss,
-  });
-
-  String _crownEmoji(CrownTier tier) {
-    switch (tier) {
-      case CrownTier.royal:
-        return '👑 Royal';
-      case CrownTier.gold:
-        return '🥇 Gold';
-      case CrownTier.silver:
-        return '🥈 Silver';
-      case CrownTier.bronze:
-        return '🥉 Bronze';
-      case CrownTier.none:
-        return 'Start';
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final overdue = progress.isOverdueForRevision;
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-          color: overdue
-              ? AppColors.bossPurple
-              : category.color.withValues(alpha: 0.45),
-          width: overdue ? 2.4 : 1.8,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: category.color.withValues(alpha: 0.10),
-            blurRadius: 12,
-            offset: const Offset(0, 5),
-          ),
-        ],
-      ),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              // Circular progress node
-              SizedBox(
-                width: 60,
-                height: 60,
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    CircularProgressIndicator(
-                      value: progress.masteryScore / 100.0,
-                      strokeWidth: 5.5,
-                      backgroundColor: category.color.withValues(alpha: 0.15),
-                      color: category.color,
-                    ),
-                    Center(
-                      child: CircleAvatar(
-                        radius: 22,
-                        backgroundColor: category.color,
-                        child: Icon(category.icon, color: Colors.white, size: 22),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 4,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        Text(
-                          '$stepNumber. ${category.name}',
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w900,
-                            fontSize: 16.5,
-                          ),
-                        ),
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 7,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: category.color.withValues(alpha: 0.13),
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                          child: Text(
-                            'Exam ${category.weightLabel}',
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w800,
-                              color: category.color,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      category.tagline,
-                      style: const TextStyle(
-                        fontSize: 12.5,
-                        color: AppColors.inkMuted,
-                      ),
-                    ),
-                    const SizedBox(height: 5),
-                    Text(
-                      'Mastery ${progress.masteryScore}% · ${_crownEmoji(progress.crownTier)}',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w800,
-                        color: overdue
-                            ? AppColors.bossPurple
-                            : AppColors.inkDark,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          Row(
-            children: [
-              Expanded(
-                child: QuestButton(
-                  label: overdue ? 'Revision Boss!' : 'Flash-Teach + Quiz',
-                  icon: overdue
-                      ? Icons.shield_rounded
-                      : Icons.play_arrow_rounded,
-                  color: overdue ? AppColors.bossPurple : category.color,
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-                  onPressed: overdue ? onBoss : onStudy,
-                ),
-              ),
-              const SizedBox(width: 8),
-              OutlinedButton.icon(
-                style: OutlinedButton.styleFrom(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                ),
-                onPressed: onListen,
-                icon: const Icon(Icons.headphones_rounded, size: 18),
-                label: const Text('Listen'),
-              ),
-            ],
-          ),
-        ],
       ),
     );
   }

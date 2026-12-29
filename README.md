@@ -1,43 +1,26 @@
-# ASCPi Quest
+# ASCPi Quest (v1.3.0)
 
-A free, open-source, multi-device Flutter study RPG built for **Raveena** to prepare for the **MLS(ASCPi)** licensing exam — featuring **1,301 verified original clinical MCQs**, **708 flashcards**, a **Natural Reader PDF/Text Voice Tab**, **12 distinct multi-speaker Sherpa-ONNX mascot voices**, and a **full-screen roaming Tamang family & pet mascot overlay**.
-
----
-
-## Where to Download Each Platform Build (Raveena's GitHub)
-
-Every push to `main` on **`tamangrabina/ascpi-quest`** automatically builds all platforms via GitHub Actions:
-
-1. **Web Preview (No Install — Phone, Tablet, Laptop):**
-   - Open **https://tamangrabina.github.io/ascpi-quest/**
-   - Built automatically by `.github/workflows/deploy_web.yml`. *(Automatic LAN/Cloud sync is disabled on Web; use Settings → Export/Import Progress JSON to transfer saves.)*
-
-2. **Windows x64 (`ascpi-quest-windows-x64.zip`):**
-   - Go to **https://github.com/tamangrabina/ascpi-quest/releases** (or **Actions → Build All Platforms → Artifacts**).
-   - Download **`ascpi-quest-windows-x64.zip`**, unzip it, and run **`ascpi_quest.exe`**.
-   - **Windows SmartScreen Note:** Because free open-source builds don't include a paid EV code-signing license ($200+/yr), Windows SmartScreen may show *"Windows protected your PC"* on the first launch. Click **More info → Run anyway** (or double-click the included `ASCPiQuest-FamilyTrust.cer` once to trust it on your own PC). If you later obtain a code-signing `.pfx`, add `WINDOWS_CERT_BASE64` and `WINDOWS_CERT_PASSWORD` to GitHub Repository Secrets for automatic Authenticode signing!
-
-3. **Android Phone & Tablet (`ascpi-quest-android.apk`):**
-   - Go to **https://github.com/tamangrabina/ascpi-quest/releases** and download **`ascpi-quest-android.apk`**.
-   - Tap the file to install (allow *"Install unknown apps"* for your browser once; if Play Protect prompts because it's installed outside the Play Store, tap **More details → Install anyway**).
-   - **Persistent Signing Tip (Free!):** To keep the exact same Android signature across future updates without uninstalling, generate a `.jks` keystore once with `keytool` and add `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEY_ALIAS`, `ANDROID_STORE_PASSWORD`, and `ANDROID_KEY_PASSWORD` in GitHub Repository Settings → Secrets → Actions.
-
-4. **iPhone & iPad (`ascpi-quest-ios-unsigned.ipa`):**
-   - Go to **https://github.com/tamangrabina/ascpi-quest/releases** (or Actions Artifacts) and download **`ascpi-quest-ios-unsigned.ipa`**.
-   - Install for **free** (no $99/yr Apple Developer account needed) using **AltStore** or **Sideloadly** with your personal Apple ID, or sign with Xcode.
+A free, open-source, multi-device Flutter study RPG built for **Raveena** to prepare for the **MLS(ASCPi)** licensing exam — featuring a **Duolingo-style winding S-curve Skill Tree**, **1,301 verified original clinical MCQs**, **708 flashcards**, a dedicated **Natural Reader PDF/TXT Voice Tab**, **Sherpa-ONNX multi-speaker voices (Windows, Android, iOS & Web WASM)**, and **authentic Nepali/Tamang family & pet mascots** roaming full-screen!
 
 ---
 
-## Key Features
-- **Full MLS(ASCPi) & Categorical Tracks:** Official ASCPi weights (Blood Banking, Chemistry, Hematology/Hemostasis, Microbiology, Urinalysis & Body Fluids, Immunology, Lab Operations), adaptive CAT difficulty, 3-card Flash-Teach warmups, and strict timed Mock Exams.
-- **Dedicated "Reader" Tab (Natural Reader Mode):** Import any `.pdf` or `.txt` study file (or read built-in 7-domain ASCPi study guides) with real-time sentence highlighting, smooth auto-scroll, Play/Pause, Prev/Next, Rewind/Skip 15s, Speed `0.75x–1.75x`, Keep Screen Awake, Voice Picker, and cross-device reading position sync.
-- **Full-Screen Roaming Mascot Overlay:** Culturally authentic Nepali/Tamang family cast (**Ram** in Tamang waistcoat & topi with no glasses, **Shanti Maya** with glasses in *syama* & *pangden* attire, **Utsav** in emerald Tamang-trimmed jacket, distinct **Sabina / Sunita / Anita** sister squad, fluffy black Bhote Kukur **Kale** with bark SFX, emerald parrot **Gopi** with squawk SFX, plus **Lab Princess**, **Micro-Web**, **Pocket-Bot**, and **Lord Amnesia**).
+## Releases & Downloads (Raveena's GitHub)
 
-## Local Development
+Download the latest versioned release directly from **https://github.com/tamangrabina/ascpi-quest/releases** (or from the **Actions** tab artifacts):
 
-```bash
-flutter pub get
-flutter analyze
-flutter test
-flutter run -d chrome
-```
+| Platform | Release Asset | How to Install & Run |
+| --- | --- | --- |
+| **Web Preview** *(Phone, Tablet, Laptop)* | Live GitHub Pages | Open **https://tamangrabina.github.io/ascpi-quest/** — zero install required! |
+| **Windows x64** | `ascpi-quest-v<VERSION>-windows-x64.zip` | Unzip and run `ascpi_quest.exe`. On first run, click **More info → Run anyway** on SmartScreen (or double-click `ASCPiQuest-FamilyTrust.cer` once to trust locally). |
+| **Android** *(Phone & Tablet)* | `ascpi-quest-v<VERSION>-android.apk` | Download and tap to install (enable *"Install unknown apps"* once; if Play Protect prompts, tap **More details → Install anyway**). |
+| **iOS** *(iPhone & iPad)* | `ascpi-quest-v<VERSION>-ios-unsigned.ipa` | Install **free** (no $99/yr Apple Developer account needed) using **AltStore** or **Sideloadly** with your personal Apple ID, or sign in Xcode. |
+
+> **Creating a New Versioned Release:** Push a tag (`git tag v1.3.0 && git push origin v1.3.0`) OR go to **Actions → Build All Platforms → Run workflow** and enter a version number (e.g., `1.3.0`). GitHub Actions compiles Windows x64, Android APK, and iOS IPA and publishes them together with `SHA256SUMS.txt`.
+
+---
+
+## Highlights
+- **Duolingo-Style Winding Skill Tree (`Learn` tab):** Curved vertical S-path with 3D pressable nodes (Locked / Active Pulsing / Completed Gold / Crowned), Milestone Treasure Chests, Unit Boss Battles, Daily XP Goal Ring, Streak + Freezes, Hearts, and Combo Fever Mode (`3x` Focus / `5x+` Golden Lab Fever).
+- **Natural Reader Voice Tab (`Reader` tab):** Preloaded with all 7 ASCPi study guides (1,301 MCQs + 708 flashcards) PLUS **"Import PDF / TXT"** (`file_picker`), live sentence highlighting & smooth auto-scroll, Play/Pause, Prev/Next, Skip ±15s, Speed `0.75x–1.75x`, Voice Selector, Keep Screen Awake, and synced cross-device reading position.
+- **Sherpa-ONNX Multi-Speaker Voices Across All Platforms:** Background Isolate synthesis on Native + Web WASM bridge (`sherpa_onnx_web` / `web/sherpa_tts_bridge.js`) with automatic gender-matched Web Speech emergency fallback, and automatic optimal speaker auto-tagging for all 12 mascots on download.
+- **Authentic Nepali/Tamang Family & Pet Mascots:** Ram (no glasses, Tamang waistcoat & topi), Shanti Maya (glasses, *syama* & *pangden* attire), Utsav (emerald Tamang-trimmed jacket), Sabina/Sunita/Anita (distinct Tamang festive outfits & hairstyles), Kale (fluffy black Bhote Kukur with `kale_bark.wav`), Gopi (emerald parrot with `gopi_squawk.wav`), Lab Princess, Micro-Web, Pocket-Bot, and Lord Amnesia — roaming full-screen via a non-blocking `FullScreenMascotOverlay`.
