@@ -7,6 +7,7 @@ import 'package:ascpi_quest/screens/listen_learn_screen.dart';
 import 'package:ascpi_quest/services/sound_service.dart';
 import 'package:ascpi_quest/state/app_state.dart';
 import 'package:ascpi_quest/theme/app_theme.dart';
+import 'package:ascpi_quest/widgets/fullscreen_mascot_overlay.dart';
 import 'package:ascpi_quest/widgets/mascot_widgets.dart';
 
 class LearningPathScreen extends StatelessWidget {
@@ -111,6 +112,13 @@ class LearningPathScreen extends StatelessWidget {
                     onTap: () {
                       appState.sound.play(SfxType.powerParrotWhistle);
                       final weakest = appState.weakestCategoryForActiveTrack();
+                      appState.overlay.trigger(
+                        MascotOverlayEvent(
+                          mascotId: MascotId.gopi,
+                          action: MascotOverlayAction.gopiTopSwoop,
+                          caption: 'Squawk! Radar drill on ${weakest.name}!',
+                        ),
+                      );
                       _openLesson(
                         context,
                         weakest.id,

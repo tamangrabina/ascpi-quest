@@ -4,6 +4,7 @@ import 'package:ascpi_quest/models/mascot.dart';
 import 'package:ascpi_quest/screens/learning_path_screen.dart';
 import 'package:ascpi_quest/screens/lesson_screen.dart';
 import 'package:ascpi_quest/screens/mock_exam_screen.dart';
+import 'package:ascpi_quest/screens/pdf_reader_screen.dart';
 import 'package:ascpi_quest/screens/quests_mascots_screen.dart';
 import 'package:ascpi_quest/screens/settings_screen.dart';
 import 'package:ascpi_quest/state/app_state.dart';
@@ -29,6 +30,7 @@ class _HomeShellState extends State<HomeShell> {
 
   static const _destinations = [
     (label: 'Learn Path', icon: Icons.route_rounded),
+    (label: 'Reader', icon: Icons.menu_book_rounded),
     (label: 'Mock Exam', icon: Icons.assignment_turned_in_rounded),
     (label: 'Quests & Squad', icon: Icons.emoji_events_rounded),
     (label: 'Settings', icon: Icons.tune_rounded),
@@ -174,10 +176,12 @@ class _HomeShellState extends State<HomeShell> {
           showInlineCoach: showInlineCoach,
         );
       case 1:
-        return MockExamScreen(appState: widget.appState);
+        return PdfReaderScreen(appState: widget.appState);
       case 2:
-        return QuestsMascotsScreen(appState: widget.appState);
+        return MockExamScreen(appState: widget.appState);
       case 3:
+        return QuestsMascotsScreen(appState: widget.appState);
+      case 4:
       default:
         return SettingsScreen(appState: widget.appState);
     }
@@ -188,13 +192,14 @@ class _HomeShellState extends State<HomeShell> {
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = layoutSizeForWidth(constraints.maxWidth);
-        final showRightCoach = size != LayoutSize.compact && _tabIndex != 1;
+        final showRightCoach =
+            size != LayoutSize.compact && _tabIndex != 1 && _tabIndex != 2;
 
         final hud = TopHud(
           appState: widget.appState,
           onSwitchTrack: _openTrackPicker,
           onTapHearts: _openHeartsSheet,
-          onTapQuests: () => setState(() => _tabIndex = 2),
+          onTapQuests: () => setState(() => _tabIndex = 3),
           onTapSync: () => widget.appState.triggerManualSync(),
         );
 
@@ -212,7 +217,7 @@ class _HomeShellState extends State<HomeShell> {
                     _PersistentMascotCoachPanel(
                       appState: widget.appState,
                       compact: size == LayoutSize.medium,
-                      onOpenQuests: () => setState(() => _tabIndex = 2),
+                      onOpenQuests: () => setState(() => _tabIndex = 3),
                     ),
                 ],
               ),

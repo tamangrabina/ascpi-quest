@@ -65,13 +65,25 @@ class VoiceTutorService extends ChangeNotifier {
   }
 
   /// Primary voice entrypoint: speaks [text] using [mascotId]'s distinct multi-speaker
-  /// voice profile (playing Kale's playful bark/chime SFX first when Kale speaks).
-  Future<void> speak(MascotId mascotId, String text) async {
+  /// voice profile (playing Kale's bark SFX or Gopi's parrot squawk SFX when appropriate).
+  Future<void> speak(
+    MascotId mascotId,
+    String text, {
+    double? speedOverride,
+    bool skipAnimalSfx = false,
+  }) async {
     if (!voiceEnabled || text.trim().isEmpty) return;
-    final profile = profileFor(mascotId);
+    var profile = profileFor(mascotId);
+    if (speedOverride != null) {
+      profile = profile.copyWith(speed: speedOverride);
+    }
 
-    if (profile.playBarkSfxFirst) {
-      await _soundService?.play(SfxType.powerDogBark);
+    if (!skipAnimalSfx) {
+      if (profile.playBarkSfxFirst) {
+        await _soundService?.play(SfxType.powerDogBark);
+      } else if (profile.playSquawkSfxFirst) {
+        await _soundService?.play(SfxType.powerParrotWhistle);
+      }
     }
 
     isSpeaking = true;
@@ -86,7 +98,6 @@ class VoiceTutorService extends ChangeNotifier {
     }
   }
 
-  /// Backwards-compatible alias for [speak].
   Future<void> speakAsMascot(MascotId mascotId, String text) =>
       speak(mascotId, text);
 

@@ -3,6 +3,7 @@ import 'package:ascpi_quest/screens/home_shell.dart';
 import 'package:ascpi_quest/screens/onboarding_screen.dart';
 import 'package:ascpi_quest/state/app_state.dart';
 import 'package:ascpi_quest/theme/app_theme.dart';
+import 'package:ascpi_quest/widgets/fullscreen_mascot_overlay.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -45,6 +46,20 @@ class _AscpiQuestAppState extends State<AscpiQuestApp> {
           title: 'ASCPi Quest — Study RPG for Raveena',
           debugShowCheckedModeBanner: false,
           theme: buildAscpiTheme(),
+          builder: (context, child) {
+            return Stack(
+              children: [
+                ?child,
+                if (_appState.isInitialized &&
+                    _appState.progress.onboardingComplete)
+                  Positioned.fill(
+                    child: FullScreenMascotOverlay(
+                      controller: _appState.overlay,
+                    ),
+                  ),
+              ],
+            );
+          },
           home: !_appState.isInitialized
               ? const _SplashLoadingView()
               : (_appState.progress.onboardingComplete

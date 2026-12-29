@@ -48,9 +48,9 @@ class SoundService {
       case SfxType.powerHarp:
         return 'audio/sfx/power_harp.wav';
       case SfxType.powerDogBark:
-        return 'audio/sfx/power_dog_bark.wav';
+        return 'audio/sfx/kale_bark.wav';
       case SfxType.powerParrotWhistle:
-        return 'audio/sfx/power_parrot_whistle.wav';
+        return 'audio/sfx/gopi_squawk.wav';
       case SfxType.powerSparkle:
         return 'audio/sfx/power_sparkle.wav';
       case SfxType.comboFlourish:

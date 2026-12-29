@@ -8,6 +8,7 @@ import 'package:ascpi_quest/models/user_progress.dart';
 import 'package:ascpi_quest/services/sound_service.dart';
 import 'package:ascpi_quest/state/app_state.dart';
 import 'package:ascpi_quest/theme/app_theme.dart';
+import 'package:ascpi_quest/widgets/fullscreen_mascot_overlay.dart';
 import 'package:ascpi_quest/widgets/mascot_widgets.dart';
 
 enum LessonMode {
@@ -89,6 +90,7 @@ class _LessonScreenState extends State<LessonScreen>
   CrownTier? _upgradedCrown;
 
   late final AnimationController _shakeCtrl;
+  Timer? _thinkingPeekTimer;
 
   @override
   void initState() {
@@ -163,6 +165,7 @@ class _LessonScreenState extends State<LessonScreen>
 
   @override
   void dispose() {
+    _thinkingPeekTimer?.cancel();
     widget.appState.voice.stop();
     _shakeCtrl.dispose();
     super.dispose();
@@ -215,6 +218,19 @@ class _LessonScreenState extends State<LessonScreen>
         _bannerText =
             'Level 3 clinical vignette! Read carefully—tap my Clinical Pearl Shield if you want a clue.';
       }
+    });
+
+    // Gentle edge peek if Raveena pauses 20s thinking on a question
+    _thinkingPeekTimer?.cancel();
+    _thinkingPeekTimer = Timer(const Duration(seconds: 20), () {
+      if (!mounted || _answered) return;
+      widget.appState.overlay.trigger(
+        const MascotOverlayEvent(
+          mascotId: MascotId.ram,
+          action: MascotOverlayAction.edgePeekLeft,
+          caption: 'Take your time—spot the key clinical clue!',
+        ),
+      );
     });
   }
 
@@ -348,6 +364,13 @@ class _LessonScreenState extends State<LessonScreen>
       _bannerPose = MascotPose.signatureMove;
       _bannerText = 'Clinical Pearl Shield: ${_currentQuestion!.clinicalPearl}';
     });
+    widget.appState.overlay.trigger(
+      const MascotOverlayEvent(
+        mascotId: MascotId.ram,
+        action: MascotOverlayAction.edgePeekLeft,
+        caption: 'Clinical Pearl Shield!',
+      ),
+    );
     await widget.appState.voice.speak(MascotId.ram, _currentQuestion!.clinicalPearl);
   }
 
@@ -363,6 +386,13 @@ class _LessonScreenState extends State<LessonScreen>
       _bannerText =
           'Warm Hug Aura active! If your next pick misses, your Heart is safe and you get a free retry!';
     });
+    widget.appState.overlay.trigger(
+      const MascotOverlayEvent(
+        mascotId: MascotId.shantiMaya,
+        action: MascotOverlayAction.shantiWarmGlide,
+        caption: 'Warm Hug Aura · Heart Protected!',
+      ),
+    );
     await widget.appState.voice.speak(MascotId.shantiMaya, _bannerText);
   }
 
@@ -378,6 +408,13 @@ class _LessonScreenState extends State<LessonScreen>
       _bannerText =
           'Thwip! Lab-Web Swing tagged the diagnostic clue words right in the question!';
     });
+    widget.appState.overlay.trigger(
+      const MascotOverlayEvent(
+        mascotId: MascotId.microWeb,
+        action: MascotOverlayAction.microWebSwing,
+        caption: 'Thwip! Keyword Web!',
+      ),
+    );
     await widget.appState.voice.speak(MascotId.microWeb, _bannerText);
   }
 
@@ -402,6 +439,13 @@ class _LessonScreenState extends State<LessonScreen>
       _bannerText =
           'Pocket Pop! Two wrong options swept right off the bench!';
     });
+    widget.appState.overlay.trigger(
+      const MascotOverlayEvent(
+        mascotId: MascotId.pocketBot,
+        action: MascotOverlayAction.pocketBotPop,
+        caption: '50/50 Lab Gadget!',
+      ),
+    );
     await widget.appState.voice.speak(MascotId.pocketBot, _bannerText);
   }
 

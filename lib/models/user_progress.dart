@@ -166,6 +166,47 @@ class DailyQuest {
       );
 }
 
+class ReaderBookmark {
+  final String docId;
+  final String docTitle;
+  final int pageNumber;
+  final int sentenceIndex;
+  final double speed;
+  final String voiceMascotId;
+  final DateTime updatedAt;
+
+  const ReaderBookmark({
+    required this.docId,
+    required this.docTitle,
+    required this.pageNumber,
+    required this.sentenceIndex,
+    required this.speed,
+    required this.voiceMascotId,
+    required this.updatedAt,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'docId': docId,
+        'docTitle': docTitle,
+        'pageNumber': pageNumber,
+        'sentenceIndex': sentenceIndex,
+        'speed': speed,
+        'voiceMascotId': voiceMascotId,
+        'updatedAt': updatedAt.toUtc().toIso8601String(),
+      };
+
+  factory ReaderBookmark.fromJson(Map<String, dynamic> json) => ReaderBookmark(
+        docId: json['docId'] as String? ?? 'builtin_blood_banking',
+        docTitle: json['docTitle'] as String? ?? 'Blood Banking Study Guide',
+        pageNumber: (json['pageNumber'] as num? ?? 1).toInt(),
+        sentenceIndex: (json['sentenceIndex'] as num? ?? 0).toInt(),
+        speed: (json['speed'] as num? ?? 1.0).toDouble().clamp(0.75, 1.75),
+        voiceMascotId: json['voiceMascotId'] as String? ?? 'ram',
+        updatedAt: DateTime.tryParse(json['updatedAt'] as String? ?? '') ??
+            DateTime.now().toUtc(),
+      );
+}
+
 class UserProgress {
   final bool onboardingComplete;
   final StudyTrack activeTrack;
@@ -190,6 +231,8 @@ class UserProgress {
   final bool voiceEnabled;
   final bool voiceModelDownloaded;
   final Map<String, MascotVoiceOverride> voiceOverrides;
+  final Map<String, ReaderBookmark> readerBookmarks;
+  final String? lastReaderDocId;
   final DateTime updatedAt;
 
   const UserProgress({
@@ -216,6 +259,8 @@ class UserProgress {
     required this.voiceEnabled,
     required this.voiceModelDownloaded,
     this.voiceOverrides = const {},
+    this.readerBookmarks = const {},
+    this.lastReaderDocId,
     required this.updatedAt,
   });
 
@@ -330,6 +375,8 @@ class UserProgress {
       voiceEnabled: true,
       voiceModelDownloaded: false,
       voiceOverrides: const {},
+      readerBookmarks: const {},
+      lastReaderDocId: null,
       updatedAt: now,
     );
   }
@@ -381,6 +428,8 @@ class UserProgress {
     bool? voiceEnabled,
     bool? voiceModelDownloaded,
     Map<String, MascotVoiceOverride>? voiceOverrides,
+    Map<String, ReaderBookmark>? readerBookmarks,
+    String? lastReaderDocId,
     DateTime? updatedAt,
   }) {
     return UserProgress(
@@ -408,6 +457,8 @@ class UserProgress {
       voiceEnabled: voiceEnabled ?? this.voiceEnabled,
       voiceModelDownloaded: voiceModelDownloaded ?? this.voiceModelDownloaded,
       voiceOverrides: voiceOverrides ?? this.voiceOverrides,
+      readerBookmarks: readerBookmarks ?? this.readerBookmarks,
+      lastReaderDocId: lastReaderDocId ?? this.lastReaderDocId,
       updatedAt: updatedAt ?? DateTime.now().toUtc(),
     );
   }
@@ -433,6 +484,14 @@ class UserProgress {
     final mergedBadges = <String>{...unlockedBadges, ...other.unlockedBadges}
         .toList();
 
+    final mergedBookmarks = <String, ReaderBookmark>{...readerBookmarks};
+    for (final entry in other.readerBookmarks.entries) {
+      final existing = mergedBookmarks[entry.key];
+      if (existing == null || entry.value.updatedAt.isAfter(existing.updatedAt)) {
+        mergedBookmarks[entry.key] = entry.value;
+      }
+    }
+
     return newer.copyWith(
       xp: xp > other.xp ? xp : other.xp,
       streakDays: streakDays > other.streakDays ? streakDays : other.streakDays,
@@ -450,6 +509,7 @@ class UserProgress {
           : other.mockExamsCompleted,
       categories: mergedCats,
       unlockedBadges: mergedBadges,
+      readerBookmarks: mergedBookmarks,
       updatedAt: DateTime.now().toUtc(),
     );
   }
@@ -482,6 +542,9 @@ class UserProgress {
         'voiceModelDownloaded': voiceModelDownloaded,
         'voiceOverrides':
             voiceOverrides.map((k, v) => MapEntry(k, v.toJson())),
+        'readerBookmarks':
+            readerBookmarks.map((k, v) => MapEntry(k, v.toJson())),
+        'lastReaderDocId': lastReaderDocId,
         'updatedAt': updatedAt.toUtc().toIso8601String(),
       };
 
@@ -539,6 +602,14 @@ class UserProgress {
           MascotVoiceOverride.fromJson(v as Map<String, dynamic>),
         ),
       ),
+      readerBookmarks:
+          (json['readerBookmarks'] as Map<String, dynamic>? ?? const {}).map(
+        (k, v) => MapEntry(
+          k,
+          ReaderBookmark.fromJson(v as Map<String, dynamic>),
+        ),
+      ),
+      lastReaderDocId: json['lastReaderDocId'] as String?,
       updatedAt: DateTime.tryParse(json['updatedAt'] as String? ?? '') ??
           fallback.updatedAt,
     );

@@ -10,6 +10,7 @@ import 'package:ascpi_quest/services/mascot_voice_profiles.dart';
 import 'package:ascpi_quest/services/sound_service.dart';
 import 'package:ascpi_quest/services/sync_service.dart';
 import 'package:ascpi_quest/services/voice_tutor_service.dart';
+import 'package:ascpi_quest/widgets/fullscreen_mascot_overlay.dart';
 
 class MascotAnnouncement {
   final MascotId mascotId;
@@ -36,6 +37,7 @@ class AppState extends ChangeNotifier {
   final SoundService sound = SoundService();
   final VoiceTutorService voice = VoiceTutorService();
   final SyncService sync = SyncService();
+  final MascotOverlayController overlay = MascotOverlayController();
 
   UserProgress _progress = UserProgress.initial();
   bool _initialized = false;
@@ -190,6 +192,13 @@ class AppState extends ChangeNotifier {
       activeTrack: track,
     );
     sound.play(SfxType.powerSparkle);
+    overlay.trigger(
+      const MascotOverlayEvent(
+        mascotId: MascotId.utsav,
+        action: MascotOverlayAction.utsavSprintCelebrate,
+        caption: "You're the best, Raveena! Let's ace ASCPi!",
+      ),
+    );
     setAnnouncement(
       MascotAnnouncement(
         mascotId: MascotId.utsav,
@@ -254,6 +263,13 @@ class AppState extends ChangeNotifier {
       if (_sessionCombo == 3 || _sessionCombo == 5 || (_sessionCombo > 5 && _sessionCombo % 3 == 0)) {
         hypedSister = nextSister();
         await sound.play(SfxType.comboFlourish);
+        overlay.trigger(
+          MascotOverlayEvent(
+            mascotId: hypedSister,
+            action: MascotOverlayAction.sisterStarDance,
+            caption: '${kMascots[hypedSister]!.displayName}: Star Dance! 2x Combo Charge!',
+          ),
+        );
         if (_sessionCombo >= 5) {
           _unlockBadge('fever_master');
         }
@@ -291,6 +307,13 @@ class AppState extends ChangeNotifier {
           _unlockBadge('crown_collector');
         }
         await sound.play(SfxType.powerSparkle);
+        overlay.trigger(
+          MascotOverlayEvent(
+            mascotId: MascotId.labPrincess,
+            action: MascotOverlayAction.labPrincessCrownDrop,
+            caption: 'Royal Crown Drop: ${updatedCat.crownTier.label}!',
+          ),
+        );
         _progress = _progress.copyWith(
           goldenCrownBoostUntil:
               DateTime.now().toUtc().add(const Duration(minutes: 15)),
@@ -369,8 +392,22 @@ class AppState extends ChangeNotifier {
     if (isBossBattle) {
       _unlockBadge('amnesia_slayer');
       await sound.play(SfxType.bossVictory);
+      overlay.trigger(
+        const MascotOverlayEvent(
+          mascotId: MascotId.utsav,
+          action: MascotOverlayAction.utsavSprintCelebrate,
+          caption: 'Lord Amnesia defeated! So proud of you, Raveena!',
+        ),
+      );
     } else {
       await sound.play(SfxType.powerDogBark);
+      overlay.trigger(
+        MascotOverlayEvent(
+          mascotId: MascotId.kale,
+          action: MascotOverlayAction.kaleZoomies,
+          caption: 'Woof! Kale fetched +$kaleBonusXp Bonus XP!',
+        ),
+      );
     }
     _advanceQuests(type: 'lesson', delta: 1);
 
@@ -522,6 +559,13 @@ class AppState extends ChangeNotifier {
     );
     _progress = _progress.copyWith(categories: cats);
     await sound.play(SfxType.bossRumble);
+    overlay.trigger(
+      MascotOverlayEvent(
+        mascotId: MascotId.lordAmnesia,
+        action: MascotOverlayAction.lordAmnesiaMist,
+        caption: 'Memory Decay Snap on ${categoryById(categoryId).name}!',
+      ),
+    );
     final catName = categoryById(categoryId).name;
     setAnnouncement(
       MascotAnnouncement(
@@ -593,6 +637,17 @@ class AppState extends ChangeNotifier {
     voice.hydrateState(
       downloaded: _progress.voiceModelDownloaded,
       overrides: next,
+    );
+    await _persist();
+    notifyListeners();
+  }
+
+  Future<void> saveReaderBookmark(ReaderBookmark bookmark) async {
+    final next = Map<String, ReaderBookmark>.from(_progress.readerBookmarks);
+    next[bookmark.docId] = bookmark;
+    _progress = _progress.copyWith(
+      readerBookmarks: next,
+      lastReaderDocId: bookmark.docId,
     );
     await _persist();
     notifyListeners();

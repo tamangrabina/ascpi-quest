@@ -5,6 +5,7 @@ import 'package:ascpi_quest/models/user_progress.dart';
 import 'package:ascpi_quest/services/sound_service.dart';
 import 'package:ascpi_quest/state/app_state.dart';
 import 'package:ascpi_quest/theme/app_theme.dart';
+import 'package:ascpi_quest/widgets/fullscreen_mascot_overlay.dart';
 import 'package:ascpi_quest/widgets/mascot_widgets.dart';
 
 /// Daily Quests + Treasure Chest + Full 12-Character Mascot Stage & Signature Move Showcase
@@ -54,7 +55,14 @@ class _QuestsMascotsScreenState extends State<QuestsMascotsScreen> {
         widget.appState.sound.play(SfxType.powerSparkle);
     }
 
-    widget.appState.voice.speakAsMascot(id, profile.lines.first);
+    widget.appState.voice.speak(id, profile.lines.first);
+    widget.appState.overlay.trigger(
+      MascotOverlayEvent(
+        mascotId: id,
+        action: _overlayActionFor(id),
+        caption: '${profile.displayName}: ${profile.signatureMove}!',
+      ),
+    );
     widget.appState.setAnnouncement(
       MascotAnnouncement(
         mascotId: id,
@@ -66,6 +74,33 @@ class _QuestsMascotsScreenState extends State<QuestsMascotsScreen> {
         showConfetti: !profile.isVillain,
       ),
     );
+  }
+
+  MascotOverlayAction _overlayActionFor(MascotId id) {
+    switch (id) {
+      case MascotId.utsav:
+        return MascotOverlayAction.utsavSprintCelebrate;
+      case MascotId.ram:
+        return MascotOverlayAction.edgePeekLeft;
+      case MascotId.shantiMaya:
+        return MascotOverlayAction.shantiWarmGlide;
+      case MascotId.sabina:
+      case MascotId.sunita:
+      case MascotId.anita:
+        return MascotOverlayAction.sisterStarDance;
+      case MascotId.kale:
+        return MascotOverlayAction.kaleZoomies;
+      case MascotId.gopi:
+        return MascotOverlayAction.gopiTopSwoop;
+      case MascotId.labPrincess:
+        return MascotOverlayAction.labPrincessCrownDrop;
+      case MascotId.microWeb:
+        return MascotOverlayAction.microWebSwing;
+      case MascotId.pocketBot:
+        return MascotOverlayAction.pocketBotPop;
+      case MascotId.lordAmnesia:
+        return MascotOverlayAction.lordAmnesiaMist;
+    }
   }
 
   @override

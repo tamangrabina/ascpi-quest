@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ascpi_quest/main.dart';
@@ -5,6 +7,7 @@ import 'package:ascpi_quest/models/category_info.dart';
 import 'package:ascpi_quest/models/mascot.dart';
 import 'package:ascpi_quest/models/user_progress.dart';
 import 'package:ascpi_quest/services/mascot_voice_profiles.dart';
+import 'package:ascpi_quest/services/pdf_text_extractor.dart';
 
 void main() {
   test('UserProgress conflict-free merge preserves highest XP and latest category timestamp', () {
@@ -53,6 +56,23 @@ void main() {
       expect(profile.resolveSpeakerId(1), 0);
     }
     expect(uniqueSids.length, MascotId.values.length);
+  });
+
+  test('PdfTextExtractor strips headers/page markers and splits clean sentences', () {
+    const sample = '''
+--- PAGE 4 ---
+4 ■ CHAPTER 1: CLINICAL CHEMISTRY
+Albumin migrates fastest toward the anode at pH 8.6. It maintains colloidal osmotic pressure!
+5
+Prealbumin is a negative acute-phase reactant.
+''';
+    final doc = PdfTextExtractor.fromBytes(
+      fileName: 'chemistry_notes.txt',
+      bytes: Uint8List.fromList(utf8.encode(sample)),
+    );
+    expect(doc.sentences.length, 3);
+    expect(doc.sentences.first.pageNumber, 4);
+    expect(doc.sentences.first.text, contains('Albumin migrates fastest'));
   });
 
   testWidgets('ASCPi Quest boots cleanly to Onboarding Track Selector',
